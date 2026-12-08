@@ -1,0 +1,437 @@
+
+/* ==============================
+   PENGATURAN DASAR
+============================== */
+
+:root {
+    --primary: #1769e0;
+    --navy: #102b50;
+    --dark: #172b4d;
+    --light: #f4f7fc;
+    --yellow: #ffca28;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background: var(--white);
+}
+
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar-custom {
+    background: var(--navy);
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand i {
+    color: var(--yellow);
+    margin-right: 6px;
+}
+
+.navbar-custom .nav-link {
+    color: white;
+    font-weight: 500;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--yellow);
+}
+
+
+/* ==============================
+   HERO
+============================== */
+
+.hero-section {
+    background: linear-gradient(120deg, #102b50, #1769e0);
+    color: white;
+    padding: 100px 0 140px;
+    overflow: hidden;
+}
+
+.hero-label {
+    color: var(--yellow);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero-section h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 20px;
+}
+
+.hero-section h1 span {
+    display: block;
+    color: var(--yellow);
+}
+
+.hero-description {
+    max-width: 550px;
+    color: #e0e9f7;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.hero-icon {
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.hero-icon i {
+    font-size: 130px;
+    color: var(--yellow);
+}
+
+
+/* ==============================
+   PENCARIAN
+============================== */
+
+.search-section {
+    margin-top: -70px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-card {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.search-card h3 {
+    color: var(--navy);
+}
+
+.search-card .form-label {
+    font-weight: 600;
+}
+
+.search-card .form-control,
+.search-card .form-select {
+    min-height: 48px;
+    border-radius: 9px;
+}
+
+.btn-search {
+    min-height: 50px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+
+/* ==============================
+   JUDUL SECTION
+============================== */
+
+.feature-section,
+.schedule-section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: #718096;
+    margin-top: 10px;
+}
+
+
+/* ==============================
+   FITUR
+============================== */
+
+.feature-section {
+    background: var(--light);
+}
+
+.feature-card {
+    height: 100%;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.feature-card i {
+    font-size: 45px;
+    color: var(--primary);
+}
+
+.feature-card h5 {
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.feature-card p {
+    color: #718096;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+
+/* ==============================
+   KARTU BUS
+============================== */
+
+.bus-card {
+    height: 100%;
+    padding: 25px;
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.bus-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+.operator-name {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.bus-type {
+    background: #eaf2ff;
+    color: var(--primary);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.route-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.route-info small {
+    display: block;
+    color: #718096;
+    margin-bottom: 7px;
+}
+
+.route-info h5 {
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.route-arrow {
+    color: var(--primary);
+    font-size: 25px;
+}
+
+.price-text {
+    color: var(--primary);
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   JADWAL KOSONG
+============================== */
+
+.empty-state {
+    background: var(--light);
+    padding: 60px 20px;
+    border-radius: 15px;
+}
+
+.empty-state i {
+    font-size: 55px;
+    color: var(--primary);
+}
+
+.empty-state h4 {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.empty-state p {
+    color: #718096;
+}
+
+
+/* ==============================
+   CTA
+============================== */
+
+.cta-section {
+    background: linear-gradient(120deg, #102b50, #1769e0);
+    color: white;
+    padding: 75px 20px;
+}
+
+.cta-section h2 {
+    font-weight: 800;
+}
+
+.cta-section p {
+    color: #e0e9f7;
+    margin: 18px auto 25px;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer-custom {
+    background: #0b1e36;
+    color: white;
+    padding: 45px 0;
+}
+
+.footer-custom h4 {
+    color: var(--yellow);
+}
+
+.footer-custom p {
+    color: #c4d0e0;
+}
+
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 991px) {
+
+    .hero-section {
+        padding: 75px 0 120px;
+    }
+
+    .hero-section h1 {
+        font-size: 40px;
+    }
+
+    .hero-icon {
+        width: 220px;
+        height: 220px;
+    }
+
+    .hero-icon i {
+        font-size: 100px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .navbar-brand {
+        font-size: 21px;
+    }
+
+    .hero-section {
+        padding: 65px 0 110px;
+        text-align: center;
+    }
+
+    .hero-section h1 {
+        font-size: 32px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-icon {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero-icon i {
+        font-size: 80px;
+    }
+
+    .search-card {
+        padding: 22px;
+    }
+
+    .feature-section,
+    .schedule-section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .bus-card {
+        padding: 18px;
+    }
+
+    .route-info h5 {
+        font-size: 15px;
+    }
+
+    .route-info {
+        gap: 5px;
+    }
+
+    .route-arrow {
+        font-size: 18px;
+    }
+
+}
