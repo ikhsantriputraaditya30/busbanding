@@ -116,9 +116,11 @@ class ManajemenBus extends BaseController
                 ->with('error', 'Data bus tidak ditemukan.');
         }
 
+        // Sertakan operator milik bus ini walaupun sudah nonaktif
         $operators = Database::connect()
             ->table('bus_operators')
             ->where('status', 'aktif')
+            ->orWhere('id', $bus['operator_id'])
             ->get()
             ->getResultArray();
 
@@ -185,6 +187,11 @@ class ManajemenBus extends BaseController
         if (!$this->busModel->find($id)) {
             return redirect()->to('/admin/bus')
                 ->with('error', 'Data bus tidak ditemukan.');
+        }
+
+        if (Database::connect()->table('schedules')->where('bus_id', $id)->countAllResults() > 0) {
+            return redirect()->to('/admin/bus')
+                ->with('error', 'Bus tidak dapat dihapus karena masih memiliki jadwal.');
         }
 
         try {
