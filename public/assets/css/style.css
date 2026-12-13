@@ -435,3 +435,259 @@ body {
     }
 
 }
+
+/* =====================================
+   BANDIGBUS HOMEPAGE - DESIGN UPGRADE
+===================================== */
+
+/* Transisi tombol */
+.btn {
+    transition: all 0.25s ease;
+    border-radius: 9px;
+}
+
+.btn-warning {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: #172b4d;
+    font-weight: 700;
+}
+
+.btn-warning:hover {
+    background: #f0b900;
+    border-color: #f0b900;
+    color: #102b50;
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background: #1055bd;
+    border-color: #1055bd;
+    transform: translateY(-2px);
+}
+
+/* Hero section */
+.hero-section {
+    position: relative;
+    background:
+        radial-gradient(circle at 85% 35%,
+        rgba(255,255,255,0.12),
+        transparent 25%),
+        linear-gradient(120deg, #102b50, #1769e0);
+}
+
+.hero-section h1 {
+    letter-spacing: -1.2px;
+}
+
+.hero-icon {
+    box-shadow: 0 20px 55px rgba(0,0,0,0.12);
+    transition: transform 0.4s ease;
+}
+
+.hero-icon:hover {
+    transform: scale(1.05) rotate(-3deg);
+}
+
+/* Form pencarian */
+.search-card {
+    border: 1px solid #edf1f7;
+}
+
+.search-card .form-control:focus,
+.search-card .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(23,105,224,0.12);
+}
+
+.search-card .form-label {
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+/* Judul section */
+.section-heading h2 {
+    letter-spacing: -0.7px;
+}
+
+.section-heading p {
+    font-size: 16px;
+}
+
+/* Kartu keunggulan */
+.feature-card {
+    border: 1px solid #edf1f7;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: rgba(23,105,224,0.25);
+}
+
+.feature-card i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    background: #edf4ff;
+    border-radius: 20px;
+    transition: 0.3s ease;
+}
+
+.feature-card:hover i {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* Kartu bus */
+.bus-card {
+    border-color: #e8edf5;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.bus-card:hover {
+    border-color: rgba(23,105,224,0.3);
+}
+
+.bus-card hr {
+    border-color: #e5eaf2;
+    opacity: 1;
+    margin: 18px 0;
+}
+
+.bus-card h5 {
+    color: var(--navy);
+}
+
+.operator-name {
+    letter-spacing: 0.2px;
+}
+
+.bus-type {
+    display: inline-block;
+    font-weight: 500;
+}
+
+.route-info {
+    padding: 5px 0;
+}
+
+.route-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 35px;
+}
+
+.price-text {
+    letter-spacing: -0.5px;
+}
+
+/* CTA */
+.cta-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 20%,
+        rgba(255,255,255,0.12),
+        transparent 30%),
+        linear-gradient(120deg, #102b50, #1769e0);
+}
+
+.cta-section h2 {
+    letter-spacing: -0.5px;
+}
+
+/* Footer */
+.footer-custom {
+    background: #0b1e36;
+}
+
+.footer-custom p {
+    line-height: 1.8;
+}
+
+/* Responsive tambahan */
+@media (max-width: 767px) {
+
+    .hero-section {
+        padding: 65px 0 115px;
+    }
+
+    .hero-section h1 {
+        letter-spacing: -0.7px;
+    }
+
+    .search-card {
+        padding: 22px 18px;
+    }
+
+    .search-card h3 {
+        font-size: 21px;
+    }
+
+    .feature-card {
+        padding: 30px 20px;
+    }
+
+    .bus-card .btn {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    .route-info h5 {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .price-text {
+        font-size: 21px;
+    }
+
+    .cta-section {
+        padding: 60px 20px;
+    }
+
+    .cta-section h2 {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .bus-card {
+        padding: 15px;
+    }
+
+    .bus-card .d-flex.justify-content-between {
+        gap: 8px;
+    }
+
+    .route-info {
+        gap: 4px;
+    }
+
+    .route-arrow {
+        min-width: 22px;
+    }
+
+    .price-text {
+        font-size: 18px;
+    }
+
+    .bus-card .btn {
+        font-size: 12px;
+    }
+}
