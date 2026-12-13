@@ -109,9 +109,7 @@
                         <p class="text-muted">
                             Mengelola informasi dan data bus.
                         </p>
-                        <span class="badge text-bg-secondary">
-                            Segera hadir
-                        </span>
+                        <a href="<?= site_url('admin/bus') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
                     </div>
                 </div>
             </div>
@@ -126,9 +124,7 @@
                         <p class="text-muted">
                             Mengelola perusahaan operator bus.
                         </p>
-                        <span class="badge text-bg-secondary">
-                            Segera hadir
-                        </span>
+                        <a href="<?= site_url('admin/operators') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
                     </div>
                 </div>
             </div>
@@ -143,9 +139,29 @@
                         <p class="text-muted">
                             Mengelola jadwal perjalanan bus.
                         </p>
-                        <span class="badge text-bg-secondary">
-                            Segera hadir
-                        </span>
+                        <a href="<?= site_url('admin/schedules') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-geo-alt fs-2 text-primary"></i>
+                        <h5 class="fw-bold mt-3">Manajemen Kota</h5>
+                        <p class="text-muted">Mengelola kota asal dan tujuan.</p>
+                        <a href="<?= site_url('admin/cities') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <i class="bi bi-signpost-split fs-2 text-primary"></i>
+                        <h5 class="fw-bold mt-3">Manajemen Rute</h5>
+                        <p class="text-muted">Mengelola rute perjalanan.</p>
+                        <a href="<?= site_url('admin/routes') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
                     </div>
                 </div>
             </div>

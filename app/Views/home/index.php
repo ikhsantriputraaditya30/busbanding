@@ -52,14 +52,14 @@
                 Cari Perjalanan Bus
             </h3>
 
-            <form action="<?= site_url('bus/search') ?>" method="get">
+            <form action="<?= site_url('compare') ?>" method="get">
 
                 <div class="row g-3">
 
                     <div class="col-md-4">
                         <label class="form-label">Kota Asal</label>
 
-                        <select name="origin" class="form-select" required>
+                        <select name="origin_city_id" class="form-select" required>
                             <option value="">Pilih kota asal</option>
 
                             <?php foreach ($cities as $city): ?>
@@ -74,7 +74,7 @@
                     <div class="col-md-4">
                         <label class="form-label">Kota Tujuan</label>
 
-                        <select name="destination" class="form-select" required>
+                        <select name="destination_city_id" class="form-select" required>
                             <option value="">Pilih kota tujuan</option>
 
                             <?php foreach ($cities as $city): ?>
@@ -90,7 +90,7 @@
                         <label class="form-label">Tanggal Berangkat</label>
 
                         <input type="date"
-                            name="date"
+                            name="departure_date"
                             class="form-control"
                             min="<?= date('Y-m-d') ?>"
                             required>
