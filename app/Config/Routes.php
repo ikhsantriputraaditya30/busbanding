@@ -8,6 +8,9 @@ use CodeIgniter\Router\RouteCollection;
 // Halaman utama
 $routes->get('/', 'Home::index');
 
+// Pencarian dan perbandingan bus
+$routes->get('bus/search', 'Bus::search');
+
 // Register
 $routes->get('register', 'Auth::register');
 $routes->post('register', 'Auth::processRegister');
