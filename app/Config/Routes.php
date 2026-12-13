@@ -43,3 +43,5 @@ $routes->group('admin', ['filter' => ['admin', 'csrf']], static function ($route
         $routes->post("$path/delete/(:num)", "$controller::delete/$1");
     }
 });
+
+$routes->get('compare', 'TicketComparison::index');
