@@ -7,6 +7,9 @@ use CodeIgniter\Router\RouteCollection;
 
 // Halaman utama
 $routes->get('/', 'Home::index');
+$routes->get('fitur', 'Home::fitur');
+$routes->get('berita', 'Berita::index');
+$routes->get('berita/(:num)', 'Berita::show/$1');
 
 // Pencarian dan perbandingan bus
 $routes->get('bus/search', 'Bus::search');
@@ -37,7 +40,7 @@ $routes->group('admin', ['filter' => ['admin', 'csrf']], static function ($route
     $routes->post('bus/delete/(:num)', 'ManajemenBus::delete/$1');
 
     // Operator, kota, rute, dan jadwal
-    foreach (['operators' => 'Operators', 'cities' => 'Cities', 'routes' => 'BusRoutes', 'schedules' => 'Schedules'] as $path => $controller) {
+    foreach (['operators' => 'Operators', 'cities' => 'Cities', 'routes' => 'BusRoutes', 'schedules' => 'Schedules', 'berita' => 'AdminBerita'] as $path => $controller) {
         $routes->get($path, "$controller::index");
         $routes->get("$path/create", "$controller::create");
         $routes->post("$path/store", "$controller::store");

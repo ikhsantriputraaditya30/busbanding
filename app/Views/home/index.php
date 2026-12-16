@@ -111,161 +111,45 @@
 </section>
 
 
-<!-- FITUR -->
-<section class="feature-section" id="fitur">
+<!-- BERITA -->
+<section class="news-section" id="berita">
     <div class="container">
 
         <div class="section-heading text-center">
-            <span>KENAPA BANDingBUS?</span>
-            <h2>Perjalanan Lebih Mudah dan Hemat</h2>
-            <p>Semua informasi perjalanan bus dalam satu tempat.</p>
+            <span>BERITA BUS</span>
+            <h2>Kabar dan Tips Seputar Perjalanan Bus</h2>
+            <p>Informasi terbaru untuk perjalananmu.</p>
         </div>
 
-        <div class="row g-4">
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="bi bi-cash-stack"></i>
-                    <h5>Bandingkan Harga</h5>
-                    <p>Bandingkan harga tiket dari berbagai operator bus.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="bi bi-clock-history"></i>
-                    <h5>Lihat Jadwal</h5>
-                    <p>Temukan jadwal keberangkatan sesuai kebutuhan.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <i class="bi bi-shield-check"></i>
-                    <h5>Informasi Terpusat</h5>
-                    <p>Informasi bus dan perjalanan lebih mudah ditemukan.</p>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- JADWAL BUS -->
-<section class="schedule-section" id="jadwal">
-    <div class="container">
-
-        <div class="section-heading">
-            <span>REKOMENDASI PERJALANAN</span>
-            <h2>Jadwal dan Harga Tiket Bus</h2>
-            <p>Temukan pilihan perjalanan berdasarkan harga tiket.</p>
-        </div>
-
-        <?php if (!empty($schedules)): ?>
-
+        <?php if (!empty($news)): ?>
             <div class="row g-4">
-
-                <?php foreach ($schedules as $bus): ?>
-
-                    <div class="col-lg-6">
-
-                        <div class="bus-card">
-
-                            <div class="d-flex justify-content-between align-items-start">
-
-                                <div>
-                                    <span class="operator-name">
-                                        <?= esc($bus['operator_name']) ?>
-                                    </span>
-
-                                    <h5 class="fw-bold mt-2">
-                                        <?= esc($bus['bus_name']) ?>
-                                    </h5>
-
-                                    <span class="bus-type">
-                                        <?= esc($bus['bus_type']) ?>
-                                    </span>
-                                </div>
-
-                                <span class="badge bg-success">
-                                    Tersedia
-                                </span>
-
-                            </div>
-
-                            <hr>
-
-                            <div class="route-info">
-
-                                <div>
-                                    <small>Kota Asal</small>
-                                    <h5><?= esc($bus['origin_city']) ?></h5>
-                                    <strong>
-                                        <?= date('H:i', strtotime($bus['departure_time'])) ?>
-                                    </strong>
-                                </div>
-
-                                <div class="route-arrow">
-                                    <i class="bi bi-arrow-right"></i>
-                                </div>
-
-                                <div class="text-end">
-                                    <small>Kota Tujuan</small>
-                                    <h5><?= esc($bus['destination_city']) ?></h5>
-                                    <strong>
-                                        <?= date('H:i', strtotime($bus['arrival_time'])) ?>
-                                    </strong>
-                                </div>
-
-                            </div>
-
-                            <div class="d-flex justify-content-between align-items-center mt-4">
-
-                                <div>
-                                    <small class="text-muted">Harga mulai</small>
-
-                                    <h4 class="price-text">
-                                        Rp <?= number_format((float) $bus['price'], 0, ',', '.') ?>
-                                    </h4>
-                                </div>
-
-                                <a href="<?= site_url('bus/detail/' . $bus['id']) ?>"
-                                   class="btn btn-primary">
-                                    Lihat Detail
-                                    <i class="bi bi-arrow-right"></i>
-                                </a>
-
-                            </div>
-
+                <?php foreach ($news as $n): ?>
+                <div class="col-md-4">
+                    <a href="<?= site_url('berita/' . $n['id']) ?>" class="news-card">
+                        <div class="news-thumb"><i class="bi bi-newspaper"></i></div>
+                        <div class="news-body">
+                            <small class="news-date"><?= date('d-m-Y', strtotime($n['created_at'])) ?></small>
+                            <h5><?= esc($n['title']) ?></h5>
+                            <p><?= esc($n['summary']) ?></p>
+                            <span class="news-more">Baca selengkapnya <i class="bi bi-arrow-right"></i></span>
                         </div>
-
-                    </div>
-
+                    </a>
+                </div>
                 <?php endforeach; ?>
-
             </div>
-
+            <div class="text-center mt-4">
+                <a href="<?= site_url('berita') ?>" class="btn btn-primary">Lihat Semua Berita</a>
+            </div>
         <?php else: ?>
-
             <div class="empty-state text-center">
-                <i class="bi bi-calendar-x"></i>
-
-                <h4>Belum Ada Jadwal Bus</h4>
-
-                <p>
-                    Belum ada jadwal perjalanan yang tersedia.
-                    Silakan periksa kembali nanti.
-                </p>
+                <i class="bi bi-newspaper"></i>
+                <h4>Belum Ada Berita</h4>
+                <p>Berita akan muncul di sini setelah diterbitkan.</p>
             </div>
-
         <?php endif; ?>
 
     </div>
-</section>
-
-
-<!-- CTA -->
+</section><!-- CTA -->
 <section class="cta-section">
     <div class="container text-center">
 

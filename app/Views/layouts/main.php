@@ -43,14 +43,14 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>#fitur">
+                    <a class="nav-link" href="<?= site_url('fitur') ?>">
                         Fitur
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>#jadwal">
-                        Jadwal Bus
+                    <a class="nav-link" href="<?= site_url('berita') ?>">
+                        Berita
                     </a>
                 </li>
 

@@ -32,6 +32,8 @@
                             <option value="<?= esc($key) ?>" <?= (string) $key === $value ? 'selected' : '' ?>><?= esc($text) ?></option>
                         <?php endforeach; ?>
                     </select>
+                <?php elseif ($field['type'] === 'textarea'): ?>
+                    <textarea name="<?= esc($name, 'attr') ?>" id="<?= esc($name, 'attr') ?>" class="form-control" rows="10" required><?= esc($value) ?></textarea>
                 <?php else: ?>
                     <input type="<?= esc($field['type'], 'attr') ?>" name="<?= esc($name, 'attr') ?>" id="<?= esc($name, 'attr') ?>"
                            class="form-control" value="<?= esc($value) ?>" required>

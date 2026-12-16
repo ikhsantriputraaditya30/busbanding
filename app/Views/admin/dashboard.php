@@ -102,6 +102,17 @@
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-body">
+                        <i class="bi bi-newspaper fs-2 text-danger"></i>
+                        <h5 class="fw-bold mt-3">Manajemen Berita</h5>
+                        <p class="text-muted">Mengelola berita seputar bus.</p>
+                        <a href="<?= site_url('admin/berita') ?>" class="btn btn-primary btn-sm stretched-link">Kelola</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
                         <i class="bi bi-bus-front fs-2 text-primary"></i>
                         <h5 class="fw-bold mt-3">
                             Manajemen Bus

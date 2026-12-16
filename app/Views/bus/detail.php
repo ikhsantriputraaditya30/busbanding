@@ -13,7 +13,7 @@ if ($image !== '' && !preg_match('#^https?://#i', $image)) {
 $status = $departure < time() ? 'Sudah berangkat' : ucfirst(str_replace('_', ' ', $schedule['status']));
 ?>
 <div class="container py-5">
-    <a href="<?= site_url('/') ?>#jadwal">Kembali ke daftar jadwal</a>
+    <a href="<?= site_url('/') ?>">Kembali ke beranda</a>
 
     <h1 class="fw-bold mt-3 mb-1"><?= esc($schedule['bus_name']) ?></h1>
     <p class="text-muted"><?= esc($schedule['operator_name']) ?>, kelas <?= esc($schedule['bus_type']) ?></p>
