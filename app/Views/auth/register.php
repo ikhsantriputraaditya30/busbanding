@@ -17,7 +17,7 @@
                             <h2 class="fw-bold mt-2">Buat Akun</h2>
 
                             <p class="text-muted">
-                                Bergabung bersama BandingBus
+                                Bergabung bersama RouteMate
                             </p>
                         </div>
 

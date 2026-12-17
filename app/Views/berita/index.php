@@ -6,8 +6,8 @@
     <div class="container">
 
         <div class="section-heading text-center">
-            <span>BERITA BUS</span>
-            <h2>Kabar dan Tips Seputar Perjalanan Bus</h2>
+            <span>BERITA &amp; TIPS</span>
+            <h2>Kabar dan Tips Seputar Perjalanan</h2>
             <p>Informasi terbaru untuk perjalananmu.</p>
         </div>
 

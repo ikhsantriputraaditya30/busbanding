@@ -8,7 +8,7 @@
     <div class="mb-4">
         <h2 class="fw-bold">Tambah Bus</h2>
         <p class="text-muted">
-            Masukkan informasi bus baru ke BandingBus.
+            Masukkan informasi bus baru ke RouteMate.
         </p>
     </div>
 

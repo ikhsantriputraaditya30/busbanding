@@ -15,7 +15,7 @@ class Berita extends BaseController
             ->findAll();
 
         return view('berita/index', [
-            'title' => 'Berita Bus - BandingBus',
+            'title' => 'Berita Bus - RouteMate',
             'news'  => $news,
         ]);
     }
@@ -29,7 +29,7 @@ class Berita extends BaseController
         }
 
         return view('berita/show', [
-            'title' => $item['title'] . ' - BandingBus',
+            'title' => $item['title'] . ' - RouteMate',
             'item'  => $item,
         ]);
     }

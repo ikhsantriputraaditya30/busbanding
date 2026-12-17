@@ -18,7 +18,7 @@
                             <h2 class="fw-bold mt-2">Selamat Datang</h2>
 
                             <p class="text-muted">
-                                Login ke akun BandingBus kamu
+                                Login ke akun RouteMate kamu
                             </p>
                         </div>
 

@@ -10,7 +10,7 @@
         <div>
             <h2 class="fw-bold mb-1">Manajemen Bus</h2>
             <p class="text-muted mb-0">
-                Kelola seluruh data bus BandingBus.
+                Kelola seluruh data bus RouteMate.
             </p>
         </div>
 

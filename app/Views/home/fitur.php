@@ -6,7 +6,7 @@
     <div class="container">
 
         <div class="section-heading text-center">
-            <span>KENAPA BANDingBUS?</span>
+            <span>KENAPA ROUTEMATE?</span>
             <h2>Perjalanan Lebih Mudah dan Hemat</h2>
             <p>Semua informasi perjalanan bus dalam satu tempat.</p>
         </div>

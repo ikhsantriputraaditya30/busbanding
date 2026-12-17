@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title><?= esc($title ?? 'BandingBus') ?></title>
+    <title><?= esc($title ?? 'RouteMate') ?></title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -23,7 +23,7 @@
 
         <a class="navbar-brand fw-bold" href="<?= site_url('/') ?>">
             <i class="bi bi-bus-front-fill"></i>
-            BandingBus
+            RouteMate
         </a>
 
         <button class="navbar-toggler" type="button"
@@ -117,7 +117,7 @@
 
         <h4 class="fw-bold">
             <i class="bi bi-bus-front-fill"></i>
-            BandingBus
+            RouteMate
         </h4>
 
         <p class="mb-2">
@@ -125,7 +125,7 @@
         </p>
 
         <p class="small mb-0">
-            &copy; <?= date('Y') ?> BandingBus.
+            &copy; <?= date('Y') ?> RouteMate.
             Semua hak dilindungi.
         </p>
 
