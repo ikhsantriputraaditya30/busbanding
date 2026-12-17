@@ -7,9 +7,17 @@ use CodeIgniter\Router\RouteCollection;
 
 // Halaman utama
 $routes->get('/', 'Home::index');
-$routes->get('fitur', 'Home::fitur');
+$routes->get('fitur', 'Fitur::index');
 $routes->get('berita', 'Berita::index');
 $routes->get('berita/(:num)', 'Berita::show/$1');
+
+// Halaman rute statis untuk SEO
+$routes->get('rute', 'Rute::index');
+$routes->get('rute/(:segment)', 'Rute::show/$1');
+
+// Sitemap & robots dinamis
+$routes->get('sitemap.xml', 'Sitemap::index');
+$routes->get('robots.txt', 'Sitemap::robots');
 
 // Pencarian dan perbandingan bus
 $routes->get('bus/search', 'Bus::search');

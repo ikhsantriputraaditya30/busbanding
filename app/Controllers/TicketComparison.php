@@ -27,14 +27,14 @@ class TicketComparison extends BaseController
         $builder = $db->table('schedules s')
             ->select('s.id, s.departure_time, s.arrival_time, s.price, s.status,
                       b.bus_name, bo.operator_name,
-                      r.distance_km, r.duration_minutes,
+                      r.distance_km, r.estimated_duration AS duration_text,
                       co.city_name AS origin_city, cd.city_name AS destination_city')
             ->join('routes r', 'r.id = s.route_id', 'left')
             ->join('cities co', 'co.id = r.origin_city_id', 'left')
             ->join('cities cd', 'cd.id = r.destination_city_id', 'left')
             ->join('buses b', 'b.id = s.bus_id', 'left')
             ->join('bus_operators bo', 'bo.id = b.operator_id', 'left')
-            ->where('s.status', 'active');
+            ->whereIn('s.status', ['tersedia', 'active']);
 
         if (! empty($originId)) {
             $builder->where('r.origin_city_id', (int) $originId);

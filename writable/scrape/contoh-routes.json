@@ -1,0 +1,48 @@
+[
+  {
+    "operator_name": "Rosalia Indah",
+    "origin": "Jakarta",
+    "destination": "Yogyakarta",
+    "departure_at": "2026-12-20 17:30:00",
+    "arrival_at": "2026-12-21 05:00:00",
+    "price": "Rp 385.000",
+    "price_max": "Rp 450.000",
+    "platform_code": "traveloka",
+    "booking_url": "https://example.com/booking/rosalia-jogja",
+    "bus_name": "Rosalia Indah Executive",
+    "bus_type": "Eksekutif",
+    "total_seats": 38,
+    "facilities": ["AC", "Reclining seat", "Toilet"],
+    "duration": "11 jam 30 menit",
+    "source_url": "https://example.com/sumber/rosalia-jogja"
+  },
+  {
+    "operator_name": "DAMRI",
+    "origin": "Terminal Depok",
+    "destination": "Bojongsari",
+    "departure_at": "21/12/2026 08.10",
+    "price": "Rp 25.000",
+    "platform_code": "mitradarat",
+    "booking_url": "https://example.com/booking/biskita-k2",
+    "bus_name": "BisKita Koridor 2",
+    "bus_type": "Bus Kota",
+    "facilities": "AC, Stop contactless",
+    "source_url": "https://depok.tribunnews.com/news/54068/"
+  },
+  {
+    "operator_name": "Pahala Kencana",
+    "origin": "Surabaya",
+    "destination": "Bandung",
+    "departure_at": "22 Des 2026 15.00",
+    "price": "420000",
+    "bus_name": "Pahala Kencana VIP",
+    "duration": "12 jam"
+  },
+  {
+    "operator_name": "Bus Sequel",
+    "origin": "Jakarta",
+    "destination": "Jakarta",
+    "departure_at": "2026-12-23 10:00:00",
+    "price": "Rp 50.000"
+  }
+]

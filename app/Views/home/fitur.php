@@ -2,14 +2,23 @@
 
 <?= $this->section('content') ?>
 
-<section class="feature-section">
+<!-- PAGE HEADER: identitas khusus halaman Fitur -->
+<section class="page-banner page-banner-fitur">
     <div class="container">
 
-        <div class="section-heading text-center">
-            <span>KENAPA ROUTEMATE?</span>
-            <h2>Perjalanan Lebih Mudah dan Hemat</h2>
-            <p>Semua informasi perjalanan bus dalam satu tempat.</p>
-        </div>
+        <span class="page-banner-label">
+            <i class="bi bi-stars"></i>
+            KENAPA ROUTEMATE?
+        </span>
+
+        <h1>Perjalanan Lebih Mudah dan Hemat</h1>
+        <p>Semua informasi perjalanan bus dalam satu tempat.</p>
+
+    </div>
+</section>
+
+<section class="feature-section">
+    <div class="container">
 
         <div class="row g-4">
             <div class="col-md-4">

@@ -125,7 +125,7 @@
         <div class="row g-4">
             <?php foreach ($popularRoutes as $r): ?>
                 <div class="col-md-6 col-lg-4">
-                    <a href="<?= site_url('/') . '?origin_city_id=' . (int) $r['origin_city_id'] . '&amp;destination_city_id=' . (int) $r['destination_city_id'] ?>#pencarian" class="route-card">
+                    <a href="<?= esc($r['url'], 'attr') ?>" class="route-card">
                         <div class="route-cities">
                             <span><?= esc($r['origin']) ?></span>
                             <i class="bi bi-arrow-right"></i>
@@ -240,7 +240,11 @@
                 <?php foreach ($news as $n): ?>
                 <div class="col-md-4">
                     <a href="<?= site_url('berita/' . $n['id']) ?>" class="news-card">
-                        <div class="news-thumb"><i class="bi bi-newspaper"></i></div>
+                        <div class="news-thumb">
+                            <?php $thumb = !empty($n['image']) ? $n['image'] : 'default.svg'; ?>
+                            <img src="<?= base_url('assets/images/news/' . rawurlencode($thumb)) ?>"
+                                 alt="Ilustrasi: <?= esc($n['title'], 'attr') ?>" loading="lazy">
+                        </div>
                         <div class="news-body">
                             <small class="news-date"><?= date('d-m-Y', strtotime($n['created_at'])) ?></small>
                             <h5><?= esc($n['title']) ?></h5>

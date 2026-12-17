@@ -11,6 +11,9 @@ Options -Indexes
 	Options +FollowSymlinks
 	RewriteEngine On
 
+	# robots.txt dinamis: alamat Sitemap mengikuti baseURL produksi.
+	RewriteRule ^robots\.txt$ index.php/robots.txt [L,NC,QSA]
+
 	# If you installed CodeIgniter in a subfolder, you will need to
 	# change the following line to match the subfolder you need.
 	# http://httpd.apache.org/docs/current/mod/mod_rewrite.html#rewritebase
