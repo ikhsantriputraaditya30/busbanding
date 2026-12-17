@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perbandingan Tiket Bus - BandingBus</title>
+    <title>Perbandingan Tiket Bus - RouteMate</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body { background-color: #0f131a; color: #e6edf3; }
@@ -29,6 +29,15 @@
         .photo-more-overlay { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.78); color: #f8fafc; font-weight: 700; font-size: 0.76rem; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; }
         .btn-book-platform { background-color: #2563eb; color: #ffffff; font-weight: 600; border: none; border-radius: 10px; padding: 10px 14px; width: 100%; text-decoration: none; display: inline-block; text-align: center; }
         .btn-book-platform:hover { background-color: #1d4ed8; color: #ffffff; }
+
+        .platform-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+        .platform-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 10px 5px; text-align: center; text-decoration: none; }
+        .btn-redbus { background: #d9272e; }
+        .btn-traveloka { background: #1677d2; }
+        .btn-tiket { background: #e65b22; }
+        .platform-actions a:hover { filter: brightness(1.12); color: #fff; }
+        .demo-note { color: #fbbf24; font-size: .75rem; margin-top: 8px; }
+
     </style>
 </head>
 <body>
@@ -202,14 +211,17 @@
                             </div>
                         </div>
 
-                        <div>
-                            <?php if ($isValidUrl): ?>
-                                <a href="<?= esc($targetUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" class="btn-book-platform">
-                                    Pilih &amp; Buka <?= esc($platformName) ?> →
-                                </a>
-                            <?php else: ?>
-                                <button type="button" class="btn btn-secondary w-100" disabled>Link Belum Tersedia</button>
-                            <?php endif; ?>
+<div>
+                            <div class="platform-actions">
+                                <?php foreach (($item['platform_links'] ?? []) as $platform): ?>
+                                    <a class="<?= esc($platform['class'], 'attr') ?>"
+                                       href="<?= esc($platform['url'], 'attr') ?>"
+                                       rel="noopener noreferrer">
+                                        <?= esc($platform['label']) ?> →
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+                            <div class="demo-note">Tautan membuka halaman resmi platform. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
                         </div>
                     </div>
                 </div>

@@ -111,13 +111,127 @@
 </section>
 
 
+<!-- RUTE PILIHAN -->
+<?php if (!empty($popularRoutes)): ?>
+<section class="route-section" id="rute">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span>RUTE PILIHAN</span>
+            <h2>Mau ke Mana Hari Ini?</h2>
+            <p>Pilih rute, lalu tinggal tentukan tanggal berangkat.</p>
+        </div>
+
+        <div class="row g-4">
+            <?php foreach ($popularRoutes as $r): ?>
+                <div class="col-md-6 col-lg-4">
+                    <a href="<?= site_url('/') . '?origin_city_id=' . (int) $r['origin_city_id'] . '&amp;destination_city_id=' . (int) $r['destination_city_id'] ?>#pencarian" class="route-card">
+                        <div class="route-cities">
+                            <span><?= esc($r['origin']) ?></span>
+                            <i class="bi bi-arrow-right"></i>
+                            <span><?= esc($r['destination']) ?></span>
+                        </div>
+                        <small class="route-meta">
+                            <?= (int) $r['total_jadwal'] > 0 ? (int) $r['total_jadwal'] . ' jadwal tersedia' : 'Pilih tanggal untuk melihat tiket' ?>
+                        </small>
+                    </a>
+                </div>
+            <?php endforeach; ?>
+        </div>
+
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- CARA KERJA -->
+<section class="how-section" id="cara-kerja">
+    <div class="container">
+
+        <div class="section-heading text-center">
+            <span>CARA KERJA</span>
+            <h2>Cari Tiket Bus dalam 3 Langkah</h2>
+            <p>Mudah, cepat, dan semua dalam satu tempat.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <i class="bi bi-search"></i>
+                    <h5>Cari Rute</h5>
+                    <p>Pilih kota asal, kota tujuan, dan tanggal berangkat.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <i class="bi bi-bar-chart-line"></i>
+                    <h5>Bandingkan Harga</h5>
+                    <p>Lihat harga, jadwal, dan fasilitas dari berbagai operator.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <i class="bi bi-check2-circle"></i>
+                    <h5>Pilih Bus Terbaik</h5>
+                    <p>Tentukan pilihan yang paling cocok, lalu buka detail bus.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- STATISTIK -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="stat-number"><?= (int) $stats['routes'] ?></div>
+                <div class="stat-label">Rute</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-number"><?= (int) $stats['operators'] ?></div>
+                <div class="stat-label">Operator Bus</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-number"><?= (int) $stats['buses'] ?></div>
+                <div class="stat-label">Armada Bus</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-number"><?= (int) $stats['schedules'] ?></div>
+                <div class="stat-label">Jadwal Perjalanan</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Isi form pencarian otomatis saat kartu rute diklik
+(function () {
+    var q = new URLSearchParams(window.location.search);
+    var o = q.get('origin_city_id');
+    var d = q.get('destination_city_id');
+    if (!o && !d) { return; }
+
+    var so = document.querySelector('select[name="origin_city_id"]');
+    var sd = document.querySelector('select[name="destination_city_id"]');
+    var dt = document.querySelector('input[name="departure_date"]');
+
+    if (so && o) { so.value = o; }
+    if (sd && d) { sd.value = d; }
+    if (dt) { dt.focus({ preventScroll: true }); }
+})();
+</script>
+
 <!-- BERITA -->
 <section class="news-section" id="berita">
     <div class="container">
 
         <div class="section-heading text-center">
-            <span>BERITA BUS</span>
-            <h2>Kabar dan Tips Seputar Perjalanan Bus</h2>
+            <span>BERITA &amp; TIPS</span>
+            <h2>Kabar dan Tips Seputar Perjalanan</h2>
             <p>Informasi terbaru untuk perjalananmu.</p>
         </div>
 
@@ -156,7 +270,7 @@
         <h2>Siap Menemukan Perjalanan Terbaik?</h2>
 
         <p>
-            Gunakan BandingBus untuk membandingkan pilihan
+            Gunakan RouteMate untuk membandingkan pilihan
             perjalanan bus dengan lebih mudah.
         </p>
 

@@ -122,7 +122,7 @@ class Auth extends Controller
         ]);
 
         return redirect()->to(site_url('/'))
-            ->with('success', 'Selamat datang di BandingBus!');
+            ->with('success', 'Selamat datang di RouteMate!');
     }
 
     // LOGOUT

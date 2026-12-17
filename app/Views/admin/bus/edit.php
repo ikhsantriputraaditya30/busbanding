@@ -8,7 +8,7 @@
     <div class="mb-4">
         <h2 class="fw-bold">Edit Data Bus</h2>
         <p class="text-muted">
-            Perbarui informasi bus BandingBus.
+            Perbarui informasi bus RouteMate.
         </p>
     </div>
 

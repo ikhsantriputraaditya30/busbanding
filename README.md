@@ -1,4 +1,4 @@
-# BandingBus
+# RouteMate
 
 Aplikasi web untuk **membandingkan harga tiket bus antarkota**. Pengguna bisa mencari perjalanan, melihat jadwal, harga, dan fasilitas bus dari berbagai operator, lalu membandingkannya di satu tempat.
 

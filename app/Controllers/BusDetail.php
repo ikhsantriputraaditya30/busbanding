@@ -45,7 +45,7 @@ class BusDetail extends BaseController
             ->getResultArray();
 
         return view('bus/detail', [
-            'title'    => $schedule['bus_name'] . ' - BandingBus',
+            'title'    => $schedule['bus_name'] . ' - RouteMate',
             'schedule' => $schedule,
             'others'   => $others,
         ]);

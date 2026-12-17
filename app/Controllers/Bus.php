@@ -39,7 +39,7 @@ class Bus extends Controller
         }
 
         $data = [
-            'title'       => 'Hasil Pencarian Bus - BandingBus',
+            'title'       => 'Hasil Pencarian Bus - RouteMate',
             'cities'      => $cities,
             'origin'      => $origin,
             'destination' => $destination,

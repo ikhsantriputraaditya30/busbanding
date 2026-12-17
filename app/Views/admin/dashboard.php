@@ -10,7 +10,7 @@
         <h2 class="fw-bold">Dashboard Admin</h2>
         <p class="text-muted">
             Selamat datang, <?= esc(session()->get('name')) ?>.
-            Berikut ringkasan data BandingBus.
+            Berikut ringkasan data RouteMate.
         </p>
     </div>
 

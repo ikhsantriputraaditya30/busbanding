@@ -25,7 +25,7 @@ class Admin extends BaseController
 
         // Mengambil statistik database
         $data = [
-            'title' => 'Dashboard Admin BandingBus',
+            'title' => 'Dashboard Admin RouteMate',
 
             'total_users' => $db->table('users')
                 ->countAllResults(),
