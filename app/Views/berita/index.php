@@ -2,13 +2,27 @@
 
 <?= $this->section('content') ?>
 
+<!-- PAGE HEADER: identitas khusus halaman Berita -->
+<section class="page-banner page-banner-berita">
+    <div class="container">
+
+        <span class="page-banner-label">
+            <i class="bi bi-newspaper"></i>
+            BERITA &amp; TIPS
+        </span>
+
+        <h1>Kabar dan Tips Seputar Perjalanan</h1>
+        <p>Informasi terbaru untuk perjalananmu.</p>
+
+    </div>
+</section>
+
 <section class="news-section">
     <div class="container">
 
-        <div class="section-heading text-center">
-            <span>BERITA &amp; TIPS</span>
-            <h2>Kabar dan Tips Seputar Perjalanan</h2>
-            <p>Informasi terbaru untuk perjalananmu.</p>
+        <div class="news-toolbar">
+            <h2 class="fw-bold mb-0">Semua Berita</h2>
+            <span class="news-count"><?= count($news) ?> artikel</span>
         </div>
 
         <?php if (!empty($news)): ?>
@@ -16,7 +30,11 @@
                 <?php foreach ($news as $n): ?>
                 <div class="col-md-4">
                     <a href="<?= site_url('berita/' . $n['id']) ?>" class="news-card">
-                        <div class="news-thumb"><i class="bi bi-newspaper"></i></div>
+                        <div class="news-thumb">
+                            <?php $thumb = !empty($n['image']) ? $n['image'] : 'default.svg'; ?>
+                            <img src="<?= base_url('assets/images/news/' . rawurlencode($thumb)) ?>"
+                                 alt="Ilustrasi: <?= esc($n['title'], 'attr') ?>" loading="lazy">
+                        </div>
                         <div class="news-body">
                             <small class="news-date"><?= date('d-m-Y', strtotime($n['created_at'])) ?></small>
                             <h5><?= esc($n['title']) ?></h5>

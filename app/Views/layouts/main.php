@@ -7,6 +7,19 @@
 
     <title><?= esc($title ?? 'RouteMate') ?></title>
 
+    <meta name="description"
+          content="<?= esc($metaDescription ?? 'Bandingkan harga tiket bus, jadwal keberangkatan, dan fasilitas operator bus di seluruh Indonesia.', 'attr') ?>">
+    <link rel="canonical" href="<?= esc($canonicalUrl ?? site_url(uri_string()), 'attr') ?>">
+
+    <meta property="og:type" content="<?= esc($ogType ?? 'website', 'attr') ?>">
+    <meta property="og:title" content="<?= esc($title ?? 'RouteMate', 'attr') ?>">
+    <meta property="og:description"
+          content="<?= esc($metaDescription ?? 'Bandingkan harga tiket bus, jadwal keberangkatan, dan fasilitas operator bus di seluruh Indonesia.', 'attr') ?>">
+    <meta property="og:url" content="<?= esc($canonicalUrl ?? site_url(uri_string()), 'attr') ?>">
+    <?php if (!empty($ogImage)): ?>
+        <meta property="og:image" content="<?= esc($ogImage, 'attr') ?>">
+    <?php endif; ?>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -15,6 +28,35 @@
 </head>
 
 <body>
+<?php
+// Penanda menu aktif di navbar berdasarkan URL saat ini.
+$currentPath = trim(uri_string(), '/');
+
+$isActive = static function (string $segment) use ($currentPath): bool {
+    if ($segment === '') {
+        return $currentPath === '';
+    }
+
+    return $currentPath === $segment || strpos($currentPath, $segment . '/') === 0;
+};
+
+$homeActive   = $isActive('');
+$fiturActive  = $isActive('fitur');
+$ruteActive   = $isActive('rute');
+$beritaActive = $isActive('berita');
+$adminActive  = $isActive('admin');
+
+// Berasal dari controller; fallback otomatis bila tidak dikirim.
+$pageClass = $pageClass ?? (
+    $homeActive ? 'page-beranda' : (
+        $fiturActive ? 'page-fitur' : (
+            $ruteActive ? 'page-rute' : (
+                $beritaActive ? 'page-berita' : ''
+            )
+        )
+    )
+);
+?>
 
 <!-- NAVBAR -->
 
@@ -37,19 +79,29 @@
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('/') ?>">
+                    <a class="nav-link<?= $homeActive ? ' active' : '' ?>"
+                       href="<?= site_url('/') ?>"<?= $homeActive ? ' aria-current="page"' : '' ?>>
                         Beranda
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('fitur') ?>">
+                    <a class="nav-link<?= $fiturActive ? ' active' : '' ?>"
+                       href="<?= site_url('fitur') ?>"<?= $fiturActive ? ' aria-current="page"' : '' ?>>
                         Fitur
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('berita') ?>">
+                    <a class="nav-link<?= $ruteActive ? ' active' : '' ?>"
+                       href="<?= site_url('rute') ?>"<?= $ruteActive ? ' aria-current="page"' : '' ?>>
+                        Rute
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link<?= $beritaActive ? ' active' : '' ?>"
+                       href="<?= site_url('berita') ?>"<?= $beritaActive ? ' aria-current="page"' : '' ?>>
                         Berita
                     </a>
                 </li>
@@ -57,7 +109,8 @@
                 <?php if (session()->get('logged_in') && session()->get('role') === 'admin'): ?>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('admin') ?>">
+                        <a class="nav-link<?= $adminActive ? ' active' : '' ?>"
+                           href="<?= site_url('admin') ?>"<?= $adminActive ? ' aria-current="page"' : '' ?>>
                             <i class="bi bi-speedometer2"></i>
                             Admin
                         </a>
@@ -107,7 +160,7 @@
 
 
 <!-- KONTEN HALAMAN -->
-<main>
+<main class="<?= esc($pageClass) ?>">
     <?= $this->renderSection('content') ?>
 </main>
 

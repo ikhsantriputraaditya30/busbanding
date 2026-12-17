@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\NewsModel;
+use App\Services\RouteSlug;
 use CodeIgniter\Controller;
 use Config\Database;
 
@@ -20,7 +21,7 @@ class Home extends Controller
 
         // Rute pilihan: urut berdasarkan jumlah jadwal, lalu urutan input
         $popularRoutes = $db->table('routes r')
-            ->select('r.origin_city_id, r.destination_city_id, a.city_name AS origin, b.city_name AS destination, COUNT(s.id) AS total_jadwal')
+            ->select('r.id, r.origin_city_id, r.destination_city_id, a.city_name AS origin, b.city_name AS destination, COUNT(s.id) AS total_jadwal')
             ->join('cities a', 'a.id = r.origin_city_id')
             ->join('cities b', 'b.id = r.destination_city_id')
             ->join('schedules s', 's.route_id = r.id', 'left')
@@ -30,6 +31,13 @@ class Home extends Controller
             ->limit(6)
             ->get()
             ->getResultArray();
+
+        // Kartu rute di beranda mengarah ke halaman rute statis.
+        $slugs = new RouteSlug();
+        foreach ($popularRoutes as &$route) {
+            $route['url'] = site_url('rute/' . $slugs->make($route['origin'], $route['destination'], (int) $route['id']));
+        }
+        unset($route);
 
         // Statistik dihitung langsung dari database
         $stats = [
@@ -47,18 +55,11 @@ class Home extends Controller
 
         return view('home/index', [
             'title'         => 'RouteMate - Bandingkan Harga Tiket Bus',
+            'pageClass'     => 'page-beranda',
             'cities'        => $cities,
             'popularRoutes' => $popularRoutes,
             'stats'         => $stats,
             'news'          => $news,
-        ]);
-    }
-
-    // Halaman Fitur (Kenapa ROUTEMATE?)
-    public function fitur()
-    {
-        return view('home/fitur', [
-            'title' => 'Fitur - RouteMate'
         ]);
     }
 }

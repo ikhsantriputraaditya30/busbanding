@@ -699,7 +699,11 @@ body {
 .news-section { padding: 80px 0; background: var(--light); }
 .news-card { display: block; height: 100%; background: #fff; border-radius: 15px; overflow: hidden; text-decoration: none; color: inherit; box-shadow: 0 5px 20px rgba(0,0,0,0.04); transition: 0.3s; }
 .news-card:hover { transform: translateY(-7px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); color: inherit; }
-.news-thumb { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--yellow); background: linear-gradient(135deg, var(--navy), var(--primary)); }
+.news-thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 48px; color: var(--yellow); background: linear-gradient(135deg, var(--navy), var(--primary)); }
+.news-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.news-card:hover .news-thumb img { transform: scale(1.06); }
+.news-cover { border-radius: 16px; overflow: hidden; margin-bottom: 26px; background: var(--light); box-shadow: 0 12px 30px rgba(16,43,80,.12); }
+.news-cover img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
 .news-body { padding: 22px; }
 .news-date { color: #718096; }
 .news-body h5 { font-weight: bold; margin: 8px 0 10px; color: var(--navy); }
@@ -713,11 +717,11 @@ body {
 
 .route-section, .how-section { padding: 80px 0; }
 .how-section { background: var(--light); }
-.route-card { display: block; height: 100%; background: #fff; border: 1px solid #e3eaf5; border-radius: 15px; padding: 22px 24px; text-decoration: none; color: var(--navy); transition: 0.3s; }
-.route-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 12px 30px rgba(0,0,0,0.1); color: var(--navy); }
-.route-cities { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 20px; }
-.route-cities i { color: var(--primary); }
-.route-meta { display: block; margin-top: 8px; color: #718096; }
+.route-card { display: block; height: 100%; background: linear-gradient(135deg, var(--primary), var(--navy)); border: 1px solid rgba(255,255,255,0.18); border-radius: 15px; padding: 22px 24px; text-decoration: none; color: #fff; transition: 0.3s; box-shadow: 0 8px 22px rgba(23,105,224,0.18); }
+.route-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.45); box-shadow: 0 14px 32px rgba(16,43,80,0.3); color: #fff; }
+.route-cities { display: flex; align-items: center; gap: 12px; font-weight: bold; font-size: 20px; color: #fff; }
+.route-cities i { color: var(--yellow); }
+.route-meta { display: block; margin-top: 8px; color: rgba(255,255,255,0.82); }
 .step-card { height: 100%; background: #fff; border-radius: 15px; padding: 35px 25px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.04); }
 .step-number { width: 36px; height: 36px; border-radius: 50%; background: var(--yellow); color: var(--navy); font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; }
 .step-card i { font-size: 40px; color: var(--primary); }
@@ -726,3 +730,359 @@ body {
 .stats-section { padding: 60px 0; color: #fff; background: linear-gradient(135deg, var(--navy), var(--primary)); }
 .stat-number { font-size: 44px; font-weight: bold; color: var(--yellow); }
 .stat-label { opacity: 0.9; }
+
+/* =========================================================
+   PEMBEDA HALAMAN: BERANDA / FITUR / BERITA
+   ========================================================= */
+
+/* Navbar: penanda menu yang sedang dibuka */
+.navbar-custom .nav-link.active {
+    position: relative;
+    color: var(--yellow);
+    font-weight: 700;
+}
+
+.navbar-custom .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--yellow);
+}
+
+/* Header khas untuk halaman Fitur dan Berita */
+.page-banner {
+    padding: 62px 0 68px;
+    color: #fff;
+}
+
+.page-banner-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    padding: 7px 14px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+}
+
+.page-banner h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin: 18px 0 10px;
+}
+
+.page-banner p {
+    color: #e0e9f7;
+    font-size: 17px;
+    margin: 0;
+}
+
+.page-banner-fitur {
+    background: linear-gradient(130deg, #0d47a1, #1769e0 65%, #4d90f5);
+}
+
+.page-banner-berita {
+    background: linear-gradient(130deg, #102b50, #1d4e89 70%, #1769e0);
+}
+
+.page-banner-sm {
+    padding: 42px 0 48px;
+}
+
+.page-banner-sm h1 {
+    font-size: 30px;
+}
+
+/* BERANDA: hero jadi pembeda utama, ringkasan berita dibedakan dari halaman Berita */
+.page-beranda .hero-section {
+    border-bottom: 5px solid var(--yellow);
+}
+
+.page-beranda .news-section {
+    background: #fff;
+    border-top: 1px solid #edf1f7;
+}
+
+.page-beranda .news-card {
+    border: 1px solid #e8edf5;
+}
+
+/* FITUR: gradasi biru + kartu berbatas biru */
+.page-fitur .feature-section {
+    background: linear-gradient(165deg, #eaf2ff 0%, var(--light) 55%, #fff 100%);
+    padding: 70px 0 95px;
+}
+
+.page-fitur .feature-card {
+    border: 1px solid #dbe8fb;
+    border-top: 4px solid var(--primary);
+    border-radius: 16px;
+}
+
+.page-fitur .feature-card i {
+    background: linear-gradient(135deg, var(--primary), #4d90f5);
+    color: #fff;
+}
+
+.page-fitur .feature-card:hover i {
+    background: linear-gradient(135deg, #1055bd, var(--primary));
+}
+
+/* BERITA: daftar penuh + toolbar + artikel berkotak */
+.page-berita .news-section {
+    background: #f7f9fc;
+}
+
+.page-berita .news-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.page-berita .news-toolbar h2 {
+    font-size: 24px;
+    color: var(--navy);
+}
+
+.page-berita .news-count {
+    color: #718096;
+    font-size: 14px;
+    background: #fff;
+    border: 1px solid #e3eaf5;
+    border-radius: 30px;
+    padding: 6px 14px;
+}
+
+.page-berita .news-card {
+    border: 1px solid #e3eaf5;
+}
+
+.page-berita .news-card:hover {
+    border-color: rgba(23,105,224,0.35);
+}
+
+.page-berita .news-thumb {
+    background: linear-gradient(135deg, var(--navy), #2b6cb0);
+}
+
+.page-berita .news-article {
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    padding: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+/* Responsive pembeda halaman */
+@media (max-width: 576px) {
+
+    .page-banner {
+        padding: 44px 0 50px;
+    }
+
+    .page-banner h1 {
+        font-size: 28px;
+    }
+
+    .page-banner p {
+        font-size: 15px;
+    }
+
+    .page-banner-sm h1 {
+        font-size: 24px;
+    }
+
+    .page-berita .news-article {
+        padding: 24px 18px;
+    }
+
+    .page-berita .news-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================================
+   RUTE: daftar rute + halaman detail rute
+   ========================================================= */
+
+.page-banner-rute {
+    background: linear-gradient(130deg, #0b3d91, #1769e0 60%, #2b9bf5);
+}
+
+.route-breadcrumb .breadcrumb {
+    --bs-breadcrumb-divider: '›';
+    font-size: 13px;
+}
+
+.route-breadcrumb a {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+}
+
+.route-breadcrumb .breadcrumb-item.active {
+    color: #fff;
+}
+
+.route-title-arrow {
+    color: var(--yellow);
+}
+
+.route-filter {
+    max-width: 560px;
+}
+
+.route-filter .form-control {
+    border: 0;
+    border-radius: 10px 0 0 10px;
+    padding: 14px 16px;
+}
+
+.route-filter .btn {
+    border-radius: 0 10px 10px 0;
+}
+
+.route-list-section,
+.route-detail-section {
+    padding: 70px 0 90px;
+    background: #f7f9fc;
+}
+
+.route-content-card,
+.route-search-card {
+    background: #fff;
+    border: 1px solid #e3eaf5;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.route-search-card {
+    border-top: 4px solid var(--yellow);
+}
+
+.route-stat-card {
+    height: 100%;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e3eaf5;
+    border-radius: 14px;
+    padding: 18px 12px;
+}
+
+.route-stat-card i {
+    display: block;
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.route-stat-card strong {
+    display: block;
+    color: var(--navy);
+    font-size: 26px;
+    line-height: 1.3;
+}
+
+.route-stat-card strong.fs-6 {
+    font-size: 15px !important;
+}
+
+.route-stat-card span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.route-distance {
+    font-size: 14px;
+}
+
+.route-schedule-card {
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.route-schedule-card th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #718096;
+    background: #f8fafc;
+}
+
+.route-schedule-card td {
+    font-size: 14px;
+}
+
+.route-operator-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.route-operator-list li:last-child {
+    border-bottom: 0;
+}
+
+.route-operator-list small {
+    display: block;
+    color: #718096;
+}
+
+.route-operator-list span {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.route-related-link {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid #e3eaf5;
+    border-radius: 10px;
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.route-related-link:hover {
+    border-color: var(--primary);
+    background: #f5f9ff;
+}
+
+.route-related-link small {
+    color: #718096;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.route-pagination .pagination {
+    justify-content: center;
+}
+
+@media (max-width: 576px) {
+
+    .route-content-card,
+    .route-search-card {
+        padding: 18px;
+    }
+
+    .route-stat-card strong {
+        font-size: 22px;
+    }
+}
