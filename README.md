@@ -1,69 +1,91 @@
-# CodeIgniter 4 Application Starter
+# BandingBus
 
-## What is CodeIgniter?
+Aplikasi web untuk **membandingkan harga tiket bus antarkota**. Pengguna bisa mencari perjalanan, melihat jadwal, harga, dan fasilitas bus dari berbagai operator, lalu membandingkannya di satu tempat.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+Dibuat sebagai project UAS menggunakan **CodeIgniter 4**, **PHP**, dan **MySQL**.
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Fitur
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+- Registrasi dan login dengan akun asli (password disimpan ter-hash)
+- Pencarian perjalanan berdasarkan kota asal, kota tujuan, dan tanggal
+- Perbandingan harga tiket antaroperator
+- Halaman detail bus (operator, kelas, fasilitas, jadwal, harga)
+- Berita dan tips perjalanan (daftar dan halaman detail)
+- Halaman fitur
+- Panel admin untuk mengelola data: bus, operator, jadwal, kota, rute, dan berita
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+## Teknologi
 
-## Installation & updates
+- PHP 8.1 atau lebih baru
+- CodeIgniter 4
+- MySQL / MariaDB
+- Bootstrap 5 dan Bootstrap Icons
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Cara Menjalankan
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+1. Clone repo dan masuk ke foldernya:
 
-## Setup
+   ```
+   git clone https://github.com/ikhsantriputraaditya30/busbanding.git
+   cd busbanding
+   ```
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+2. Pasang dependensi:
 
-## Important Change with index.php
+   ```
+   composer install
+   ```
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+3. Buat database `db_bandingbus`, lalu import file `schema_db_bandingbus.sql` (lewat HeidiSQL atau phpMyAdmin).
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+4. Salin file `env` menjadi `.env`, lalu sesuaikan koneksi database:
 
-**Please** read the user guide for a better explanation of how CI4 works!
+   ```
+   database.default.hostname = localhost
+   database.default.database = db_bandingbus
+   database.default.username = root
+   database.default.password =
+   database.default.DBDriver = MySQLi
+   ```
 
-## Repository Management
+5. Buat tabel berita dan isi data awal:
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+   ```
+   php spark migrate
+   php spark db:seed NewsSeeder
+   php spark db:seed NewsMoreSeeder
+   php spark db:seed NewsTravelSeeder
+   php spark db:seed RuteJakartaSeeder
+   ```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+6. Jalankan server, lalu buka http://localhost:8080:
 
-## Server Requirements
+   ```
+   php spark serve
+   ```
 
-PHP version 8.2 or higher is required, with the following extensions installed:
+## Data Awal (Seeder)
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+Data awal diisi lewat seeder agar bisa diulang di komputer lain:
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
+| Seeder | Mengisi tabel | Isi |
+|---|---|---|
+| `NewsSeeder`, `NewsMoreSeeder`, `NewsTravelSeeder` | `news` | Contoh berita dan tips perjalanan |
+| `RuteJakartaSeeder` | `cities`, `routes` | Kota dan rute dari Jakarta ke Malang, Surabaya, Denpasar, Wonosobo, Padang, dan Medan |
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+Berita contoh bersifat umum dan dapat diganti lewat panel admin. Data operator, bus, dan jadwal dikelola admin melalui panel `/admin`.
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+## Akun Admin
+
+Panel admin ada di `/admin` dan hanya bisa dibuka oleh pengguna dengan `role = admin`. Jika belum ada akun admin, daftar akun lewat halaman registrasi, lalu ubah kolom `role` akun itu menjadi `admin` di tabel `users`.
+
+## Halaman Penting
+
+| Alamat | Keterangan |
+|---|---|
+| `/` | Beranda dan pencarian perjalanan |
+| `/fitur` | Halaman fitur |
+| `/berita` | Daftar berita dan tips |
+| `/admin` | Dashboard admin |
+| `/admin/berita` | Kelola berita |
+| `/admin/routes` | Kelola rute |
