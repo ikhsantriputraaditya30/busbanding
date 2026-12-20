@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Ilustrasi berita bus dan perjalanan">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf2ff"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="558" cy="80" r="106" fill="#dbe8fb" opacity=".5"/>
+  <circle cx="66" cy="300" r="82" fill="#dbe8fb" opacity=".45"/>
+  <rect x="32" y="28" width="222" height="44" rx="22" fill="#ffca28"/>
+  <text x="54" y="57" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#102b50">BERITA &amp; TIPS</text>
+  <g>
+    <rect x="150" y="150" width="340" height="120" rx="26" fill="#ffffff" stroke="#102b50" stroke-width="6"/>
+    <path d="M176 150 H464 a26 26 0 0 1 26 26 v14 H150 v-14 a26 26 0 0 1 26 -26z" fill="#1769e0"/>
+    <g fill="#dbe8fb">
+      <rect x="178" y="198" width="58" height="44" rx="8"/>
+      <rect x="246" y="198" width="58" height="44" rx="8"/>
+      <rect x="314" y="198" width="58" height="44" rx="8"/>
+    </g>
+    <rect x="416" y="198" width="50" height="60" rx="7" fill="#eef4ff" stroke="#1769e0" stroke-width="3"/>
+    <circle cx="225" cy="272" r="24" fill="#102b50"/>
+    <circle cx="225" cy="272" r="9" fill="#cbd8ea"/>
+    <circle cx="415" cy="272" r="24" fill="#102b50"/>
+    <circle cx="415" cy="272" r="9" fill="#cbd8ea"/>
+    <circle cx="490" cy="238" r="8" fill="#ffca28"/>
+  </g>
+  <rect x="0" y="296" width="640" height="64" fill="#dbe4f0"/>
+  <line x1="0" y1="328" x2="640" y2="328" stroke="#ffffff" stroke-width="6" stroke-dasharray="28 22"/>
+</svg>
