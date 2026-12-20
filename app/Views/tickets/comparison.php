@@ -221,7 +221,7 @@
                                     </a>
                                 <?php endforeach; ?>
                             </div>
-                            <div class="demo-note">Tautan membuka halaman resmi platform. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
+                            <div class="demo-note">Tautan membuka halaman pemesanan platform untuk rute dan tanggal tersebut. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
                         </div>
                     </div>
                 </div>
