@@ -1086,3 +1086,19 @@ body {
         font-size: 22px;
     }
 }
+
+
+/* ==============================
+   KOIN SCROLL
+============================== */
+.coin-chip { display:inline-flex; align-items:center; gap:7px; padding:6px 14px 6px 8px; border:1px solid rgba(255,202,40,.45); border-radius:999px; background:rgba(255,202,40,.12); color:var(--yellow); font-weight:700; font-size:15px; line-height:1; cursor:pointer; }
+.coin-chip:hover, .coin-chip:focus-visible, .coin-chip.show { background:rgba(255,202,40,.22); color:var(--yellow); }
+.coin-chip .coin-icon { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border-radius:50%; background:var(--yellow); color:var(--navy); font-size:14px; }
+.coin-chip.coin-bump .coin-icon { animation: coin-bump .4s ease; }
+@keyframes coin-bump { 0%{transform:scale(1)} 40%{transform:scale(1.35) rotate(-12deg)} 100%{transform:scale(1)} }
+.coin-panel { width:270px; padding:16px; border:0; border-radius:12px; box-shadow:0 12px 32px rgba(16,43,80,.22); }
+.coin-panel .coin-panel-total { font-size:30px; font-weight:700; color:var(--navy); line-height:1.1; }
+.coin-panel .coin-bar { height:8px; border-radius:999px; background:var(--light); overflow:hidden; }
+.coin-panel .coin-bar > div { height:100%; width:0; background:var(--yellow); transition:width .15s linear; }
+.coin-fly { position:fixed; z-index:2000; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:var(--yellow); color:var(--navy); font-size:20px; box-shadow:0 4px 14px rgba(16,43,80,.3); pointer-events:none; }
+@media (prefers-reduced-motion: reduce) { .coin-chip.coin-bump .coin-icon { animation:none; } }
