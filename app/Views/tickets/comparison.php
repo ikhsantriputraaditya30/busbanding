@@ -104,14 +104,13 @@
         ?>
         <div class="row g-3">
             <?php foreach ($schedules as $i => $item): ?>
-                <?php
-                    $targetUrl    = trim((string) ($item['target_url'] ?? ''));
+
                     $platformName = trim((string) ($item['platform_name'] ?? 'Aplikasi Tiket'));
                     $operatorName = trim((string) ($item['operator_name'] ?? 'Operator Bus'));
                     $busName      = trim((string) ($item['bus_name'] ?? ''));
                     $busType      = trim((string) ($item['bus_type'] ?? ''));
                     $busTitle     = $operatorName . ($busType !== '' ? ', ' . $busType : ($busName !== '' ? ', ' . $busName : ''));
-
+                    $targetUrl = trim((string) ($item['booking_url'] ?? ''));
                     $originPoint  = trim((string) ($item['origin_terminal'] ?? '')) ?: trim((string) ($item['origin_city'] ?? 'Titik Asal'));
                     $destPoint    = trim((string) ($item['destination_terminal'] ?? '')) ?: trim((string) ($item['destination_city'] ?? 'Titik Tujuan'));
 
@@ -224,7 +223,16 @@
                             <div class="demo-note">Tautan membuka halaman pemesanan platform untuk rute dan tanggal tersebut. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
                         </div>
                     </div>
-                </div>
+                </div><?php
+$safeTargetUrl = preg_match('#^https?://#i', $targetUrl) ? esc($targetUrl, 'attr') : '';
+?>
+<?php if ($safeTargetUrl !== ''): ?>
+    <a href="<?= $safeTargetUrl ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Booking <?= esc($operatorName) ?>
+    </a>
+<?php else: ?>
+    <span><?= esc($operatorName) ?></span>
+<?php endif; ?>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

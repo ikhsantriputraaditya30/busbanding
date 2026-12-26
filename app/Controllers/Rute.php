@@ -114,19 +114,13 @@ class Rute extends BaseController
             ->limit(10)
             ->get()
             ->getResultArray();
-
         $operators = $db->table('schedules s')
-            ->select('bo.operator_name, COUNT(s.id) AS total_schedules, MIN(s.price) AS min_price')
-            ->join('buses b', 'b.id = s.bus_id')
-            ->join('bus_operators bo', 'bo.id = b.operator_id')
-            ->where('s.route_id', $routeId)
-            ->whereIn('s.status', ['tersedia', 'active'])
-            ->groupBy('bo.id, bo.operator_name')
-            ->orderBy('min_price', 'ASC')
-            ->limit(8)
-            ->get()
-            ->getResultArray();
-
+    ->select('bo.id, bo.operator_name, bo.booking_url, COUNT(s.id) AS total_schedules, MIN(s.price) AS min_price')
+    ->join('buses b', 'b.id = s.bus_id', 'left')
+    ->join('bus_operators bo', 'bo.id = b.operator_id', 'left')
+    ->groupBy('bo.id, bo.operator_name, bo.booking_url')
+    ->get()
+    ->getResultArray();
         $related = $db->table('routes r')
             ->select('r.id, a.city_name AS origin, b.city_name AS destination,
                 COUNT(s.id) AS total_schedules, MIN(s.price) AS min_price')
@@ -221,6 +215,8 @@ class Rute extends BaseController
             ->select('r.id, r.origin_city_id, r.destination_city_id, r.distance_km,
                 r.estimated_duration, COALESCE(r.updated_at, r.created_at) AS last_update,
                 a.city_name AS origin, b.city_name AS destination,
+                a.latitude AS origin_lat, a.longitude AS origin_lng,
+                b.latitude AS destination_lat, b.longitude AS destination_lng,
                 COUNT(s.id) AS total_schedules, MIN(s.price) AS min_price,
                 MAX(s.price) AS max_price, MAX(s.scraped_at) AS scraped_at')
             ->join('cities a', 'a.id = r.origin_city_id')
@@ -228,7 +224,8 @@ class Rute extends BaseController
             ->join('schedules s', 's.route_id = r.id', 'left')
             ->where('r.id', $routeId)
             ->groupBy('r.id, r.origin_city_id, r.destination_city_id, r.distance_km,
-                r.estimated_duration, r.updated_at, r.created_at, a.city_name, b.city_name')
+                r.estimated_duration, r.updated_at, r.created_at, a.city_name, b.city_name,
+                a.latitude, a.longitude, b.latitude, b.longitude')
             ->get()
             ->getRowArray();
     }

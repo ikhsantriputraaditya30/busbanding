@@ -71,6 +71,8 @@ $total       = (int) $route['total_schedules'];
             </p>
         <?php endif; ?>
 
+        <?= view('partials/route_map', ['route' => $route]) ?>
+
         <div class="route-search-card">
             <div class="row g-3 align-items-end">
                 <div class="col-md-5">
