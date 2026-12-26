@@ -123,6 +123,12 @@ abstract class CrudController extends BaseController
         }
 
         foreach ($fields as $name => $field) {
+            // Kolom opsional yang kosong disimpan sebagai NULL
+            if ($data[$name] === '' && str_contains($field['rules'], 'permit_empty')) {
+                $data[$name] = null;
+                continue;
+            }
+
             if ($field['type'] === 'datetime-local') {
                 $data[$name] = date('Y-m-d H:i:s', strtotime($data[$name]));
             }
