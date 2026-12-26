@@ -88,7 +88,10 @@ class RouteCatalogSeeder extends Seeder
                     }
 
                     if ($hasLinks) {
-                        foreach ($platforms as $code) {
+                        if (isset($svc['platforms'])) {
+                            $db->table('schedule_platform_links')->where('schedule_id', $scheduleId)->whereNotIn('platform_code', $svc['platforms'])->delete();
+                        }
+                        foreach (array_intersect($platforms, $svc['platforms'] ?? $platforms) as $code) {
                             $url = $cfg->urlFor($svc, $code, $route);
                             $has = $db->table('schedule_platform_links')
                                 ->where('schedule_id', $scheduleId)

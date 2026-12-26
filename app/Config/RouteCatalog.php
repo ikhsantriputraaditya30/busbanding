@@ -90,7 +90,8 @@ class RouteCatalog extends BaseConfig
             ],
             'services'    => [
                 ['operator' => 'Safari Dharma Raya', 'class' => 'Executive',      'depart' => '07:00', 'from' => 'kebayoran_lama', 'to' => 'jombor',   'minutes' => 560, 'price' => 190000, 'source' => 'platform'],
-                ['operator' => 'U Trans',            'class' => 'Executive',      'depart' => '07:10', 'from' => 'pulo_gebang',    'to' => 'jombor',   'minutes' => 570, 'price' => 300000, 'source' => 'platform'],
+                ['operator' => 'U Trans', 'class' => 'Executive', 'depart' => '07:10', 'from' => 'pulo_gebang', 'to' => 'jombor', 'minutes' => 570, 'price' => 300000, 'source' => 'platform', 'platforms' => ['redbus', 'traveloka', 'app'], 'note' => 'Titik naik: Terminal Poris, BSD, Gading Serpong, Terminal Grogol, Tanjung Priok, Pulo Gebang, Bekasi Timur, Cikarang. Dijual lewat Traveloka, redBus, dan aplikasi U Trans.'],
+                ['operator' => 'U Trans', 'class' => 'Double Decker', 'depart' => '17:30', 'from' => 'grogol', 'to' => 'jombor', 'minutes' => 480, 'price' => 330000, 'source' => 'contoh', 'platforms' => ['redbus', 'traveloka', 'app'], 'note' => 'Titik naik: Terminal Poris, BSD, Gading Serpong, Terminal Grogol, Tanjung Priok, Pulo Gebang, Bekasi Timur, Cikarang. Dijual lewat Traveloka, redBus, dan aplikasi U Trans.'],
                 ['operator' => 'BRAVE',              'class' => 'Executive',      'depart' => '07:20', 'from' => 'pulo_gebang',    'to' => 'giwangan', 'minutes' => 595, 'price' => 280000, 'source' => 'platform'],
                 ['operator' => 'Adibuzz',            'class' => 'Executive',      'depart' => '07:30', 'from' => 'pulo_gebang',    'to' => 'jombor',   'minutes' => 600, 'price' => 230000, 'source' => 'contoh'],
                 ['operator' => 'PO Santoso',         'class' => 'Patas',          'depart' => '14:00', 'from' => 'kalideres',      'to' => 'jombor',   'minutes' => 900, 'price' => 164000, 'source' => 'platform'],
@@ -104,6 +105,127 @@ class RouteCatalog extends BaseConfig
             ],
         ],
     ];
+
+    public array $moreTerminals = [
+        'kampung_rambutan' => ['name' => 'Terminal Kampung Rambutan, Jakarta Timur', 'lat' => -6.3100, 'lng' => 106.8830],
+        'anak_air'         => ['name' => 'Terminal Anak Air, Padang',                'lat' => -0.8900, 'lng' => 100.3700],
+        'padang_pool'      => ['name' => 'Pool operator, Padang (lokasi perkiraan)', 'lat' => -0.9492, 'lng' => 100.3543],
+    ];
+
+    public array $moreRoutes = [
+        'jakarta-padang' => [
+            'title'       => 'Bus Jakarta ke Padang',
+            'origin'      => 'Jakarta',
+            'destination' => 'Padang',
+            'distance_km' => 1300,
+            'minutes'     => 2160,
+            'duration'    => '36 jam',
+            'waypoints'   => [
+                [-5.9300, 106.0100], [-5.8700, 105.7500], [-5.4300, 105.2600],
+                [-2.9760, 104.7750], [-1.6100, 103.6100], [-0.7900, 100.6500],
+            ],
+            'routeLinks'  => [
+                'redbus'    => 'https://www.redbus.id/tiket-bus/jakarta-ke-padang',
+                'traveloka' => 'https://www.traveloka.com/id-id/bus-and-shuttle/route/jakarta.padang',
+                'tiket'     => 'https://www.tiket.com/id-id/bus-travel/rute/jakarta-ke-padang',
+            ],
+            'services'    => [
+                ['operator' => 'ANS',                   'class' => 'Executive',       'depart' => '08:30', 'from' => 'kampung_rambutan', 'to' => 'padang_pool', 'minutes' => 2160, 'price' => 650000, 'source' => 'platform'],
+                ['operator' => 'ANS',                   'class' => 'Executive',       'depart' => '11:00', 'from' => 'kampung_rambutan', 'to' => 'padang_pool', 'minutes' => 2160, 'price' => 650000, 'source' => 'platform'],
+                ['operator' => 'NPM',                   'class' => 'Executive',       'depart' => '10:00', 'from' => 'pulo_gebang',      'to' => 'padang_pool', 'minutes' => 2195, 'price' => 500000, 'source' => 'platform'],
+                ['operator' => 'NPM',                   'class' => 'Sutan Class',     'depart' => '08:30', 'from' => 'pulo_gebang',      'to' => 'padang_pool', 'minutes' => 2195, 'price' => 675000, 'source' => 'platform'],
+                ['operator' => 'Palala',                'class' => 'Super Executive', 'depart' => '09:10', 'from' => 'pondok_pinang',    'to' => 'anak_air',    'minutes' => 1980, 'price' => 710000, 'source' => 'platform'],
+                ['operator' => 'Sembodo',               'class' => 'Executive',       'depart' => '08:00', 'from' => 'pulo_gebang',      'to' => 'padang_pool', 'minutes' => 2160, 'price' => 785000, 'source' => 'platform'],
+                ['operator' => 'MPM',                   'class' => 'Executive',       'depart' => '08:30', 'from' => 'pulo_gebang',      'to' => 'anak_air',    'minutes' => 2100, 'price' => 643750, 'source' => 'platform'],
+                ['operator' => 'Transport Express Jaya','class' => 'Executive',       'depart' => '09:20', 'from' => 'kalideres',        'to' => 'anak_air',    'minutes' => 2100, 'price' => 490000, 'source' => 'platform'],
+                ['operator' => 'Tunas Antarnusa Muda',  'class' => 'Executive',       'depart' => '07:05', 'from' => 'pulo_gebang',      'to' => 'anak_air',    'minutes' => 2100, 'price' => 728000, 'source' => 'platform'],
+                ['operator' => 'Gumarang Jaya',         'class' => 'Executive',       'depart' => '10:30', 'from' => 'pulo_gebang',      'to' => 'anak_air',    'minutes' => 2160, 'price' => 675000, 'source' => 'contoh'],
+                ['operator' => 'Al Hijrah',             'class' => 'Executive',       'depart' => '10:00', 'from' => 'pulo_gebang',      'to' => 'anak_air',    'minutes' => 2160, 'price' => 600000, 'source' => 'contoh'],
+            ],
+        ],
+    ];
+
+    public array $extraTerminals = [
+        'cibinong'      => ['name' => 'Pool Gunung Harta Cibinong, Bogor',         'lat' => -6.4817, 'lng' => 106.8540],
+        'pluit'         => ['name' => 'Pool Pluit, Jakarta Utara',                  'lat' => -6.1270, 'lng' => 106.7900],
+        'seloaji'       => ['name' => 'Terminal Seloaji, Ponorogo',                 'lat' => -7.8650, 'lng' => 111.4700],
+        'ponorogo_pool' => ['name' => 'Pool operator, Ponorogo (lokasi perkiraan)', 'lat' => -7.8714, 'lng' => 111.4624],
+        'mengwi'        => ['name' => 'Terminal Mengwi, Badung, Bali',              'lat' => -8.5694, 'lng' => 115.1695],
+        'ubung'         => ['name' => 'Terminal Ubung, Denpasar',                   'lat' => -8.6230, 'lng' => 115.2000],
+        'denpasar_pool' => ['name' => 'Pool operator, Denpasar (lokasi perkiraan)', 'lat' => -8.6500, 'lng' => 115.2167],
+    ];
+
+    public array $extraRoutes = [
+
+        'jakarta-ponorogo' => [
+            'title'       => 'Bus Jakarta ke Ponorogo',
+            'origin'      => 'Jakarta',
+            'destination' => 'Ponorogo',
+            'distance_km' => 600,
+            'minutes'     => 600,
+            'duration'    => '10 jam',
+            'waypoints'   => [
+                [-6.4146, 107.4593], [-6.7320, 108.5523], [-6.9932, 110.4203],
+                [-7.5560, 110.8300], [-7.6300, 111.5230],
+            ],
+            'routeLinks'  => [
+                'redbus'    => 'https://www.redbus.id/tiket-bus/jakarta-ke-ponorogo',
+                'traveloka' => 'https://www.traveloka.com/id-id/bus-and-shuttle/to/ponorogo',
+                'tiket'     => 'https://www.tiket.com/id-id/bus-travel/rute/jakarta-ke-ponorogo',
+            ],
+            'services'    => [
+                ['operator' => 'Harapan Jaya',  'class' => 'Executive', 'depart' => '07:00', 'from' => 'pasar_rebo',    'to' => 'seloaji',       'minutes' => 540, 'price' => 335000, 'source' => 'platform'],
+                ['operator' => 'Harapan Jaya',  'class' => 'VIP',       'depart' => '07:30', 'from' => 'pasar_rebo',    'to' => 'seloaji',       'minutes' => 540, 'price' => 285000, 'source' => 'platform'],
+                ['operator' => 'Harapan Jaya',  'class' => 'VIP',       'depart' => '15:00', 'from' => 'pasar_rebo',    'to' => 'seloaji',       'minutes' => 540, 'price' => 285000, 'source' => 'platform'],
+                ['operator' => 'Gunung Harta',  'class' => 'Executive', 'depart' => '06:00', 'from' => 'cibinong',      'to' => 'ponorogo_pool', 'minutes' => 780, 'price' => 270000, 'source' => 'platform'],
+                ['operator' => 'Garuda Mas',    'class' => 'Executive', 'depart' => '14:00', 'from' => 'kalideres',     'to' => 'seloaji',       'minutes' => 870, 'price' => 220000, 'source' => 'platform'],
+                ['operator' => 'Kramat Djati',  'class' => 'Executive', 'depart' => '15:00', 'from' => 'pondok_pinang', 'to' => 'seloaji',       'minutes' => 870, 'price' => 260000, 'source' => 'platform'],
+                ['operator' => 'Pahala Kencana','class' => 'Executive', 'depart' => '14:25', 'from' => 'pulo_gebang',   'to' => 'seloaji',       'minutes' => 600, 'price' => 190000, 'source' => 'platform'],
+                ['operator' => 'Haryanto',      'class' => 'Executive', 'depart' => '17:00', 'from' => 'pluit',         'to' => 'seloaji',       'minutes' => 570, 'price' => 315000, 'source' => 'platform'],
+                ['operator' => 'Agra Mas',      'class' => 'Executive', 'depart' => '05:00', 'from' => 'pulo_gebang',   'to' => 'seloaji',       'minutes' => 495, 'price' => 250000, 'source' => 'contoh'],
+                ['operator' => 'Mayora Trans',  'class' => 'Executive', 'depart' => '17:00', 'from' => 'lebak_bulus',   'to' => 'seloaji',       'minutes' => 600, 'price' => 305000, 'source' => 'contoh'],
+                ['operator' => 'Rosalia Indah', 'class' => 'Executive', 'depart' => '15:30', 'from' => 'pulo_gebang',   'to' => 'seloaji',       'minutes' => 600, 'price' => 330000, 'source' => 'contoh'],
+                ['operator' => 'Sinar Jaya',    'class' => 'Executive', 'depart' => '16:00', 'from' => 'tanjung_priok', 'to' => 'seloaji',       'minutes' => 630, 'price' => 300000, 'source' => 'contoh'],
+            ],
+        ],
+
+        'jakarta-denpasar' => [
+            'title'       => 'Bus Jakarta ke Bali (Denpasar)',
+            'origin'      => 'Jakarta',
+            'destination' => 'Denpasar',
+            'distance_km' => 1150,
+            'minutes'     => 1560,
+            'duration'    => '26 jam',
+            'waypoints'   => [
+                [-6.4146, 107.4593], [-6.7320, 108.5523], [-6.9932, 110.4203],
+                [-7.2575, 112.7521], [-7.7500, 113.2200], [-8.1500, 114.3700], [-8.1700, 114.4400],
+            ],
+            'routeLinks'  => [
+                'redbus'    => 'https://www.redbus.id/tiket-bus/jakarta-ke-denpasar',
+                'traveloka' => 'https://www.traveloka.com/id-id/bus-and-shuttle/route/jakarta.denpasar',
+                'tiket'     => 'https://www.tiket.com/id-id/bus-travel/rute/jakarta-ke-denpasar',
+            ],
+            'services'    => [
+                ['operator' => 'Kramat Djati',   'class' => 'Executive', 'depart' => '11:00', 'from' => 'pondok_pinang',    'to' => 'mengwi',        'minutes' => 1620, 'price' => 575000, 'source' => 'platform'],
+                ['operator' => 'Sinar Jaya',     'class' => 'Executive', 'depart' => '10:30', 'from' => 'kampung_rambutan', 'to' => 'ubung',         'minutes' => 1405, 'price' => 630000, 'source' => 'platform'],
+                ['operator' => 'Gunung Harta',   'class' => 'Executive', 'depart' => '10:30', 'from' => 'pasar_rebo',       'to' => 'denpasar_pool', 'minutes' => 1560, 'price' => 610000, 'source' => 'platform'],
+                ['operator' => 'Madu Kismo',     'class' => 'Executive', 'depart' => '11:30', 'from' => 'kampung_rambutan', 'to' => 'denpasar_pool', 'minutes' => 1655, 'price' => 560000, 'source' => 'platform'],
+                ['operator' => 'Pahala Kencana', 'class' => 'Executive', 'depart' => '14:00', 'from' => 'pasar_rebo',       'to' => 'mengwi',        'minutes' => 1560, 'price' => 560000, 'source' => 'platform'],
+                ['operator' => 'Wafaa Holiday',  'class' => 'Executive', 'depart' => '13:15', 'from' => 'pulo_gebang',      'to' => 'mengwi',        'minutes' => 1470, 'price' => 545000, 'source' => 'platform'],
+                ['operator' => 'Tiara Mas',      'class' => 'Executive', 'depart' => '18:00', 'from' => 'pulo_gebang',      'to' => 'mengwi',        'minutes' => 1470, 'price' => 560000, 'source' => 'platform'],
+                ['operator' => 'Lorena',         'class' => 'Executive', 'depart' => '13:30', 'from' => 'pulo_gebang',      'to' => 'mengwi',        'minutes' => 1500, 'price' => 665000, 'source' => 'platform'],
+                ['operator' => 'Nusa Bali',      'class' => 'Executive', 'depart' => '14:30', 'from' => 'pulo_gebang',      'to' => 'mengwi',        'minutes' => 1500, 'price' => 580000, 'source' => 'contoh'],
+                ['operator' => 'Sari Indah',     'class' => 'Executive', 'depart' => '19:30', 'from' => 'pulo_gebang',      'to' => 'mengwi',        'minutes' => 1500, 'price' => 480000, 'source' => 'contoh'],
+            ],
+        ],
+    ];
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->terminals = array_merge($this->terminals, $this->moreTerminals, $this->extraTerminals);
+        $this->routes    = array_merge($this->routes, $this->moreRoutes, $this->extraRoutes);
+    }
 
     public function busName(array $svc): string
     {

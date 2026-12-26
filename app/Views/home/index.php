@@ -134,6 +134,17 @@
                         <small class="route-meta">
                             <?= (int) $r['total_jadwal'] > 0 ? (int) $r['total_jadwal'] . ' jadwal tersedia' : 'Pilih tanggal untuk melihat tiket' ?>
                         </small>
+                        <?php if (!empty($r['buses'])): ?>
+                            <ul class="route-buses">
+                                <?php foreach ($r['buses'] as $b): ?>
+                                    <li>
+                                        <span><?= esc($b['operator']) ?></span>
+                                        <strong>Rp<?= number_format((float) $b['min_price'], 0, ',', '.') ?></strong>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                            <span class="route-more">Lihat semua bus &rarr;</span>
+                        <?php endif; ?>
                     </a>
                 </div>
             <?php endforeach; ?>

@@ -30,7 +30,7 @@
     .jm-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
     .jm-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 10px 4px; text-align: center; text-decoration: none; }
     .jm-actions a:hover { filter: brightness(1.12); color: #fff; }
-    .jm-redbus { background: #d9272e; } .jm-traveloka { background: #1677d2; } .jm-tiket { background: #0b5ed7; }
+    .jm-actions { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); } .jm-app { background: #0f766e; } .jm-note-op { color: #55657d; font-size: .8rem; margin-top: 6px; } .jm-redbus { background: #d9272e; } .jm-traveloka { background: #1677d2; } .jm-tiket { background: #0b5ed7; }
     .jm-showmap { background: none; border: 0; padding: 0; margin-top: 8px; color: #1d4ed8; font-weight: 600; font-size: .85rem; cursor: pointer; }
     .jm-note { font-size: .82rem; color: #55657d; margin-top: 22px; line-height: 1.6; }
     @media (max-width: 767px) { .jm-card { grid-template-columns: 1fr; } }
@@ -45,6 +45,9 @@
         'jakarta-malang'     => 'Jakarta - Malang',
         'jakarta-surabaya'   => 'Jakarta - Surabaya',
         'jakarta-yogyakarta' => 'Jakarta - Yogyakarta',
+        'jakarta-padang'     => 'Jakarta - Padang',
+        'jakarta-ponorogo'   => 'Jakarta - Ponorogo',
+        'jakarta-denpasar'   => 'Jakarta - Bali',
     ];
 ?>
 
@@ -104,6 +107,7 @@
                             <div class="jm-points">
                                 <i class="bi bi-geo-alt"></i> <?= esc($it['from']) ?> &rarr; <?= esc($it['to']) ?>
                             </div>
+                            <?php if (! empty($it['note'])): ?><div class="jm-note-op"><i class="bi bi-info-circle"></i> <?= esc($it['note']) ?></div><?php endif; ?>
                             <button type="button" class="jm-showmap" data-id="<?= (int) $it['id'] ?>">
                                 <i class="bi bi-map"></i> Lihat di peta
                             </button>
@@ -132,6 +136,8 @@
         <?php endif; ?>
     </div>
 </section>
+
+<?= $this->include('bus_route/feedback', ['routeKey' => $here]) ?>
 
 <?php if (! empty($items)): ?>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>

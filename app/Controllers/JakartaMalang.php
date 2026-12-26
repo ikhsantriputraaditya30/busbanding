@@ -132,6 +132,7 @@ class JakartaMalang extends BaseController
         }
 
         return view('jakarta_malang/index', [
+            'routeKey' => 'jakarta-malang',
             'title'    => 'Bus Jakarta - Malang | RouteMate',
             'items'    => $items,
             'dates'    => $dates,

@@ -1,0 +1,77 @@
+{
+    "27 Trans":  {
+                     "redbus":  "https://www.redbus.id/en/travels/27-trans",
+                     "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/27-trans",
+                     "tiket":  "https://www.tiket.com/bus-travel/po/27-trans"
+                 },
+    "MTrans":  {
+                   "tiket":  "https://www.tiket.com/bus-travel/po/mtrans"
+               },
+    "Sinar Jaya":  {
+                       "redbus":  "https://redbus.id/en/travels/sinar-jaya",
+                       "traveloka":  "https://www.traveloka.com/en-id/tiket-bus-travel/sinar-jaya"
+                   },
+    "Safari Dharma Raya":  {
+                               "tiket":  "https://www.tiket.com/id-id/bus-travel/po/safari-dharma-raya"
+                           },
+    "Semeru Trans":  {
+                         "redbus":  "https://www.redbus.id/en/travels/semeru-trans",
+                         "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/semeru-trans"
+                     },
+    "Juragan 99":  {
+                       "redbus":  "https://www.redbus.id/en/travels/juragan-99",
+                       "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/juragan99"
+                   },
+    "Handoyo":  {
+                    "redbus":  "https://www.redbus.id/en/travels/handoyo",
+                    "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/handoyo"
+                },
+    "Gunung Harta":  {
+                         "redbus":  "https://www.redbus.id/en/travels/gunung-harta",
+                         "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/gunung-harta-solutions",
+                         "tiket":  "https://www.tiket.com/en-id/bus-travel/po/gunung-harta-solution"
+                     },
+    "DAMRI":  {
+                  "redbus":  "https://www.redbus.id/en/travels/damri",
+                  "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/damri"
+              },
+    "Agra Mas":  {
+                     "redbus":  "https://www.redbus.id/en/travels/agramas",
+                     "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/agra-mas",
+                     "tiket":  "https://www.tiket.com/bus-travel/po/agramas"
+                 },
+    "BRAVE":  {
+                  "tiket":  "https://www.tiket.com/en-id/bus-travel/po/brave"
+              },
+    "Cititrans":  {
+                      "redbus":  "https://www.redbus.id/en/travels/cititrans",
+                      "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/cititrans",
+                      "tiket":  "https://www.tiket.com/en-id/bus-travel/po/travel-cititrans"
+                  },
+    "Rosalia Indah":  {
+                          "traveloka":  "https://traveloka.com/en-id/bus-and-shuttle/provider/rosalia-indah"
+                      },
+    "Harapan Jaya":  {
+                         "redbus":  "https://www.redbus.id/en/travels/harapan-jaya",
+                         "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/harapan-jaya"
+                     },
+    "Sumber Alam":  {
+                        "tiket":  "https://www.tiket.com/en-id/bus-travel/po/sumber-alam"
+                    },
+    "Medali Mas":  {
+                       "redbus":  "https://www.redbus.id/en/travels/medali-mas",
+                       "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/medali-mas",
+                       "tiket":  "https://www.tiket.com/en-id/bus-travel/po/medali-mas"
+                   },
+    "Kramat Djati":  {
+                         "redbus":  "https://www.redbus.id/en/travels/kramat-djati",
+                         "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/kramat-djati-jakarta"
+                     },
+    "Tiara Mas":  {
+                      "redbus":  "https://www.redbus.id/en/travels/tiara-mas",
+                      "traveloka":  "https://www.traveloka.com/en-id/bus-and-shuttle/provider/PO-Tiara-Mas.PTTiaramasTransportAPI"
+                  },
+    "Haryanto":  {
+                     "tiket":  "https://www.tiket.com/en-id/bus-travel/po/haryanto"
+                 }
+}

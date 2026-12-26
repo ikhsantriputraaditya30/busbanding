@@ -113,11 +113,21 @@ class RouteBus extends BaseController
 
             $buttons = [];
             foreach ($platforms as $code => $p) {
+                if (! in_array($code, $svc['platforms'] ?? ['redbus', 'traveloka', 'tiket'], true)) {
+                    continue;
+                }
                 $url = $stored[(int) $s['id']][$code] ?? $cfg->urlFor($svc, $code, $route);
                 if (strpos($url, 'https://') !== 0) {
                     $url = $route['routeLinks'][$code];
                 }
                 $buttons[] = ['label' => $p['label'], 'class' => $p['class'], 'url' => $url];
+            }
+
+if (in_array('app', $svc['platforms'] ?? [], true)) {
+                $appUrl = $cfg->discovered($svc['operator'], 'app');
+                if ($appUrl !== null && strpos($appUrl, 'https://') === 0) {
+                    $buttons[] = ['label' => 'Aplikasi ' . $svc['operator'], 'class' => 'jm-app', 'url' => $appUrl];
+                }
             }
 
             $price    = (float) $s['price'];
@@ -136,6 +146,7 @@ class RouteBus extends BaseController
                 'price'    => $price,
                 'example'  => ($svc['source'] ?? '') === 'contoh',
                 'buttons'  => $buttons,
+                'note'     => (string) ($svc['note'] ?? ''),
             ];
 
             $mapSchedule[(int) $s['id']] = ['from' => $svc['from'], 'to' => $svc['to']];
@@ -158,6 +169,7 @@ class RouteBus extends BaseController
         return view('bus_route/index', [
             'title'       => $route['title'] . ' | RouteMate',
             'heading'     => $route['title'],
+            'routeKey'    => $slug,
             'origin'      => $route['origin'],
             'destination' => $route['destination'],
             'items'       => $items,

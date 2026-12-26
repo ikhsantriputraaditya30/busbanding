@@ -65,3 +65,5 @@ $routes->get('jakarta-malang', 'JakartaMalang::index');
 // Halaman bus per rute (Surabaya, Yogyakarta)
 $routes->get('rute-bus', 'RouteBus::index');
 $routes->get('rute-bus/(:segment)', 'RouteBus::show/$1');
+// Ulasan rute (hanya untuk user yang login)
+$routes->post('feedback', 'Feedback::store');

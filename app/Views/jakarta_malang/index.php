@@ -120,6 +120,8 @@
     </div>
 </section>
 
+<?= $this->include('bus_route/feedback', ['routeKey' => 'jakarta-malang']) ?>
+
 <?php if (! empty($items)): ?>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>

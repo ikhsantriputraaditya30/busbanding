@@ -1102,3 +1102,10 @@ body {
 .coin-panel .coin-bar > div { height:100%; width:0; background:var(--yellow); transition:width .15s linear; }
 .coin-fly { position:fixed; z-index:2000; display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:var(--yellow); color:var(--navy); font-size:20px; box-shadow:0 4px 14px rgba(16,43,80,.3); pointer-events:none; }
 @media (prefers-reduced-motion: reduce) { .coin-chip.coin-bump .coin-icon { animation:none; } }
+
+
+/* Daftar bus di kartu rute pilihan */
+.route-buses { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,0.25); display: grid; gap: 6px; }
+.route-buses li { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; color: rgba(255,255,255,0.92); }
+.route-buses strong { color: var(--yellow); white-space: nowrap; }
+.route-more { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--yellow); }
