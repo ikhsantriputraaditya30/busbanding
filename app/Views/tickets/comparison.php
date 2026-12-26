@@ -103,44 +103,87 @@
             ];
         ?>
         <div class="row g-3">
-            <?php foreach ($schedules as $i => $item): ?>
+            
+<?php foreach ($schedules as $i => $item): ?>
 
-                    $platformName = trim((string) ($item['platform_name'] ?? 'Aplikasi Tiket'));
-                    $operatorName = trim((string) ($item['operator_name'] ?? 'Operator Bus'));
-                    $busName      = trim((string) ($item['bus_name'] ?? ''));
-                    $busType      = trim((string) ($item['bus_type'] ?? ''));
-                    $busTitle     = $operatorName . ($busType !== '' ? ', ' . $busType : ($busName !== '' ? ', ' . $busName : ''));
-                    $targetUrl = trim((string) ($item['booking_url'] ?? ''));
-                    $originPoint  = trim((string) ($item['origin_terminal'] ?? '')) ?: trim((string) ($item['origin_city'] ?? 'Titik Asal'));
-                    $destPoint    = trim((string) ($item['destination_terminal'] ?? '')) ?: trim((string) ($item['destination_city'] ?? 'Titik Tujuan'));
+    <?php
+        $operatorName = trim((string) ($item['operator_name'] ?? 'Operator Bus'));
 
-                    $depTs        = ! empty($item['departure_time']) ? strtotime((string) $item['departure_time']) : false;
-                    $arrTs        = ! empty($item['arrival_time']) ? strtotime((string) $item['arrival_time']) : false;
-                    $depJam       = $depTs ? date('H:i', $depTs) : esc((string) ($item['departure_time'] ?? '-'));
-                    $arrJam       = $arrTs ? date('H:i', $arrTs) : esc((string) ($item['arrival_time'] ?? '-'));
-                    $durMin       = ! empty($item['duration_minutes']) ? (int) $item['duration_minutes'] : (($depTs && $arrTs && $arrTs > $depTs) ? (int) round(($arrTs - $depTs) / 60) : 0);
-                    $durText      = $durMin > 0 ? floor($durMin / 60) . 'j ' . str_pad((string) ($durMin % 60), 2, '0', STR_PAD_LEFT) . 'm' : 'Langsung';
+        $platformName = trim((string) ($item['platform_name'] ?? 'Aplikasi Tiket'));
 
-                    $availSeats   = isset($item['available_seats']) && $item['available_seats'] !== null ? (int) $item['available_seats'] : 15;
-                    $totalSeats   = isset($item['total_seats']) && $item['total_seats'] !== null && (int) $item['total_seats'] >= $availSeats ? (int) $item['total_seats'] : ($availSeats + 10);
-                    $ratingVal    = isset($item['rating']) && $item['rating'] !== null ? number_format((float) $item['rating'], 1) : '4.7';
-                    $reviewCount  = isset($item['review_count']) && $item['review_count'] !== null ? str_pad((string) (int) $item['review_count'], 2, '0', STR_PAD_LEFT) : '24';
+        $busName = trim((string) ($item['bus_name'] ?? ''));
+        $busType = trim((string) ($item['bus_type'] ?? ''));
 
-                    $facRaw       = trim((string) ($item['facilities'] ?? ''));
-                    $facList      = $facRaw !== '' ? array_values(array_filter(array_map('trim', explode(',', $facRaw)))) : ['AC', 'USB/Port', 'Selimut', 'Snack'];
-                    $extraFacCnt  = max(0, count($facList) - 4);
-                    $shownFacs    = array_slice($facList, 0, 4);
+        $busTitle = $operatorName .
+            ($busType !== '' ? ', ' . $busType : ($busName !== '' ? ', ' . $busName : ''));
 
-                    $badgeRaw     = trim((string) ($item['badges'] ?? ''));
-                    $badgeList    = $badgeRaw !== '' ? array_values(array_filter(array_map('trim', explode(',', $badgeRaw)))) : ['Via Tol', 'Dapat dijadwal ulang'];
+        $targetUrl = trim((string) ($item['booking_url'] ?? ''));
 
-                    $extPhoto     = trim((string) ($item['photo_exterior'] ?? '')) ?: $defaultExtPhotos[$i % count($defaultExtPhotos)];
-                    $intPhoto     = trim((string) ($item['photo_interior'] ?? '')) ?: $defaultIntPhotos[$i % count($defaultIntPhotos)];
-                    $morePhotos   = isset($item['extra_photos_count']) && $item['extra_photos_count'] !== null ? (int) $item['extra_photos_count'] : 15;
+        $originPoint = trim((string) ($item['origin_terminal'] ?? ''))
+            ?: trim((string) ($item['origin_city'] ?? 'Titik Asal'));
 
-                    $isValidUrl   = $targetUrl !== '' && preg_match('/^(https?:\/\/|[a-zA-Z][a-zA-Z0-9+.-]*:\/\/)/', $targetUrl);
-                ?>
-                <div class="col-md-6 col-lg-4">
+        $destPoint = trim((string) ($item['destination_terminal'] ?? ''))
+            ?: trim((string) ($item['destination_city'] ?? 'Titik Tujuan'));
+
+        $depTs = !empty($item['departure_time'])
+            ? strtotime((string) $item['departure_time']) : false;
+
+        $arrTs = !empty($item['arrival_time'])
+            ? strtotime((string) $item['arrival_time']) : false;
+
+        $depJam = $depTs ? date('H:i', $depTs) : '-';
+        $arrJam = $arrTs ? date('H:i', $arrTs) : '-';
+
+        $durMin = !empty($item['duration_minutes'])
+            ? (int) $item['duration_minutes']
+            : (($depTs && $arrTs && $arrTs > $depTs)
+                ? (int) round(($arrTs - $depTs) / 60) : 0);
+
+        $durText = $durMin > 0
+            ? floor($durMin / 60) . 'j ' .
+                str_pad((string) ($durMin % 60), 2, '0', STR_PAD_LEFT) . 'm'
+            : 'Langsung';
+
+        $availSeats = isset($item['available_seats'])
+            ? (int) $item['available_seats'] : 15;
+
+        $totalSeats = isset($item['total_seats']) &&
+            (int) $item['total_seats'] >= $availSeats
+            ? (int) $item['total_seats'] : ($availSeats + 10);
+
+        $ratingVal = isset($item['rating'])
+            ? number_format((float) $item['rating'], 1) : '4.7';
+
+        $reviewCount = isset($item['review_count'])
+            ? str_pad((string) (int) $item['review_count'], 2, '0', STR_PAD_LEFT) : '24';
+
+        $facRaw = trim((string) ($item['facilities'] ?? ''));
+
+        $facList = $facRaw !== ''
+            ? array_values(array_filter(array_map('trim', explode(',', $facRaw))))
+            : ['AC', 'USB/Port', 'Selimut', 'Snack'];
+
+        $extraFacCnt = max(0, count($facList) - 4);
+        $shownFacs = array_slice($facList, 0, 4);
+
+        $badgeRaw = trim((string) ($item['badges'] ?? ''));
+
+        $badgeList = $badgeRaw !== ''
+            ? array_values(array_filter(array_map('trim', explode(',', $badgeRaw))))
+            : ['Via Tol', 'Dapat dijadwal ulang'];
+
+        $extPhoto = trim((string) ($item['photo_exterior'] ?? ''))
+            ?: $defaultExtPhotos[$i % count($defaultExtPhotos)];
+
+        $intPhoto = trim((string) ($item['photo_interior'] ?? ''))
+            ?: $defaultIntPhotos[$i % count($defaultIntPhotos)];
+
+        $morePhotos = isset($item['extra_photos_count'])
+            ? (int) $item['extra_photos_count'] : 15;
+    ?>
+
+    <div class="col-md-6 col-lg-4">
+
                     <div class="bus-card">
                         <div>
                             <div class="d-flex justify-content-between align-items-start gap-2">
@@ -223,16 +266,7 @@
                             <div class="demo-note">Tautan membuka halaman pemesanan platform untuk rute dan tanggal tersebut. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
                         </div>
                     </div>
-                </div><?php
-$safeTargetUrl = preg_match('#^https?://#i', $targetUrl) ? esc($targetUrl, 'attr') : '';
-?>
-<?php if ($safeTargetUrl !== ''): ?>
-    <a href="<?= $safeTargetUrl ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Booking <?= esc($operatorName) ?>
-    </a>
-<?php else: ?>
-    <span><?= esc($operatorName) ?></span>
-<?php endif; ?>
+                </div>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>

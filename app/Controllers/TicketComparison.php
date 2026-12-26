@@ -29,7 +29,7 @@ class TicketComparison extends BaseController
     ->select("s.id, s.departure_time, s.arrival_time, s.price, s.status,
           b.bus_name, bo.operator_name,
           r.distance_km, r.estimated_duration AS duration_text,
-          COALESCE(NULLIF(bo.booking_url, ''), r.booking_url) AS booking_url,
+          bo.booking_url AS booking_url,
           co.city_name AS origin_city, cd.city_name AS destination_city")
             ->join('routes r', 'r.id = s.route_id', 'left')
             ->join('cities co', 'co.id = r.origin_city_id', 'left')
