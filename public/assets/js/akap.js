@@ -269,3 +269,25 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         }
     });
 })();
+// RM-FAVORIT
+(function () {
+    var hero = document.querySelector('.hero-section');
+    if (!hero) { return; }
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    var css = document.createElement('style');
+    css.textContent = '@keyframes rmJalan{from{left:-10%}to{left:105%}}' +
+        '#rm-fav{text-align:center;padding:28px 12px;background:#f4f7fc}' +
+        '#rm-fav a{display:inline-block;margin:5px;padding:10px 18px;border-radius:30px;background:#fff;color:#102b50;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(16,43,80,.12);transition:.2s}' +
+        '#rm-fav a:hover{background:#ffc928;transform:translateY(-3px)}' +
+        '.rm-jalan{position:relative;height:34px;overflow:hidden;border-bottom:3px dashed #9db4d8;margin-top:16px}' +
+        '.rm-jalan i{position:absolute;bottom:0;font-size:26px;color:#1769e0;animation:rmJalan 8s linear infinite}';
+    document.head.appendChild(css);
+    var kotak = document.createElement('div');
+    kotak.id = 'rm-fav';
+    kotak.innerHTML = '<h5 class="fw-bold">Mau jalan ke mana dari Jakarta?</h5>' +
+        ['Bandung', 'Semarang', 'Yogyakarta', 'Surabaya', 'Malang', 'Denpasar'].map(function (k) {
+            return '<a href="' + dasar + 'rute?asal=Jakarta&tujuan=' + k + '">' + k + '</a>';
+        }).join('') +
+        '<div class="rm-jalan"><i class="bi bi-bus-front-fill"></i></div>';
+    hero.after(kotak);
+})();
