@@ -188,6 +188,10 @@ $pageClass = $pageClass ?? (
 </main>
 
 <!-- FOOTER -->
+<div class="alert alert-warning text-center rounded-0 m-0 px-3">
+    <i class="bi bi-info-circle"></i> Harga di platform RouteMate dan aplikasi redBus, Traveloka, serta tiket.com bisa berbeda. Kami di sini hanya membandingkan harga tiket di setiap platform. Cek harga akhir di aplikasi tujuan.
+</div>
+
 <footer class="footer-custom">
     <div class="container text-center">
 
@@ -213,5 +217,6 @@ $pageClass = $pageClass ?? (
 <?php if (!$adminActive): ?>
     <script src="<?= base_url('assets/js/scroll-coins.js') ?>"></script>
 <?php endif; ?>
+<script src="<?= base_url('assets/js/akap.js') ?>"></script>
 </body>
 </html>
