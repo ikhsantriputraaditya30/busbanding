@@ -68,14 +68,37 @@ $pageClass = $pageClass ?? (
             RouteMate
         </a>
 
-        <button class="navbar-toggler" type="button"
+        <?php if (!$adminActive): ?>
+            <div class="dropdown order-1 order-lg-4 ms-auto ms-lg-3 me-2 me-lg-0">
+                <button type="button" id="coinChip" class="coin-chip border"
+                        data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                        aria-expanded="false" aria-label="Koin saya">
+                    <span class="coin-icon"><i class="bi bi-coin"></i></span>
+                    <span id="coinTotal">0</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end coin-panel">
+                    <div class="small text-muted">Koin kamu</div>
+                    <div class="coin-panel-total mb-3" id="coinPanelTotal">0</div>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Hari ini</span>
+                        <span id="coinToday">0 / 30</span>
+                    </div>
+                    <div class="coin-bar mb-2">
+                        <div id="coinProgress" role="progressbar" aria-label="Progres koin berikutnya"
+                             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                    <p class="small text-muted mb-0" id="coinHint">Gulir ke bawah untuk mendapat koin berikutnya.</p>
+                </div>
+            </div>
+        <?php endif; ?>
+
+        <button class="navbar-toggler order-2" type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarMenu">
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse" id="navbarMenu">
-
+        <div class="collapse navbar-collapse order-3" id="navbarMenu">
             <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
                 <li class="nav-item">
@@ -187,5 +210,8 @@ $pageClass = $pageClass ?? (
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<?php if (!$adminActive): ?>
+    <script src="<?= base_url('assets/js/scroll-coins.js') ?>"></script>
+<?php endif; ?>
 </body>
 </html>

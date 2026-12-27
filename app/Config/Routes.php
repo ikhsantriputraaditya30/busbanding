@@ -59,3 +59,13 @@ $routes->group('admin', ['filter' => ['admin', 'csrf']], static function ($route
 });
 
 $routes->get('compare', 'TicketComparison::index');
+
+// Halaman bus Jakarta-Malang (peta, jam, tombol platform)
+$routes->get('jakarta-malang', 'JakartaMalang::index');
+// Halaman bus per rute (Surabaya, Yogyakarta)
+$routes->get('rute-bus', 'RouteBus::index');
+$routes->get('rute-bus/(:segment)', 'RouteBus::show/$1');
+// Ulasan rute (hanya untuk user yang login)
+$routes->post('feedback', 'Feedback::store');
+// Pencarian dari beranda -> halaman rute (peta + tombol platform)
+$routes->get('cari', 'Cari::index');

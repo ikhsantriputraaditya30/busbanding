@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<?php helper('platform') ?><!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -257,7 +257,7 @@
                             <div class="platform-actions">
                                 <?php foreach (($item['platform_links'] ?? []) as $platform): ?>
                                     <a class="<?= esc($platform['class'], 'attr') ?>"
-                                       href="<?= esc($platform['url'], 'attr') ?>"
+                                       href="<?= esc(platform_url_for($platform, $item), 'attr') ?>" target="_blank" rel="noopener noreferrer"
                                        rel="noopener noreferrer">
                                         <?= esc($platform['label']) ?> →
                                     </a>
