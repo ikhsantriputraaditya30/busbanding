@@ -139,3 +139,114 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         if (navigator.clipboard) { navigator.clipboard.writeText(nama).catch(function () {}); }
     });
 });
+// RM-MOBILE
+(function () {
+    var css = document.createElement('style');
+    css.textContent = '@media (max-width:768px){' +
+        '.jm-dates{display:flex;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding-bottom:8px;-webkit-overflow-scrolling:touch}' +
+        '.jm-dates a{flex:0 0 auto}' +
+        '#jmMap,#akap-map{height:320px!important}' +
+        '.jm-actions{display:flex;flex-direction:column;gap:8px}' +
+        '.jm-actions a{display:block;width:100%;text-align:center;padding:12px}' +
+        '.jm-card:active{transform:scale(.98)}' +
+        '#rm-ke-peta{position:fixed;right:16px;bottom:16px;z-index:1000;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.3)}}' +
+        '@media (min-width:769px){#rm-ke-peta{display:none}}';
+    document.head.appendChild(css);
+
+    var aktif = document.querySelector('.jm-dates a.active');
+    if (aktif) { aktif.parentNode.scrollLeft = aktif.offsetLeft - aktif.parentNode.offsetLeft; }
+
+    var peta = document.querySelector('#jmMap, #akap-map');
+    if (!peta) { return; }
+    var tombol = document.createElement('button');
+    tombol.id = 'rm-ke-peta';
+    tombol.type = 'button';
+    tombol.className = 'btn btn-warning fw-bold';
+    tombol.textContent = 'Lihat peta';
+    tombol.onclick = function () { peta.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    document.body.appendChild(tombol);
+
+    document.querySelectorAll('.jm-card').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+            if (e.target.closest('a, button')) { return; }
+            var lihat = card.querySelector('.jm-showmap');
+            if (lihat) { lihat.click(); }
+        });
+    });
+})();
+// RM-MOBILE2
+(function () {
+    var css = document.createElement('style');
+    css.textContent = '@media (max-width:768px){' +
+        'html,body{overflow-x:hidden}' +
+        'img,video,iframe{max-width:100%}' +
+        'h1{font-size:1.7rem!important}h2{font-size:1.4rem!important}' +
+        '.hero-section,.page-header,.page-banner,.cta-section{padding-top:36px!important;padding-bottom:56px!important;text-align:center}' +
+        '.btn{min-height:44px}' +
+        '.search-card{padding:18px!important}' +
+        '.search-card .btn,.cta-section .btn{width:100%}' +
+        '.card .btn.me-2{display:block;width:100%;margin-right:0!important}' +
+        'input,select,textarea{font-size:16px!important}' +
+        'table{display:block;overflow-x:auto}}' +
+        '.route-card:active,.news-card:active,.step-card:active,.bus-card:active,.btn:active{transform:scale(.97)}';
+    document.head.appendChild(css);
+})();
+// RM-NAVBAR
+(function () {
+    var dasar = document.currentScript.src.split('assets/js/')[0];
+    var masuk = document.querySelector('a[href$="/login"]');
+    var menu = [['', 'house-door-fill', 'Beranda'], ['fitur', 'grid-fill', 'Fitur'], ['rute', 'map-fill', 'Rute'], ['berita', 'newspaper', 'Berita'],
+        ['login', 'person-circle', masuk ? 'Masuk' : 'Akun']];
+    var nav = document.createElement('nav');
+    nav.id = 'rm-bawah';
+    menu.forEach(function (m) {
+        var a = document.createElement('a');
+        a.href = dasar + m[0];
+        a.innerHTML = '<i class="bi bi-' + m[1] + '"></i><span>' + m[2] + '</span>';
+        var jalur = location.href.split('?')[0].replace('index.php/', '').replace(/\/$/, '');
+        if (jalur === (dasar + m[0]).replace(/\/$/, '')) { a.className = 'aktif'; }
+        if (m[0] === 'login' && !masuk) {
+            a.onclick = function (e) {
+                var t = document.querySelector('.navbar-toggler');
+                if (t) { e.preventDefault(); window.scrollTo(0, 0); t.click(); }
+            };
+        }
+        nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+
+    var css = document.createElement('style');
+    css.textContent = '#rm-bawah{display:none}' +
+        '@media (max-width:991px){' +
+        '#rm-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1050;background:#102b50;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}' +
+        '#rm-bawah a{flex:1;display:flex;flex-direction:column;align-items:center;color:#c5d3ea;text-decoration:none;font-size:11px}' +
+        '#rm-bawah i{font-size:20px}' +
+        '#rm-bawah a.aktif{color:#ffc928;font-weight:700}' +
+        'body{padding-bottom:64px}' +
+        '#rm-ke-peta{bottom:76px!important}}';
+    document.head.appendChild(css);
+})();
+// RM-GRID
+(function () {
+    var css = document.createElement('style');
+    css.textContent = '@media (max-width:768px){' +
+        '.hero-icon{display:none}' +
+        '.hero-section{padding-bottom:40px!important}' +
+        '.hero-greeting{justify-content:center;text-align:left}' +
+        '.route-section,.how-section,.stats-section,.news-section,.cta-section,.route-list-section{padding-top:32px!important;padding-bottom:32px!important}' +
+        '.row:has(.route-card),.row:has(.step-card),.row:has(.feature-card),.stats-section .row{--bs-gutter-x:8px;--bs-gutter-y:8px}' +
+        '.row>div:has(.route-card){width:50%}' +
+        '.row>div:has(.step-card),.row>div:has(.feature-card){width:33.333%}' +
+        '.stats-section .row>div{width:25%}' +
+        '.route-card,.step-card,.feature-card{height:100%;padding:12px 8px!important}' +
+        '.route-cities{font-size:13px!important;gap:4px!important;flex-wrap:wrap}' +
+        '.route-meta,.route-buses li,.route-more{font-size:11px!important}' +
+        '.route-buses li{flex-direction:column;align-items:flex-start!important}' +
+        '.step-card i{font-size:24px!important;margin:8px 0!important}' +
+        '.step-card h5,.feature-card h3,.feature-card h4,.feature-card h5{font-size:12px!important}' +
+        '.step-card p,.feature-card p,.feature-card span{font-size:10.5px!important;line-height:1.4!important}' +
+        '.feature-card i{font-size:22px!important}' +
+        '.feature-card div:has(>i){width:44px!important;height:44px!important;margin-left:auto;margin-right:auto}' +
+        '.stat-number{font-size:22px!important}.stat-label{font-size:10px!important}}';
+    document.head.appendChild(css);
+})();
