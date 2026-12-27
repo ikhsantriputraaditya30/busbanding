@@ -124,6 +124,12 @@
         }
 
         s[0].onchange = s[1].onchange = function () { pasang(s[0], s[1], box, gambar); };
+        // RM-KARTU
+        var q = new URLSearchParams(location.search);
+        ['asal', 'tujuan'].forEach(function (nama, n) {
+            kota.forEach(function (k, i) { if (k.n === q.get(nama)) { s[n].value = i; } });
+        });
+        pasang(s[0], s[1], box, gambar);
     }
 })();
 // RM-OPERATOR
@@ -249,4 +255,101 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         '.feature-card div:has(>i){width:44px!important;height:44px!important;margin-left:auto;margin-right:auto}' +
         '.stat-number{font-size:22px!important}.stat-label{font-size:10px!important}}';
     document.head.appendChild(css);
+})();
+// RM-JURUSAN
+(function () {
+    var m = location.pathname.match(/(jakarta-malang)|rute-bus\/([a-z]+-[a-z]+)/);
+    if (!m) { return; }
+    var p = (m[1] || m[2]).split('-'), o = p[0], d = p[1];
+    document.querySelectorAll('.jm-actions a').forEach(function (a) {
+        if (a.hostname.indexOf('redbus') > -1) { a.href = 'https://www.redbus.id/tiket-bus/' + o + '-ke-' + d; }
+        if (a.hostname.indexOf('tiket.com') > -1) { a.href = 'https://www.tiket.com/id-id/bus-travel/rute/' + o + '-ke-' + d; }
+        if (a.hostname.indexOf('traveloka') > -1) {
+            a.href = 'https://www.traveloka.com/id-id/bus-and-shuttle/' + (d === 'ponorogo' ? 'to/ponorogo' : 'route/' + o + '.' + d);
+        }
+    });
+})();
+// RM-FAVORIT
+(function () {
+    var hero = document.querySelector('.hero-section');
+    if (!hero) { return; }
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    var css = document.createElement('style');
+    css.textContent = '@keyframes rmJalan{from{left:-10%}to{left:105%}}' +
+        '#rm-fav{text-align:center;padding:28px 12px;background:#f4f7fc}' +
+        '#rm-fav a{display:inline-block;margin:5px;padding:10px 18px;border-radius:30px;background:#fff;color:#102b50;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(16,43,80,.12);transition:.2s}' +
+        '#rm-fav a:hover{background:#ffc928;transform:translateY(-3px)}' +
+        '.rm-jalan{position:relative;height:34px;overflow:hidden;border-bottom:3px dashed #9db4d8;margin-top:16px}' +
+        '.rm-jalan i{position:absolute;bottom:0;font-size:26px;color:#1769e0;animation:rmJalan 8s linear infinite}';
+    document.head.appendChild(css);
+    var kotak = document.createElement('div');
+    kotak.id = 'rm-fav';
+    kotak.innerHTML = '<h5 class="fw-bold">Mau jalan ke mana dari Jakarta?</h5>' +
+        ['Bandung', 'Semarang', 'Yogyakarta', 'Surabaya', 'Malang', 'Denpasar'].map(function (k) {
+            return '<a href="' + dasar + 'rute?asal=Jakarta&tujuan=' + k + '">' + k + '</a>';
+        }).join('') +
+        '<div class="rm-jalan"><i class="bi bi-bus-front-fill"></i></div>';
+    hero.after(kotak);
+})();
+// RM-RINGKAS
+(function () {
+    var css = document.createElement('style');
+    var geser = 'body .row:has(.route-card),body .row:has(.step-card),body .row:has(.feature-card),body .row:has(.news-card)';
+    var isi = 'body .row>div:has(.route-card),body .row>div:has(.step-card),body .row>div:has(.feature-card),body .row>div:has(.news-card)';
+    css.textContent = '@media (max-width:768px){' +
+        '#pencarian,#pencarian>.container,#pencarian .search-card,.search-section,.search-card{margin-top:0!important;transform:none!important}' +
+        '#pencarian{padding-top:16px!important}' +
+        '#rm-fav{padding:16px 12px!important;white-space:nowrap;overflow-x:auto}' +
+        '#rm-fav a{padding:8px 14px}' +
+        '.rm-jalan{position:sticky;left:0;margin-top:8px!important}' +
+        '#pencarian form .row>div:nth-child(1),#pencarian form .row>div:nth-child(2){width:50%}' +
+        '#pencarian form .row{--bs-gutter-y:8px}' +
+        geser + '{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}' +
+        isi + '{width:78%!important;flex:0 0 78%!important;scroll-snap-align:start}' +
+        'body .route-card{padding:16px!important}' +
+        'body .route-cities{font-size:16px!important}' +
+        'body .route-meta,body .route-buses li,body .route-more{font-size:13px!important}' +
+        'body .route-buses li{flex-direction:row!important;justify-content:space-between}' +
+        'body .step-card h5,body .feature-card h3,body .feature-card h4,body .feature-card h5{font-size:16px!important}' +
+        'body .step-card p,body .feature-card p,body .feature-card span{font-size:13px!important}' +
+        'section{padding-top:28px!important;padding-bottom:28px!important}' +
+        '.footer-custom{padding:20px 0!important;font-size:12px}' +
+        '.footer-custom .row{--bs-gutter-y:10px}' +
+        '.footer-custom .row>div{width:50%}' +
+        '#debug-icon{display:none!important}}';
+    document.head.appendChild(css);
+})();
+// RM-FAQ
+(function () {
+    var kartu = document.querySelector('.feature-card');
+    if (!kartu) { return; }
+    var css = document.createElement('style');
+    css.textContent = '.feature-card{transition:.25s}.feature-card:hover{transform:translateY(-10px);box-shadow:0 16px 32px rgba(23,105,224,.2)!important}';
+    document.head.appendChild(css);
+    var tanya = [['Apakah harganya pasti sama di platform?', 'Tidak selalu. Harga di RouteMate hanya perkiraan, harga akhir mengikuti redBus, Traveloka, atau tiket.com.'],
+        ['Apakah bisa beli tiket di RouteMate?', 'Pemesanan dilakukan di platform tujuan.'],
+        ['Apakah bus di peta adalah posisi asli?', 'Bukan. Itu animasi untuk menggambarkan jalur perjalanan.'],
+        ['Jam perjalanan dihitung dari mana?', 'Di Peta Rute, diperkirakan dari jarak dan kecepatan rata-rata, belum termasuk macet.']];
+    var kotak = document.createElement('div');
+    kotak.className = 'mt-5';
+    kotak.innerHTML = '<h4 class="fw-bold text-center mb-3">Pertanyaan yang Sering Ditanyakan</h4>' + tanya.map(function (t) {
+        return '<details class="card border-0 shadow-sm rounded-4 p-3 mb-2"><summary class="fw-bold">' + t[0] + '</summary><p class="mt-2 mb-0 text-muted">' + t[1] + '</p></details>';
+    }).join('');
+    kartu.closest('.row').after(kotak);
+})();
+// RM-CARAPAKAI
+(function () {
+    var kartu = document.querySelector('.feature-card');
+    if (!kartu) { return; }
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    var langkah = [['geo-alt-fill', 'Pilih Kota', 'Tentukan kota asal dan tujuan.'],
+        ['map-fill', 'Lihat Rute', 'Cek jalur, jarak, dan perkiraan jam.'],
+        ['ticket-perforated-fill', 'Cek Tiket', 'Lanjut ke redBus, Traveloka, atau tiket.com.']];
+    var kotak = document.createElement('div');
+    kotak.className = 'mt-5 text-center';
+    kotak.innerHTML = '<h4 class="fw-bold mb-3">Cara Pakai RouteMate</h4><div class="row g-3">' + langkah.map(function (l, i) {
+        return '<div class="col-md-4"><div class="card border-0 shadow-sm rounded-4 p-4 h-100"><i class="bi bi-' + l[0] + ' fs-1 text-primary"></i>' +
+            '<h5 class="fw-bold mt-2">' + (i + 1) + '. ' + l[1] + '</h5><p class="text-muted mb-0">' + l[2] + '</p></div></div>';
+    }).join('') + '</div><a class="btn btn-warning btn-lg fw-bold mt-4" href="' + dasar + 'rute">Coba Peta Rute</a>';
+    kartu.closest('.row').after(kotak);
 })();

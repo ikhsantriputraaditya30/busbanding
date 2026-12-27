@@ -59,6 +59,8 @@ class Home extends Controller
                 $route['url'] = site_url('jakarta-malang');
             } elseif (isset($catalog->routes[$slug])) {
                 $route['url'] = site_url('rute-bus/' . $slug);
+            } else { // RM-KARTU
+                $route['url'] = site_url('rute') . '?asal=' . urlencode($route['origin']) . '&tujuan=' . urlencode($route['destination']);
             }
         }
         unset($route);
