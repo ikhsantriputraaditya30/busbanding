@@ -291,3 +291,31 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         '<div class="rm-jalan"><i class="bi bi-bus-front-fill"></i></div>';
     hero.after(kotak);
 })();
+// RM-RINGKAS
+(function () {
+    var css = document.createElement('style');
+    var geser = 'body .row:has(.route-card),body .row:has(.step-card),body .row:has(.feature-card),body .row:has(.news-card)';
+    var isi = 'body .row>div:has(.route-card),body .row>div:has(.step-card),body .row>div:has(.feature-card),body .row>div:has(.news-card)';
+    css.textContent = '@media (max-width:768px){' +
+        '#pencarian,#pencarian>.container,#pencarian .search-card,.search-section,.search-card{margin-top:0!important;transform:none!important}' +
+        '#pencarian{padding-top:16px!important}' +
+        '#rm-fav{padding:16px 12px!important;white-space:nowrap;overflow-x:auto}' +
+        '#rm-fav a{padding:8px 14px}' +
+        '.rm-jalan{position:sticky;left:0;margin-top:8px!important}' +
+        '#pencarian form .row>div:nth-child(1),#pencarian form .row>div:nth-child(2){width:50%}' +
+        '#pencarian form .row{--bs-gutter-y:8px}' +
+        geser + '{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}' +
+        isi + '{width:78%!important;flex:0 0 78%!important;scroll-snap-align:start}' +
+        'body .route-card{padding:16px!important}' +
+        'body .route-cities{font-size:16px!important}' +
+        'body .route-meta,body .route-buses li,body .route-more{font-size:13px!important}' +
+        'body .route-buses li{flex-direction:row!important;justify-content:space-between}' +
+        'body .step-card h5,body .feature-card h3,body .feature-card h4,body .feature-card h5{font-size:16px!important}' +
+        'body .step-card p,body .feature-card p,body .feature-card span{font-size:13px!important}' +
+        'section{padding-top:28px!important;padding-bottom:28px!important}' +
+        '.footer-custom{padding:20px 0!important;font-size:12px}' +
+        '.footer-custom .row{--bs-gutter-y:10px}' +
+        '.footer-custom .row>div{width:50%}' +
+        '#debug-icon{display:none!important}}';
+    document.head.appendChild(css);
+})();
