@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Services\PlatformBookingLinks;
 use Config\Database;
 
 class TicketComparison extends BaseController
@@ -55,28 +56,29 @@ class TicketComparison extends BaseController
 
         $schedules = $builder->get()->getResultArray();
 
-        // Tautan mengarah ke halaman resmi pencarian bus. Platform tetap
-        // menentukan sendiri ketersediaan, harga, dan operator aktual.
-        $platforms = [
-            'redbus' => [
-                'label' => 'redBus',
-                'url'   => 'https://www.redbus.id/',
-                'class' => 'btn-redbus',
-            ],
-            'traveloka' => [
-                'label' => 'Traveloka',
-                'url'   => 'https://www.traveloka.com/id-id/bus-and-shuttle',
-                'class' => 'btn-traveloka',
-            ],
-            'tiket' => [
-                'label' => 'tiket.com',
-                'url'   => 'https://www.tiket.com/bus-travel',
-                'class' => 'btn-tiket',
-            ],
-        ];
+        // Tautan pemesanan spesifik per jadwal (jika ada) dipakai lebih dulu,
+        // lalu dilengkapi tautan rute + tanggal untuk tiap platform.
+        $storedBySchedule = [];
+        $scheduleIds      = array_map('intval', array_column($schedules, 'id'));
+        if ($scheduleIds !== []) {
+            $linkRows = $db->table('schedule_platform_links')
+                ->select('schedule_id, platform_code, booking_url')
+                ->whereIn('schedule_id', $scheduleIds)
+                ->get()
+                ->getResultArray();
+
+            foreach ($linkRows as $link) {
+                $storedBySchedule[(int) $link['schedule_id']][$link['platform_code']] = (string) $link['booking_url'];
+            }
+        }
+
+        $bookingLinks = new PlatformBookingLinks();
 
         foreach ($schedules as &$schedule) {
-            $schedule['platform_links'] = $platforms;
+            $schedule['platform_links'] = $bookingLinks->forSchedule(
+                $schedule,
+                $storedBySchedule[(int) $schedule['id']] ?? []
+            );
         }
         unset($schedule);
 

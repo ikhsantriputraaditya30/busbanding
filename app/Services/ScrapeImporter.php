@@ -121,6 +121,108 @@ class ScrapeImporter
         return $this->stats;
     }
 
+    /**
+     * Impor katalog nama operator saja (tanpa jadwal), misalnya dari daftar
+     * provider di halaman sumber. Idempoten berdasarkan nama operator.
+     *
+     * @param array<int, string|array<string, mixed>> $operators
+     * @return array{found: int, created: int, would_create: int, existing: int, invalid: int}
+     */
+    public function importOperators(array $operators, array $options = []): array
+    {
+        $source = (string) ($options['source'] ?? $this->config->defaultSource);
+        $dryRun = (bool) ($options['dryRun'] ?? false);
+
+        $names   = [];
+        $invalid = 0;
+
+        foreach ($operators as $item) {
+            $raw  = is_array($item) ? ($item['name'] ?? $item['operator_name'] ?? '') : $item;
+            $name = $this->normalizeOperator((string) $raw);
+            if ($name === '') {
+                $invalid++;
+                continue;
+            }
+            $name = mb_substr($name, 0, 150);
+            $key  = mb_strtolower($name);
+            if (! isset($names[$key])) {
+                $names[$key] = $name;
+            }
+        }
+        $names = array_values($names);
+
+        $existing = [];
+        foreach ($this->db->table('bus_operators')->select('operator_name')->get()->getResultArray() as $row) {
+            $existing[mb_strtolower(trim((string) $row['operator_name']))] = true;
+        }
+
+        $now         = date('Y-m-d H:i:s');
+        $created     = 0;
+        $wouldCreate = 0;
+        $existingCnt = 0;
+
+        $ok    = $this->db->table('scrape_runs')->insert([
+            'source_code' => $source,
+            'mode'        => $dryRun ? 'dry-run' : 'live',
+            'input_file'  => $this->toNullableString($options['inputFile'] ?? null, 500),
+            'started_at'  => $now,
+        ]);
+        $runId = $ok ? (int) $this->db->insertID() : null;
+
+        foreach ($names as $name) {
+            $key = mb_strtolower($name);
+            if (isset($existing[$key])) {
+                $existingCnt++;
+                continue;
+            }
+
+            if ($dryRun) {
+                $wouldCreate++;
+                continue;
+            }
+
+            $this->db->table('bus_operators')->insert([
+                'operator_name' => $name,
+                'status'        => 'aktif',
+                'created_at'    => $now,
+                'updated_at'    => $now,
+            ]);
+            $existing[$key] = true;
+            $created++;
+        }
+
+        if ($runId !== null) {
+            $this->db->table('scrape_runs')->where('id', $runId)->update([
+                'finished_at'      => date('Y-m-d H:i:s'),
+                'rows_found'       => count($names),
+                'rows_valid'       => count($names),
+                'rows_invalid'     => $invalid,
+                'rows_processed'   => $dryRun ? 0 : $created,
+                'rows_failed'      => 0,
+                'entities_created' => $dryRun ? $wouldCreate : $created,
+                'entities_updated' => 0,
+                'notes'            => 'katalog operator (tanpa jadwal)',
+            ]);
+        }
+
+        log_message('info', sprintf(
+            'scrape:operators source=%s mode=%s found=%d created=%d existing=%d',
+            $source,
+            $dryRun ? 'dry-run' : 'live',
+            count($names),
+            $dryRun ? $wouldCreate : $created,
+            $existingCnt
+        ));
+
+        return [
+            'found'        => count($names),
+            'created'      => $created,
+            'would_create' => $wouldCreate,
+            'existing'     => $existingCnt,
+            'invalid'      => $invalid,
+        ];
+    }
+
     // ---------------------------------------------------------------------
     // Validasi & normalisasi
     // ---------------------------------------------------------------------
@@ -141,6 +243,7 @@ class ScrapeImporter
         if ($operator === '') {
             return $this->error('Nama operator kosong.');
         }
+        $operator = $this->normalizeOperator($operator);
         if ($origin === '' || $dest === '') {
             return $this->error('Kota asal atau tujuan kosong.');
         }
@@ -325,6 +428,19 @@ class ScrapeImporter
         }
 
         return $found ? $hours : null;
+    }
+
+    /**
+     * Rapikan nama operator dan petakan alias (mis. "Harapan Jaya" ->
+     * "PO Harapan Jaya") agar tidak membuat entitas ganda.
+     */
+    protected function normalizeOperator(string $name): string
+    {
+        $clean = trim(preg_replace('/\s+/u', ' ', $name) ?? $name);
+        $key   = mb_strtolower($clean);
+        $map   = $this->config->operatorAliases ?? [];
+
+        return $map[$key] ?? $clean;
     }
 
     protected function cityKey(string $name): string

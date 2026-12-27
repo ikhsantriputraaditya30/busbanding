@@ -39,6 +39,30 @@ class Home extends Controller
         }
         unset($route);
 
+        // Isi bus tiap rute pilihan (operator termurah) dan arahkan ke halaman rute yang memuat peta dan jam.
+        $catalog = config('RouteCatalog');
+        foreach ($popularRoutes as &$route) {
+            $route['buses'] = $db->query(
+                "SELECT bo.operator_name AS operator, MIN(s.price) AS min_price
+                 FROM schedules s
+                 JOIN buses b ON b.id = s.bus_id
+                 JOIN bus_operators bo ON bo.id = b.operator_id
+                 WHERE s.route_id = ? AND b.bus_name NOT LIKE 'Armada Demo%'
+                 GROUP BY bo.id, bo.operator_name
+                 ORDER BY min_price ASC
+                 LIMIT 4",
+                [(int) $route['id']]
+            )->getResultArray();
+
+            $slug = strtolower($route['origin'] . '-' . $route['destination']);
+            if ($slug === 'jakarta-malang') {
+                $route['url'] = site_url('jakarta-malang');
+            } elseif (isset($catalog->routes[$slug])) {
+                $route['url'] = site_url('rute-bus/' . $slug);
+            }
+        }
+        unset($route);
+
         // Statistik dihitung langsung dari database
         $stats = [
             'routes'    => $db->table('routes')->countAll(),

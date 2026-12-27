@@ -6,8 +6,12 @@ Paket ini dibuat dari ZIP proyek BANDingBUS yang diberikan sebelumnya.
 - Data demonstrasi 80 layanan bus: 20 layanan untuk masing-masing rute Jakarta–Malang,
   Jakarta–Yogyakarta, Jakarta–Surabaya, dan Jakarta–Denpasar.
 - Setiap kartu layanan menampilkan tombol redBus, Traveloka, dan tiket.com.
-- Tombol mengarah ke halaman resmi kategori bus masing-masing platform.
-- Tabel `schedule_platform_links` disiapkan untuk menyimpan URL per jadwal pada integrasi lanjutan.
+- Tombol mengarah ke halaman resmi pemesanan masing-masing platform. Untuk Traveloka,
+  tautan langsung membuka halaman pencarian rute dan tanggal jadwal yang dipilih
+  (mis. Jakarta–Garut), bukan halaman utama platform.
+- Tabel `schedule_platform_links` menyimpan URL booking per jadwal; URL rute Traveloka
+  yang tersimpan otomatis ditingkatkan menjadi tautan pencarian rute + tanggal saat
+  halaman perbandingan ditampilkan (`app/Services/PlatformBookingLinks.php`).
 
 ## Cara memasang dengan aman
 1. Backup folder proyek aktif dan export database `db_bandingbus` terlebih dahulu.
@@ -27,7 +31,8 @@ Paket ini dibuat dari ZIP proyek BANDingBUS yang diberikan sebelumnya.
 - Nama operator dan armada pada seeder dipakai sebagai data contoh; keberadaan layanan pada rute/tanggal tertentu
   harus diverifikasi langsung di platform.
 - Tombol booking membuka halaman resmi pencarian bus (bukan halaman checkout untuk kursi tertentu).
-  Pengguna tetap perlu mengisi rute/tanggal dan memilih layanan yang benar di platform.
+  Untuk Traveloka, rute dan tanggal sudah terisi otomatis; pengguna tetap perlu memilih layanan
+  yang benar di platform. Platform lain dapat meminta pengguna melengkapi rute/tanggal.
 - Android/iOS dapat membuka aplikasi jika platform memasang App Links/Universal Links untuk URL tersebut
   dan aplikasi terpasang. Jika tidak, browser akan membuka situs.
 - Tidak ada API resmi atau sinkronisasi harga/ketersediaan otomatis dalam paket ini.
