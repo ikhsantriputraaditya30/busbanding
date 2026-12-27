@@ -124,6 +124,12 @@
         }
 
         s[0].onchange = s[1].onchange = function () { pasang(s[0], s[1], box, gambar); };
+        // RM-KARTU
+        var q = new URLSearchParams(location.search);
+        ['asal', 'tujuan'].forEach(function (nama, n) {
+            kota.forEach(function (k, i) { if (k.n === q.get(nama)) { s[n].value = i; } });
+        });
+        pasang(s[0], s[1], box, gambar);
     }
 })();
 // RM-OPERATOR
