@@ -132,7 +132,7 @@
     <div class="container">
 
         <div class="section-heading text-center">
-            <span>RUTE PILIHAN</span>
+            <span>RUTE PALING RAMAI &amp; SERING DICARI</span>
             <h2>Mau ke Mana Hari Ini?</h2>
             <p>Pilih rute, lalu tinggal tentukan tanggal berangkat.</p>
         </div>
@@ -304,9 +304,11 @@
             perjalanan bus dengan lebih mudah.
         </p>
 
-        <a href="#pencarian" class="btn btn-warning btn-lg">
-            Mulai Cari Tiket
-        </a>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a class="btn btn-warning btn-lg" href="https://www.redbus.id/" target="_blank" rel="noopener">Cari di redBus</a>
+            <a class="btn btn-warning btn-lg" href="https://www.traveloka.com/id-id/bus-and-shuttle" target="_blank" rel="noopener">Cari di Traveloka</a>
+            <a class="btn btn-warning btn-lg" href="https://www.tiket.com/bus-travel" target="_blank" rel="noopener">Cari di tiket.com</a>
+        </div>
 
     </div>
 </section>

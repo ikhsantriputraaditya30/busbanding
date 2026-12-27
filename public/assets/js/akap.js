@@ -1,0 +1,141 @@
+(function () {
+    var form = document.querySelector('#pencarian form');
+    var peta = document.getElementById('akap-peta');
+    if (!form && !peta) { return; }
+
+    // Nama:lintang:bujur:pulau (S=Sumatra J=Jawa B=Bali N=NTB K=Kalimantan W=Sulawesi)
+    var kota = ('Banda Aceh:5.55:95.32:S,Lhokseumawe:5.18:97.15:S,Medan:3.59:98.67:S,Pematangsiantar:2.96:99.06:S,Sibolga:1.74:98.78:S,' +
+        'Padang:-0.95:100.35:S,Bukittinggi:-0.31:100.37:S,Pekanbaru:0.51:101.45:S,Dumai:1.67:101.45:S,Jambi:-1.61:103.61:S,Palembang:-2.99:104.75:S,' +
+        'Lubuklinggau:-3.30:102.86:S,Bengkulu:-3.80:102.27:S,Bandar Lampung:-5.43:105.26:S,' +
+        'Merak:-5.93:106.00:J,Serang:-6.12:106.15:J,Tangerang:-6.18:106.63:J,Jakarta:-6.20:106.85:J,Depok:-6.40:106.82:J,Bogor:-6.60:106.80:J,Bekasi:-6.24:106.99:J,' +
+        'Karawang:-6.32:107.34:J,Sukabumi:-6.92:106.93:J,Bandung:-6.92:107.61:J,Garut:-7.22:107.90:J,Tasikmalaya:-7.33:108.22:J,Cirebon:-6.73:108.55:J,' +
+        'Tegal:-6.87:109.14:J,Pekalongan:-6.89:109.68:J,Purwokerto:-7.42:109.23:J,Cilacap:-7.73:109.02:J,Wonosobo:-7.36:109.90:J,Magelang:-7.48:110.22:J,' +
+        'Semarang:-6.97:110.42:J,Kudus:-6.80:110.84:J,Pati:-6.75:111.04:J,Yogyakarta:-7.80:110.37:J,Surakarta:-7.57:110.83:J,Wonogiri:-7.82:110.92:J,' +
+        'Madiun:-7.63:111.52:J,Ponorogo:-7.87:111.46:J,Kediri:-7.82:112.01:J,Tulungagung:-8.07:111.90:J,Blitar:-8.10:112.17:J,Tuban:-6.90:112.06:J,' +
+        'Surabaya:-7.25:112.75:J,Malang:-7.98:112.63:J,Jember:-8.17:113.70:J,Banyuwangi:-8.22:114.37:J,Sumenep:-7.01:113.86:J,' +
+        'Denpasar:-8.65:115.22:B,Singaraja:-8.11:115.09:B,Mataram:-8.58:116.12:N,Sumbawa Besar:-8.49:117.42:N,Bima:-8.46:118.73:N,' +
+        'Pontianak:-0.03:109.34:K,Singkawang:0.91:108.98:K,Sintang:0.07:111.50:K,Palangka Raya:-2.21:113.92:K,Banjarmasin:-3.32:114.59:K,Balikpapan:-1.27:116.83:K,Samarinda:-0.50:117.15:K,' +
+        'Makassar:-5.15:119.43:W,Parepare:-4.01:119.63:W,Palopo:-2.99:120.20:W,Toraja:-3.09:119.86:W,Palu:-0.90:119.87:W,Poso:-1.40:120.75:W,Gorontalo:0.54:123.06:W,Manado:1.47:124.84:W')
+        .split(',').map(function (s) { var p = s.split(':'); return { n: p[0], pos: [+p[1], +p[2]], p: p[3] }; })
+        .sort(function (a, b) { return a.n.localeCompare(b.n); });
+
+    var opsi = kota.map(function (k, i) { return '<option value="' + i + '">' + k.n + '</option>'; }).join('');
+    var urut = { S: 0, J: 1, B: 2, N: 3 };
+
+    function darat(a, b) { return a.p === b.p || (a.p in urut && b.p in urut); }
+
+    function jam(a, b, km) {
+        var laju = (a.p === 'J' && b.p === 'J') ? 60 : 40;
+        var kapal = a.p in urut ? Math.abs(urut[a.p] - urut[b.p]) * 3 : 0;
+        return Math.max(1, Math.round(km / laju + kapal));
+    }
+
+    function hasil(box, a, b, km) {
+        var sl = function (n) { return n === 'Surakarta' ? 'solo' : n.toLowerCase().replace(/ /g, '-'); };
+        var o = sl(a.n), d = sl(b.n);
+        var link = [['redBus', 'https://www.redbus.id/tiket-bus/' + o + '-ke-' + d],
+            ['Traveloka', 'https://www.traveloka.com/id-id/bus-and-shuttle/route/' + o + '.' + d],
+            ['tiket.com', 'https://www.tiket.com/id-id/bus-travel/rute/' + o + '-ke-' + d]];
+        // RM-AMAN
+        if (!(a.n === 'Jakarta' && ['Surabaya', 'Malang', 'Yogyakarta', 'Ponorogo', 'Padang', 'Denpasar'].indexOf(b.n) > -1)) {
+            link = [['redBus', 'https://www.redbus.id/'], ['Traveloka', 'https://www.traveloka.com/id-id/bus-and-shuttle'], ['tiket.com', 'https://www.tiket.com/bus-travel']];
+        } else if (b.n === 'Ponorogo') {
+            link[1][1] = 'https://www.traveloka.com/id-id/bus-and-shuttle/to/ponorogo';
+        }
+        box.innerHTML = '<div class="card shadow-sm mt-3"><div class="card-body"><h5 class="fw-bold">' + a.n + ' &rarr; ' + b.n + '</h5>' +
+            '<p class="mb-2">Sekitar <strong>' + jam(a, b, km) + ' jam</strong>, ' + Math.round(km) + ' km (perkiraan kasar, belum termasuk macet).</p>' +
+            link.map(function (l) { return '<a class="btn btn-primary me-2 mb-2" target="_blank" rel="noopener" href="' + l[1] + '">Cek di ' + l[0] + '</a>'; }).join('') +
+            '<p class="small text-muted mb-0">Ketersediaan trayek dan jam berangkat dicek di platform tujuan.</p></div></div>';
+    }
+
+    function lurus(a, b) {
+        var r = Math.PI / 180;
+        var x = Math.sin((b.pos[0] - a.pos[0]) * r / 2), y = Math.sin((b.pos[1] - a.pos[1]) * r / 2);
+        var h = x * x + Math.cos(a.pos[0] * r) * Math.cos(b.pos[0] * r) * y * y;
+        return 12742 * Math.asin(Math.sqrt(h)) * 1.3;
+    }
+
+    function pasang(asal, tujuan, box, gambar) {
+        var a = kota[asal.value], b = kota[tujuan.value];
+        if (!a || !b) { return; }
+        if (a === b) { box.innerHTML = '<div class="alert alert-danger mt-3">Kota asal dan tujuan harus berbeda.</div>'; return; }
+        if (!darat(a, b)) { box.innerHTML = '<div class="alert alert-danger mt-3">Kedua kota tidak terhubung jalur bus darat.</div>'; return; }
+        hasil(box, a, b, lurus(a, b));
+        if (gambar) { gambar(a, b); }
+    }
+
+    if (form) {
+        var s = form.querySelectorAll('select');
+        s[0].innerHTML = '<option value="">Pilih kota asal</option>' + opsi;
+        s[1].innerHTML = '<option value="">Pilih kota tujuan</option>' + opsi;
+        form.querySelector('input[type="date"]').required = false;
+        var box = document.createElement('div');
+        form.appendChild(box);
+        form.addEventListener('submit', function (e) { e.preventDefault(); pasang(s[0], s[1], box); });
+    }
+
+    if (peta) {
+        peta.innerHTML = '<div class="row g-2 mb-3"><div class="col-md-6"><label class="form-label">Kota asal</label><select class="form-select"><option value="">Pilih kota asal</option>' + opsi +
+            '</select></div><div class="col-md-6"><label class="form-label">Kota tujuan</label><select class="form-select"><option value="">Pilih kota tujuan</option>' + opsi +
+            '</select></div></div><div id="akap-map" style="height:460px;border-radius:12px;z-index:0"></div><div></div>';
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+        var js = document.createElement('script');
+        js.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+        js.onload = mulai;
+        document.body.appendChild(js);
+    }
+
+    function mulai() {
+        var map = L.map('akap-map', { scrollWheelZoom: false }).setView([-2.5, 117], 5);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap' }).addTo(map);
+        kota.forEach(function (k) { L.circleMarker(k.pos, { radius: 4 }).bindTooltip(k.n).addTo(map); });
+        var layer = L.layerGroup().addTo(map), timer, ke = 0;
+        var s = peta.querySelectorAll('select'), box = peta.lastChild;
+
+        function jalan(titik) {
+            clearInterval(timer);
+            layer.clearLayers();
+            var garis = L.polyline(titik, { weight: 4 }).addTo(layer);
+            map.fitBounds(garis.getBounds(), { padding: [30, 30] });
+            var ikon = L.divIcon({ className: '', iconSize: [34, 34], iconAnchor: [17, 17], html: '<div style="width:34px;height:34px;border-radius:50%;background:#102b50;display:flex;align-items:center;justify-content:center"><i class="bi bi-bus-front-fill" style="font-size:20px;color:#ffc928"></i></div>' });
+            var bus = L.marker(titik[0], { icon: ikon }).addTo(layer), i = 0;
+            var langkah = Math.max(1, Math.round(titik.length / 250));
+            timer = setInterval(function () { i = (i + langkah) % titik.length; bus.setLatLng(titik[i]); }, 50);
+        }
+
+        function gambar(a, b) {
+            var nomor = ++ke, lurusTitik = [];
+            for (var i = 0; i <= 200; i++) {
+                lurusTitik.push([a.pos[0] + (b.pos[0] - a.pos[0]) * i / 200, a.pos[1] + (b.pos[1] - a.pos[1]) * i / 200]);
+            }
+            jalan(lurusTitik);
+            fetch('https://router.project-osrm.org/route/v1/driving/' + a.pos[1] + ',' + a.pos[0] + ';' + b.pos[1] + ',' + b.pos[0] + '?overview=full&geometries=geojson')
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (nomor !== ke) { return; }
+                    var r = d.routes[0];
+                    jalan(r.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }));
+                    hasil(box, a, b, r.distance / 1000);
+                })
+                .catch(function () {});
+        }
+
+        s[0].onchange = s[1].onchange = function () { pasang(s[0], s[1], box, gambar); };
+    }
+})();
+// RM-OPERATOR
+document.querySelectorAll('.jm-card').forEach(function (card) {
+    var op = card.querySelector('.jm-op'), aksi = card.querySelector('.jm-actions');
+    if (!op || !aksi) { return; }
+    var nama = op.childNodes[0].textContent.trim();
+    var info = document.createElement('p');
+    info.className = 'small text-muted mt-2 mb-0';
+    info.textContent = 'Di platform, pilih operator: ' + nama + ' (namanya tersalin saat tombol diklik).';
+    aksi.after(info);
+    aksi.addEventListener('click', function () {
+        if (navigator.clipboard) { navigator.clipboard.writeText(nama).catch(function () {}); }
+    });
+});
