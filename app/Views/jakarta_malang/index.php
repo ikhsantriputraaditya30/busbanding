@@ -31,6 +31,9 @@
     .jm-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 10px 4px; text-align: center; text-decoration: none; }
     .jm-actions a:hover { filter: brightness(1.12); color: #fff; }
     .jm-redbus { background: #d9272e; } .jm-traveloka { background: #1677d2; } .jm-tiket { background: #0b5ed7; }
+    .jm-bus { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #f59e0b; color: #102b50; border: 3px solid #ffffff; font-size: 17px; box-shadow: 0 3px 10px rgba(16,43,80,.35); }
+    .jm-lock { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #fff3cd; color: #7a5b00; font-size: .85rem; }
+    .jm-lockbox { margin-top: 14px; padding: 22px; border-radius: 14px; background: #fff; border: 2px dashed #f59e0b; text-align: center; }
     .jm-showmap { background: none; border: 0; padding: 0; margin-top: 8px; color: #1d4ed8; font-weight: 600; font-size: .85rem; cursor: pointer; }
     .jm-note { font-size: .82rem; color: #55657d; margin-top: 22px; line-height: 1.6; }
     @media (max-width: 767px) { .jm-card { grid-template-columns: 1fr; } }
@@ -97,6 +100,9 @@
                         </div>
                         <div>
                             <div class="jm-price"><?= esc($fmt($it['price'])) ?> <small class="text-muted fs-6">/ kursi</small></div>
+                            <?php if (! empty($guest)): ?>
+                                <div class="jm-lock"><i class="bi bi-lock-fill"></i> <a href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a> untuk membuka tombol pemesanan di redBus, Traveloka, dan tiket.com.</div>
+                            <?php endif; ?>
                             <div class="jm-actions">
                                 <?php foreach ($it['buttons'] as $b): ?>
                                     <a class="<?= esc($b['class'], 'attr') ?>"
@@ -108,6 +114,16 @@
                     </article>
                 <?php endforeach; ?>
             </div>
+
+            <?php if (! empty($guest) && ($hiddenCount ?? 0) > 0): ?>
+                <div class="jm-lockbox">
+                    <i class="bi bi-lock-fill fs-3" style="color:#f59e0b;"></i>
+                    <h3 class="h5 fw-bold mt-2">Masih ada <?= (int) $hiddenCount ?> jadwal lainnya</h3>
+                    <p class="text-muted mb-3">Masuk atau daftar untuk melihat semua jadwal dan membuka tombol pemesanan di redBus, Traveloka, dan tiket.com.</p>
+                    <a class="btn btn-primary btn-sm" href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a>
+                    <a class="btn btn-outline-primary btn-sm" href="<?= esc(site_url('register'), 'attr') ?>">Daftar</a>
+                </div>
+            <?php endif; ?>
 
             <p class="jm-note">
                 Harga adalah perkiraan dari sumber publik dan bisa berbeda di tiap platform. Jam berlabel
@@ -142,6 +158,43 @@ var JM = <?= json_encode($mapData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS |
         }).bindPopup('<strong>' + label + '</strong><br>' + point.name).addTo(layer);
     }
 
+    var busTimer = null;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function stopBus() {
+        if (busTimer) { cancelAnimationFrame(busTimer); busTimer = null; }
+    }
+
+    function runBus(pts) {
+        var segs = [], total = 0, i;
+        for (i = 0; i < pts.length - 1; i++) {
+            var d = map.distance(pts[i], pts[i + 1]);
+            segs.push(d);
+            total += d;
+        }
+        var icon = L.divIcon({
+            className: 'jm-bus',
+            html: '<i class="bi bi-bus-front-fill"></i>',
+            iconSize: [34, 34],
+            iconAnchor: [17, 17]
+        });
+        var bus = L.marker(pts[0], { icon: icon, zIndexOffset: 1000, interactive: false }).addTo(layer);
+        if (reduceMotion || total === 0) { return; }
+
+        var travel = 16000, pause = 1500, start = null;
+        function step(ts) {
+            if (start === null) { start = ts; }
+            var t = Math.min(1, ((ts - start) % (travel + pause)) / travel);
+            var dist = t * total, acc = 0, idx = 0;
+            while (idx < segs.length - 1 && acc + segs[idx] < dist) { acc += segs[idx]; idx++; }
+            var f = segs[idx] ? Math.min(1, (dist - acc) / segs[idx]) : 0;
+            var p = pts[idx], q = pts[idx + 1];
+            bus.setLatLng([p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]);
+            busTimer = requestAnimationFrame(step);
+        }
+        busTimer = requestAnimationFrame(step);
+    }
+
     function show(id) {
         var s = JM.schedules[id];
         if (!s) { return; }
@@ -149,11 +202,14 @@ var JM = <?= json_encode($mapData, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS |
         var b = JM.terminals[s.to];
         if (!a || !b) { return; }
 
+        stopBus();
         layer.clearLayers();
         var pts = [[a.lat, a.lng]].concat(JM.waypoints).concat([[b.lat, b.lng]]);
         L.polyline(pts, { color: '#1d4ed8', weight: 4, opacity: 0.8, dashArray: '8 8' }).addTo(layer);
         pin(a, '#102b50', 'Naik');
-        pin(b, '#f59e0b', 'Turun');
+        L.circleMarker([b.lat, b.lng], { radius: 8, color: '#102b50', weight: 3, fillColor: '#ffffff', fillOpacity: 1 })
+            .bindPopup('<strong>Turun</strong><br>' + b.name).addTo(layer);
+        runBus(pts);
         map.fitBounds(pts, { padding: [30, 30] });
 
         var cards = document.querySelectorAll('.jm-card');

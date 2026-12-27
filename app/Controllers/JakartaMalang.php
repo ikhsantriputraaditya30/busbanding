@@ -124,6 +124,17 @@ class JakartaMalang extends BaseController
         }
         unset($it);
 
+        $guest       = ! session()->get('logged_in');
+        $hiddenCount = 0;
+        if ($guest) {
+            $hiddenCount = max(0, count($items) - 3);
+            $items       = array_slice($items, 0, 3);
+            foreach ($items as &$gi) {
+                $gi['buttons'] = [];
+            }
+            unset($gi);
+        }
+
         $terminals = [];
         foreach (array_keys($usedPoints) as $key) {
             if (isset($cfg->terminals[$key])) {
@@ -133,6 +144,8 @@ class JakartaMalang extends BaseController
 
         return view('jakarta_malang/index', [
             'routeKey' => 'jakarta-malang',
+            'guest'       => $guest,
+            'hiddenCount' => $hiddenCount,
             'title'    => 'Bus Jakarta - Malang | RouteMate',
             'items'    => $items,
             'dates'    => $dates,

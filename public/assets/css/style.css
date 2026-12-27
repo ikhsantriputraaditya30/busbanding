@@ -1109,3 +1109,11 @@ body {
 .route-buses li { display: flex; justify-content: space-between; gap: 10px; font-size: .88rem; color: rgba(255,255,255,0.92); }
 .route-buses strong { color: var(--yellow); white-space: nowrap; }
 .route-more { display: inline-block; margin-top: 12px; font-size: .85rem; font-weight: 700; color: var(--yellow); }
+
+
+/* Sapaan setelah login */
+.hero-greeting { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; color: #ffffff; }
+.hero-avatar { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; background: var(--yellow); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; }
+.hero-greeting strong { display: block; font-size: 1.25rem; line-height: 1.2; }
+.hero-greeting div span { display: block; margin-top: 2px; font-size: .95rem; color: rgba(255,255,255,0.85); }
+.hero-greeting ~ .hero-label { display: none; }

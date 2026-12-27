@@ -83,7 +83,15 @@ class Fitur extends BaseController
             ->limit(4)
             ->findAll();
 
+        $guest = ! session()->get('logged_in');
+        if ($guest) {
+            $prices     = array_slice($prices, 0, 3);
+            $departures = array_slice($departures, 0, 3);
+            $news       = array_slice($news, 0, 2);
+        }
+
         return view('home/fitur', [
+            'guest'      => $guest,
             'title'      => 'Fitur - RouteMate',
             'pageClass'  => 'page-fitur',
             'prices'     => $prices,

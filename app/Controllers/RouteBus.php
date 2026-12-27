@@ -159,6 +159,17 @@ if (in_array('app', $svc['platforms'] ?? [], true)) {
         }
         unset($it);
 
+        $guest       = ! session()->get('logged_in');
+        $hiddenCount = 0;
+        if ($guest) {
+            $hiddenCount = max(0, count($items) - 3);
+            $items       = array_slice($items, 0, 3);
+            foreach ($items as &$gi) {
+                $gi['buttons'] = [];
+            }
+            unset($gi);
+        }
+
         $terminals = [];
         foreach (array_keys($usedPoints) as $key) {
             if (isset($cfg->terminals[$key])) {
@@ -170,6 +181,8 @@ if (in_array('app', $svc['platforms'] ?? [], true)) {
             'title'       => $route['title'] . ' | RouteMate',
             'heading'     => $route['title'],
             'routeKey'    => $slug,
+            'guest'       => $guest,
+            'hiddenCount' => $hiddenCount,
             'origin'      => $route['origin'],
             'destination' => $route['destination'],
             'items'       => $items,

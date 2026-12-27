@@ -9,6 +9,21 @@
         <div class="row align-items-center">
 
             <div class="col-lg-7">
+                <?php if (session()->get('logged_in')): ?>
+                    <?php
+                        $namaUser = trim((string) session()->get('name'));
+                        if ($namaUser === '') {
+                            $namaUser = ucfirst((string) (strstr((string) session()->get('email'), '@', true) ?: 'Pengguna'));
+                        }
+                    ?>
+                    <div class="hero-greeting">
+                        <span class="hero-avatar"><?= esc(mb_strtoupper(mb_substr($namaUser, 0, 1))) ?></span>
+                        <div>
+                            <strong>Halo, <?= esc($namaUser) ?>!</strong>
+                            <span>Selamat datang di RouteMate. Mau ke mana hari ini?</span>
+                        </div>
+                    </div>
+                <?php endif; ?>
                 <span class="hero-label">
                     PARTNER PERJALANAN ANDA
                 </span>
@@ -52,7 +67,7 @@
                 Cari Perjalanan Bus
             </h3>
 
-            <form action="<?= site_url('compare') ?>" method="get">
+            <form action="<?= site_url('cari') ?>" method="get">
 
                 <div class="row g-3">
 
@@ -136,14 +151,14 @@
                         </small>
                         <?php if (!empty($r['buses'])): ?>
                             <ul class="route-buses">
-                                <?php foreach ($r['buses'] as $b): ?>
+                                <?php foreach (array_slice($r['buses'], 0, session()->get('logged_in') ? 4 : 2) as $b): ?>
                                     <li>
                                         <span><?= esc($b['operator']) ?></span>
                                         <strong>Rp<?= number_format((float) $b['min_price'], 0, ',', '.') ?></strong>
                                     </li>
                                 <?php endforeach; ?>
                             </ul>
-                            <span class="route-more">Lihat semua bus &rarr;</span>
+                            <span class="route-more"><?= session()->get('logged_in') ? 'Lihat semua bus' : 'Lihat bus teratas' ?> &rarr;</span>
                         <?php endif; ?>
                     </a>
                 </div>

@@ -87,6 +87,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
+                <?php if (! empty($guest)): ?>
+                    <div class="alert alert-warning py-2 small"><i class="bi bi-lock-fill"></i> Tampilan terbatas. <a href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a> untuk melihat semua data.</div>
+                <?php endif; ?>
                 <?php if (empty($prices)): ?>
                     <p class="text-muted mb-0">Belum ada data harga. Jalankan seeder rute terlebih dahulu.</p>
                 <?php else: ?>
@@ -127,6 +130,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
+                <?php if (! empty($guest)): ?>
+                    <div class="alert alert-warning py-2 small"><i class="bi bi-lock-fill"></i> Tampilan terbatas. <a href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a> untuk melihat semua data.</div>
+                <?php endif; ?>
                 <?php if (empty($departures)): ?>
                     <p class="text-muted mb-0">Belum ada jadwal. Jalankan seeder rute terlebih dahulu.</p>
                 <?php else: ?>
@@ -163,6 +169,9 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body">
+                <?php if (! empty($guest)): ?>
+                    <div class="alert alert-warning py-2 small"><i class="bi bi-lock-fill"></i> Tampilan terbatas. <a href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a> untuk melihat semua data.</div>
+                <?php endif; ?>
                 <h6 class="fw-bold">Rute tersedia</h6>
                 <div class="mb-4">
                     <?php foreach ($prices as $p): ?>

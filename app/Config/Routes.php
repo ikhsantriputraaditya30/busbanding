@@ -67,3 +67,5 @@ $routes->get('rute-bus', 'RouteBus::index');
 $routes->get('rute-bus/(:segment)', 'RouteBus::show/$1');
 // Ulasan rute (hanya untuk user yang login)
 $routes->post('feedback', 'Feedback::store');
+// Pencarian dari beranda -> halaman rute (peta + tombol platform)
+$routes->get('cari', 'Cari::index');
