@@ -256,3 +256,16 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         '.stat-number{font-size:22px!important}.stat-label{font-size:10px!important}}';
     document.head.appendChild(css);
 })();
+// RM-JURUSAN
+(function () {
+    var m = location.pathname.match(/(jakarta-malang)|rute-bus\/([a-z]+-[a-z]+)/);
+    if (!m) { return; }
+    var p = (m[1] || m[2]).split('-'), o = p[0], d = p[1];
+    document.querySelectorAll('.jm-actions a').forEach(function (a) {
+        if (a.hostname.indexOf('redbus') > -1) { a.href = 'https://www.redbus.id/tiket-bus/' + o + '-ke-' + d; }
+        if (a.hostname.indexOf('tiket.com') > -1) { a.href = 'https://www.tiket.com/id-id/bus-travel/rute/' + o + '-ke-' + d; }
+        if (a.hostname.indexOf('traveloka') > -1) {
+            a.href = 'https://www.traveloka.com/id-id/bus-and-shuttle/' + (d === 'ponorogo' ? 'to/ponorogo' : 'route/' + o + '.' + d);
+        }
+    });
+})();
