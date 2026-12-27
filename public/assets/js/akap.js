@@ -319,3 +319,37 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         '#debug-icon{display:none!important}}';
     document.head.appendChild(css);
 })();
+// RM-FAQ
+(function () {
+    var kartu = document.querySelector('.feature-card');
+    if (!kartu) { return; }
+    var css = document.createElement('style');
+    css.textContent = '.feature-card{transition:.25s}.feature-card:hover{transform:translateY(-10px);box-shadow:0 16px 32px rgba(23,105,224,.2)!important}';
+    document.head.appendChild(css);
+    var tanya = [['Apakah harganya pasti sama di platform?', 'Tidak selalu. Harga di RouteMate hanya perkiraan, harga akhir mengikuti redBus, Traveloka, atau tiket.com.'],
+        ['Apakah bisa beli tiket di RouteMate?', 'Pemesanan dilakukan di platform tujuan.'],
+        ['Apakah bus di peta adalah posisi asli?', 'Bukan. Itu animasi untuk menggambarkan jalur perjalanan.'],
+        ['Jam perjalanan dihitung dari mana?', 'Di Peta Rute, diperkirakan dari jarak dan kecepatan rata-rata, belum termasuk macet.']];
+    var kotak = document.createElement('div');
+    kotak.className = 'mt-5';
+    kotak.innerHTML = '<h4 class="fw-bold text-center mb-3">Pertanyaan yang Sering Ditanyakan</h4>' + tanya.map(function (t) {
+        return '<details class="card border-0 shadow-sm rounded-4 p-3 mb-2"><summary class="fw-bold">' + t[0] + '</summary><p class="mt-2 mb-0 text-muted">' + t[1] + '</p></details>';
+    }).join('');
+    kartu.closest('.row').after(kotak);
+})();
+// RM-CARAPAKAI
+(function () {
+    var kartu = document.querySelector('.feature-card');
+    if (!kartu) { return; }
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    var langkah = [['geo-alt-fill', 'Pilih Kota', 'Tentukan kota asal dan tujuan.'],
+        ['map-fill', 'Lihat Rute', 'Cek jalur, jarak, dan perkiraan jam.'],
+        ['ticket-perforated-fill', 'Cek Tiket', 'Lanjut ke redBus, Traveloka, atau tiket.com.']];
+    var kotak = document.createElement('div');
+    kotak.className = 'mt-5 text-center';
+    kotak.innerHTML = '<h4 class="fw-bold mb-3">Cara Pakai RouteMate</h4><div class="row g-3">' + langkah.map(function (l, i) {
+        return '<div class="col-md-4"><div class="card border-0 shadow-sm rounded-4 p-4 h-100"><i class="bi bi-' + l[0] + ' fs-1 text-primary"></i>' +
+            '<h5 class="fw-bold mt-2">' + (i + 1) + '. ' + l[1] + '</h5><p class="text-muted mb-0">' + l[2] + '</p></div></div>';
+    }).join('') + '</div><a class="btn btn-warning btn-lg fw-bold mt-4" href="' + dasar + 'rute">Coba Peta Rute</a>';
+    kartu.closest('.row').after(kotak);
+})();
