@@ -159,20 +159,6 @@ $pageClass = $pageClass ?? (
 
                 <?php else: ?>
 
-                    <li class="nav-item">
-                        <a class="btn btn-outline-light btn-sm px-3"
-                           href="<?= site_url('login') ?>">
-                            Masuk
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="btn btn-warning btn-sm px-3"
-                           href="<?= site_url('register') ?>">
-                            Daftar
-                        </a>
-                    </li>
-
                 <?php endif; ?>
 
             </ul>

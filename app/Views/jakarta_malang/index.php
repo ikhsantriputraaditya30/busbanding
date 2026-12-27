@@ -137,7 +137,9 @@
 </section>
 
 <?= $this->include('bus_route/feedback', ['routeKey' => 'jakarta-malang']) ?>
-
+<pre>
+<?= esc(json_encode($mapData, JSON_PRETTY_PRINT)) ?>
+</pre>
 <?php if (! empty($items)): ?>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
