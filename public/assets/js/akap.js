@@ -669,3 +669,117 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         merek.innerHTML = '<i class="bi bi-shield-lock-fill"></i> RouteMate Admin';
     }
 })();
+// RM-TIKET
+(function () {
+    var kode = { jakarta: 'a102813', bandung: 'a103859', yogyakarta: 'a107442', semarang: 'a106587', surabaya: 'a103570', denpasar: 'a102747',
+        tangerang: 'a100330', bekasi: 'a103896', bogor: 'a103909', surakarta: 'a106469', sukabumi: 'a103916', kudus: 'a106965', garut: 'a104524',
+        karawang: 'a104307', serang: 'a100344', malang: 'a103760', depok: 'a103988', medan: 'a106161' };
+
+    function kota(n) { n = n.trim(); return n.toLowerCase() === 'surakarta' ? 'Solo' : n; }
+
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href*="traveloka"]');
+        if (!a) { return; }
+        var asal, tujuan, judul = a.closest('.card-body');
+        var h = judul && judul.querySelector('h5');
+        var m = location.pathname.match(/(jakarta-malang)|rute-bus\/([a-z]+-[a-z]+)/);
+        if (h && h.textContent.indexOf('\u2192') > -1) {
+            var p = h.textContent.split('\u2192'); asal = p[0]; tujuan = p[1];
+        } else if (m) {
+            var q = (m[1] || m[2]).split('-'); asal = q[0]; tujuan = q[1];
+        } else { return; }
+        asal = asal.trim().toLowerCase(); tujuan = tujuan.trim().toLowerCase();
+        if (!kode[asal] || !kode[tujuan]) { return; }
+
+        var isian = document.querySelector('#pencarian input[type="date"]');
+        var chip = document.querySelector('.jm-dates a.active');
+        var tgl = (isian && isian.value) || new URLSearchParams(location.search).get('date') ||
+            (chip && chip.href && new URL(chip.href).searchParams.get('date'));
+        var d = tgl ? new Date(tgl + 'T00:00') : new Date();
+        var dua = function (x) { return ('0' + x).slice(-2); };
+        var nama = function (x) { return kota(x.charAt(0).toUpperCase() + x.slice(1)); };
+
+        a.href = 'https://www.traveloka.com/id-id/bus-and-shuttle/search?' + new URLSearchParams({
+            st: kode[asal] + '.' + kode[tujuan], stt: 'CITY_GEO.CITY_GEO', stn: nama(asal) + '.' + nama(tujuan),
+            dt: dua(d.getDate()) + '-' + dua(d.getMonth() + 1) + '-' + d.getFullYear() + '.null',
+            ps: '1', tab: 'BUS', pd: 'EXTRANET', initialTab: 'BUS', entry: 'BUS', action: 'SEARCH_FORM'
+        });
+    }, true);
+})();
+// RM-REDBUS
+(function () {
+    var kota = {
+        jakarta: { id: '193490', nama: 'Jakarta', slug: 'jakarta' },
+        malang: { id: '194481', nama: 'Terminal Arjosari, Malang', slug: 'terminal-arjosari' }
+    };
+    var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href*="redbus"]');
+        if (!a) { return; }
+        var asal, tujuan, kartu = a.closest('.card-body');
+        var h = kartu && kartu.querySelector('h5');
+        var m = location.pathname.match(/(jakarta-malang)|rute-bus\/([a-z]+-[a-z]+)/);
+        if (h && h.textContent.indexOf('\u2192') > -1) {
+            var p = h.textContent.split('\u2192'); asal = p[0]; tujuan = p[1];
+        } else if (m) {
+            var q = (m[1] || m[2]).split('-'); asal = q[0]; tujuan = q[1];
+        } else { return; }
+        var x = kota[asal.trim().toLowerCase()], y = kota[tujuan.trim().toLowerCase()];
+        if (!x || !y) { return; }
+
+        var isian = document.querySelector('#pencarian input[type="date"]');
+        var chip = document.querySelector('.jm-dates a.active');
+        var tgl = (isian && isian.value) || new URLSearchParams(location.search).get('date') ||
+            (chip && chip.href && new URL(chip.href).searchParams.get('date'));
+        var d = tgl ? new Date(tgl + 'T00:00') : new Date();
+
+        a.href = 'https://www.redbus.id/tiket-bus/' + x.slug + '-ke-' + y.slug + '?' + new URLSearchParams({
+            fromCityName: x.nama, toCityName: y.nama, fromCityId: x.id, toCityId: y.id,
+            onward: ('0' + d.getDate()).slice(-2) + '-' + bulan[d.getMonth()] + '-' + d.getFullYear()
+        });
+    }, true);
+})();
+// RM-KONTRAS
+(function () {
+    function warna(s) {
+        var m = /rgba?\(([^)]+)\)/.exec(s || '');
+        if (!m) { return null; }
+        var p = m[1].split(',').map(parseFloat);
+        return { terang: (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) / 255, a: p.length > 3 ? p[3] : 1 };
+    }
+    function latar(el) {
+        var g = getComputedStyle(el);
+        var w = warna(g.backgroundColor);
+        if (w && w.a > 0.5) { return w; }
+        return g.backgroundImage.indexOf('gradient') > -1 ? warna(g.backgroundImage) : null;
+    }
+    function periksa() {
+        if (document.documentElement.getAttribute('data-bs-theme') !== 'dark') { return; }
+        var semua = document.querySelectorAll('body *:not(script):not(style):not(img):not(svg):not(svg *):not(.leaflet-container):not(.leaflet-container *)');
+        semua.forEach(function (el) {
+            var l = latar(el);
+            if (l && l.terang > 0.82 && !el.matches('.btn-light, .rm-logo, input, select, textarea')) {
+                el.style.setProperty('background', '#1a2438', 'important');
+            }
+        });
+        semua.forEach(function (el) {
+            var adaTeks = Array.prototype.some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+            if (!adaTeks && el.tagName !== 'I') { return; }
+            var c = warna(getComputedStyle(el).color);
+            if (!c || c.terang > 0.55) { return; }
+            var p = el, l = null;
+            while (p && !l) { l = latar(p); p = p.parentElement; }
+            if (l && l.terang > 0.45) { return; }
+            var biru = el.closest('a, .text-primary');
+            el.style.setProperty('color', biru ? '#8ec2ff' : '#e8eefb', 'important');
+        });
+    }
+    var tunda;
+    function jadwal() { clearTimeout(tunda); tunda = setTimeout(periksa, 250); }
+    jadwal();
+    window.addEventListener('load', jadwal);
+    new MutationObserver(jadwal).observe(document.body, { childList: true, subtree: true });
+    var tema = document.getElementById('rm-tema');
+    if (tema) { tema.addEventListener('change', function () { setTimeout(function () { location.reload(); }, 100); }); }
+})();
