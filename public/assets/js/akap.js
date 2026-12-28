@@ -838,3 +838,36 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
     s.textContent = 'body button.rm-tutup.btn-link{font-size:16px!important;min-height:0!important;padding:4px 12px!important;margin:4px auto 0!important;width:auto!important}';
     document.head.appendChild(s);
 })();
+// RM-CATATAN
+(function () {
+    var box = document.createElement('div');
+    box.className = 'alert alert-warning rounded-0 m-0 px-3 py-3 text-center rm-catatan';
+    box.innerHTML = '<strong>Perlu diketahui</strong><br>RouteMate adalah proyek mahasiswa dan <b>tidak menjual tiket</b>. Kami bukan bagian dari redBus, Traveloka, atau tiket.com. ' +
+        'Harga, jadwal, dan lama perjalanan hanya perkiraan. Bus di peta adalah animasi dan denah kursi hanya simulasi. Pemesanan dan pembayaran dilakukan di platform resmi.';
+    var lama = document.querySelector('.alert-warning');
+    var kaki = document.querySelector('.footer-custom');
+    if (lama && /Harga di platform/.test(lama.textContent)) { lama.replaceWith(box); }
+    else if (kaki) { kaki.before(box); }
+    else { document.body.appendChild(box); }
+
+    var atas = document.querySelector('#pencarian form, .jm-card');
+    if (atas) {
+        var kecil = document.createElement('p');
+        kecil.className = 'small text-muted text-center my-2';
+        kecil.textContent = 'Harga dan jadwal hanya perkiraan. Cek lagi di platform resmi sebelum membeli.';
+        atas.before(kecil);
+    }
+})();
+// RM-WAJIBLOGIN
+(function () {
+    var tombol = document.querySelector('.rm-kirim');
+    if (!tombol) { return; }
+    var kotak = tombol.closest('.card'), nama = kotak.querySelector('input');
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    nama.readOnly = true;
+    fetch(dasar + 'index.php/ulasan').then(function (r) { return r.json(); }).then(function (d) {
+        if (d.user) { nama.value = d.user; return; }
+        kotak.innerHTML = '<p class="text-center mb-2">Masuk dulu untuk memberi ulasan.</p><a class="btn btn-primary">Masuk</a>';
+        kotak.querySelector('a').href = dasar + 'index.php/login';
+    }).catch(function () {});
+})();
