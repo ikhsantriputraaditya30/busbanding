@@ -783,3 +783,58 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
     var tema = document.getElementById('rm-tema');
     if (tema) { tema.addEventListener('change', function () { setTimeout(function () { location.reload(); }, 100); }); }
 })();
+// RM-KURSI
+(function () {
+    document.querySelectorAll('.jm-card').forEach(function (card) {
+        var aksi = card.querySelector('.jm-actions'), op = card.querySelector('.jm-op');
+        if (!aksi) { return; }
+        var t = document.createElement('button');
+        t.type = 'button';
+        t.className = 'btn btn-warning fw-bold my-2';
+        t.textContent = 'Pilih Kursi';
+        aksi.before(t);
+        t.onclick = function () { buka(op ? op.childNodes[0].textContent.trim() : 'Bus', aksi); };
+    });
+
+    function buka(nama, aksi) {
+        var latar = document.createElement('div');
+        latar.style.cssText = 'position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';
+        latar.innerHTML = '<div class="card p-3 rounded-4 text-center" style="width:100%;max-width:340px;max-height:90vh;overflow:auto">' +
+            '<h5 class="fw-bold mb-1"></h5><p class="small text-muted">Simulasi denah. Kursi yang tersedia dan pembayaran ada di platform resmi.</p>' +
+            '<div class="rm-denah" style="display:grid;grid-template-columns:repeat(2,44px) 24px repeat(2,44px);gap:8px;justify-content:center"></div>' +
+            '<p class="fw-bold mt-3 mb-2">Belum pilih kursi</p><div class="rm-lanjut d-grid gap-2"></div><button type="button" class="btn btn-link rm-tutup">Tutup</button></div>';
+        latar.querySelector('h5').textContent = nama;
+        var denah = latar.querySelector('.rm-denah'), info = latar.querySelector('.fw-bold.mt-3'), lanjut = latar.querySelector('.rm-lanjut'), pilih = [];
+        for (var baris = 1; baris <= 8; baris++) {
+            ['A', 'B', '', 'C', 'D'].forEach(function (k) {
+                if (!k) { denah.appendChild(document.createElement('span')); return; }
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'btn btn-sm btn-outline-primary';
+                b.textContent = baris + k;
+                b.onclick = function () {
+                    var i = pilih.indexOf(b.textContent);
+                    if (i > -1) { pilih.splice(i, 1); } else { pilih.push(b.textContent); }
+                    b.classList.toggle('btn-primary', i < 0);
+                    b.classList.toggle('btn-outline-primary', i > -1);
+                    info.textContent = pilih.length ? 'Kursi pilihanmu: ' + pilih.join(', ') : 'Belum pilih kursi';
+                };
+                denah.appendChild(b);
+            });
+        }
+        aksi.querySelectorAll('a').forEach(function (a) {
+            var salin = a.cloneNode(true);
+            salin.className = 'btn btn-primary';
+            salin.target = '_blank';
+            lanjut.appendChild(salin);
+        });
+        latar.querySelector('.rm-tutup').onclick = function () { latar.remove(); };
+        document.body.appendChild(latar);
+    }
+})();
+// RM-TUTUPKECIL
+(function () {
+    var s = document.createElement('style');
+    s.textContent = 'body button.rm-tutup.btn-link{font-size:16px!important;min-height:0!important;padding:4px 12px!important;margin:4px auto 0!important;width:auto!important}';
+    document.head.appendChild(s);
+})();
