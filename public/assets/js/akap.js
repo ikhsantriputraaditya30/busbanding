@@ -145,58 +145,6 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         if (navigator.clipboard) { navigator.clipboard.writeText(nama).catch(function () {}); }
     });
 });
-// RM-MOBILE
-(function () {
-    var css = document.createElement('style');
-    css.textContent = '@media (max-width:768px){' +
-        '.jm-dates{display:flex;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding-bottom:8px;-webkit-overflow-scrolling:touch}' +
-        '.jm-dates a{flex:0 0 auto}' +
-        '#jmMap,#akap-map{height:320px!important}' +
-        '.jm-actions{display:flex;flex-direction:column;gap:8px}' +
-        '.jm-actions a{display:block;width:100%;text-align:center;padding:12px}' +
-        '.jm-card:active{transform:scale(.98)}' +
-        '#rm-ke-peta{position:fixed;right:16px;bottom:16px;z-index:1000;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.3)}}' +
-        '@media (min-width:769px){#rm-ke-peta{display:none}}';
-    document.head.appendChild(css);
-
-    var aktif = document.querySelector('.jm-dates a.active');
-    if (aktif) { aktif.parentNode.scrollLeft = aktif.offsetLeft - aktif.parentNode.offsetLeft; }
-
-    var peta = document.querySelector('#jmMap, #akap-map');
-    if (!peta) { return; }
-    var tombol = document.createElement('button');
-    tombol.id = 'rm-ke-peta';
-    tombol.type = 'button';
-    tombol.className = 'btn btn-warning fw-bold';
-    tombol.textContent = 'Lihat peta';
-    tombol.onclick = function () { peta.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    document.body.appendChild(tombol);
-
-    document.querySelectorAll('.jm-card').forEach(function (card) {
-        card.addEventListener('click', function (e) {
-            if (e.target.closest('a, button')) { return; }
-            var lihat = card.querySelector('.jm-showmap');
-            if (lihat) { lihat.click(); }
-        });
-    });
-})();
-// RM-MOBILE2
-(function () {
-    var css = document.createElement('style');
-    css.textContent = '@media (max-width:768px){' +
-        'html,body{overflow-x:hidden}' +
-        'img,video,iframe{max-width:100%}' +
-        'h1{font-size:1.7rem!important}h2{font-size:1.4rem!important}' +
-        '.hero-section,.page-header,.page-banner,.cta-section{padding-top:36px!important;padding-bottom:56px!important;text-align:center}' +
-        '.btn{min-height:44px}' +
-        '.search-card{padding:18px!important}' +
-        '.search-card .btn,.cta-section .btn{width:100%}' +
-        '.card .btn.me-2{display:block;width:100%;margin-right:0!important}' +
-        'input,select,textarea{font-size:16px!important}' +
-        'table{display:block;overflow-x:auto}}' +
-        '.route-card:active,.news-card:active,.step-card:active,.bus-card:active,.btn:active{transform:scale(.97)}';
-    document.head.appendChild(css);
-})();
 // RM-NAVBAR
 (function () {
     var dasar = document.currentScript.src.split('assets/js/')[0];
@@ -232,30 +180,6 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         '#rm-ke-peta{bottom:76px!important}}';
     document.head.appendChild(css);
 })();
-// RM-GRID
-(function () {
-    var css = document.createElement('style');
-    css.textContent = '@media (max-width:768px){' +
-        '.hero-icon{display:none}' +
-        '.hero-section{padding-bottom:40px!important}' +
-        '.hero-greeting{justify-content:center;text-align:left}' +
-        '.route-section,.how-section,.stats-section,.news-section,.cta-section,.route-list-section{padding-top:32px!important;padding-bottom:32px!important}' +
-        '.row:has(.route-card),.row:has(.step-card),.row:has(.feature-card),.stats-section .row{--bs-gutter-x:8px;--bs-gutter-y:8px}' +
-        '.row>div:has(.route-card){width:50%}' +
-        '.row>div:has(.step-card),.row>div:has(.feature-card){width:33.333%}' +
-        '.stats-section .row>div{width:25%}' +
-        '.route-card,.step-card,.feature-card{height:100%;padding:12px 8px!important}' +
-        '.route-cities{font-size:13px!important;gap:4px!important;flex-wrap:wrap}' +
-        '.route-meta,.route-buses li,.route-more{font-size:11px!important}' +
-        '.route-buses li{flex-direction:column;align-items:flex-start!important}' +
-        '.step-card i{font-size:24px!important;margin:8px 0!important}' +
-        '.step-card h5,.feature-card h3,.feature-card h4,.feature-card h5{font-size:12px!important}' +
-        '.step-card p,.feature-card p,.feature-card span{font-size:10.5px!important;line-height:1.4!important}' +
-        '.feature-card i{font-size:22px!important}' +
-        '.feature-card div:has(>i){width:44px!important;height:44px!important;margin-left:auto;margin-right:auto}' +
-        '.stat-number{font-size:22px!important}.stat-label{font-size:10px!important}}';
-    document.head.appendChild(css);
-})();
 // RM-JURUSAN
 (function () {
     var m = location.pathname.match(/(jakarta-malang)|rute-bus\/([a-z]+-[a-z]+)/);
@@ -264,9 +188,6 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
     document.querySelectorAll('.jm-actions a').forEach(function (a) {
         if (a.hostname.indexOf('redbus') > -1) { a.href = 'https://www.redbus.id/tiket-bus/' + o + '-ke-' + d; }
         if (a.hostname.indexOf('tiket.com') > -1) { a.href = 'https://www.tiket.com/id-id/bus-travel/rute/' + o + '-ke-' + d; }
-        if (a.hostname.indexOf('traveloka') > -1) {
-            a.href = 'https://www.traveloka.com/id-id/bus-and-shuttle/' + (d === 'ponorogo' ? 'to/ponorogo' : 'route/' + o + '.' + d);
-        }
     });
 })();
 // RM-FAVORIT
@@ -290,34 +211,6 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         }).join('') +
         '<div class="rm-jalan"><i class="bi bi-bus-front-fill"></i></div>';
     hero.after(kotak);
-})();
-// RM-RINGKAS
-(function () {
-    var css = document.createElement('style');
-    var geser = 'body .row:has(.route-card),body .row:has(.step-card),body .row:has(.feature-card),body .row:has(.news-card)';
-    var isi = 'body .row>div:has(.route-card),body .row>div:has(.step-card),body .row>div:has(.feature-card),body .row>div:has(.news-card)';
-    css.textContent = '@media (max-width:768px){' +
-        '#pencarian,#pencarian>.container,#pencarian .search-card,.search-section,.search-card{margin-top:0!important;transform:none!important}' +
-        '#pencarian{padding-top:16px!important}' +
-        '#rm-fav{padding:16px 12px!important;white-space:nowrap;overflow-x:auto}' +
-        '#rm-fav a{padding:8px 14px}' +
-        '.rm-jalan{position:sticky;left:0;margin-top:8px!important}' +
-        '#pencarian form .row>div:nth-child(1),#pencarian form .row>div:nth-child(2){width:50%}' +
-        '#pencarian form .row{--bs-gutter-y:8px}' +
-        geser + '{flex-wrap:nowrap!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}' +
-        isi + '{width:78%!important;flex:0 0 78%!important;scroll-snap-align:start}' +
-        'body .route-card{padding:16px!important}' +
-        'body .route-cities{font-size:16px!important}' +
-        'body .route-meta,body .route-buses li,body .route-more{font-size:13px!important}' +
-        'body .route-buses li{flex-direction:row!important;justify-content:space-between}' +
-        'body .step-card h5,body .feature-card h3,body .feature-card h4,body .feature-card h5{font-size:16px!important}' +
-        'body .step-card p,body .feature-card p,body .feature-card span{font-size:13px!important}' +
-        'section{padding-top:28px!important;padding-bottom:28px!important}' +
-        '.footer-custom{padding:20px 0!important;font-size:12px}' +
-        '.footer-custom .row{--bs-gutter-y:10px}' +
-        '.footer-custom .row>div{width:50%}' +
-        '#debug-icon{display:none!important}}';
-    document.head.appendChild(css);
 })();
 // RM-FAQ
 (function () {
@@ -352,4 +245,427 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
             '<h5 class="fw-bold mt-2">' + (i + 1) + '. ' + l[1] + '</h5><p class="text-muted mb-0">' + l[2] + '</p></div></div>';
     }).join('') + '</div><a class="btn btn-warning btn-lg fw-bold mt-4" href="' + dasar + 'rute">Coba Peta Rute</a>';
     kartu.closest('.row').after(kotak);
+})();
+// RM-RAPI
+(function () {
+    var s = document.createElement('style');
+    s.textContent = '@media (max-width:768px){' +
+    'html,body{overflow-x:hidden}' +
+    'section{padding-top:28px!important;padding-bottom:28px!important}' +
+    'h1{font-size:1.6rem!important}h2{font-size:1.3rem!important}h4{font-size:1.1rem!important}' +
+    'input,select,textarea{font-size:16px!important}img{max-width:100%}table{display:block;overflow-x:auto}' +
+    '.hero-section,.page-banner,.page-header{text-align:center}' +
+    '.hero-greeting{justify-content:center;text-align:left}' +
+    '.hero-section .hero-icon{width:110px!important;height:110px!important;margin:16px auto 0!important;display:flex!important;align-items:center;justify-content:center}' +
+    '.hero-section .hero-icon i{font-size:52px!important}' +
+    '#pencarian,#pencarian .search-card{margin-top:0!important;transform:none!important}' +
+    '#pencarian .search-card{padding:16px!important}#pencarian .btn,.cta-section .btn{width:100%}' +
+    '#rm-fav{padding:16px 12px!important;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}' +
+    '#rm-fav h5,#rm-fav .rm-jalan{width:100%;margin-bottom:0}#rm-fav a{margin:0;padding:8px 14px}' +
+    'body .row:has(.route-card),body .row:has(.news-card){flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}' +
+    'body .row>div:has(.route-card),body .row>div:has(.news-card){flex:0 0 82%;width:82%;scroll-snap-align:start}' +
+    '.route-card,.news-card{height:100%;padding:16px!important}' +
+    '.step-card,.feature-card{padding:18px 16px!important;text-align:center}' +
+    '.stats-section .row>div{width:50%}' +
+    '.card .btn.me-2{display:block;width:100%;margin-right:0!important}' +
+    '.footer-custom{padding:20px 0!important;font-size:13px}' +
+    '#debug-icon{display:none!important}}';
+    document.head.appendChild(s);
+})();
+// RM-SAMPING
+(function () {
+    var s = document.createElement('style');
+    var h = 'html body .hero-section ';
+    s.textContent = '@media (max-width:768px){' +
+    h + '.row{flex-wrap:nowrap!important;align-items:center;text-align:left;--bs-gutter-x:10px}' +
+    h + '.row>div{width:66%!important;flex:0 0 66%!important;text-align:left}' +
+    h + '.row>div:has(.hero-icon){width:34%!important;flex:0 0 34%!important}' +
+    h + 'h1{font-size:1.35rem!important}' +
+    h + '.row p{display:block!important;font-size:11.5px!important;line-height:1.5!important}' +
+    h + '.btn{font-size:13px!important;min-height:38px;padding:8px 12px}' +
+    h + '.hero-icon{width:100px!important;height:100px!important;margin:0 auto!important}' +
+    h + '.hero-icon i{font-size:48px!important}}';
+    document.head.appendChild(s);
+})();
+// RM-LANDSCAPE
+(function () {
+    var s = document.createElement('style');
+    var h = 'html body .hero-section ';
+    s.textContent = '@media (orientation:landscape) and (max-width:991px){' +
+    'html body .navbar{padding-top:4px!important;padding-bottom:4px!important}' +
+    'html body .hero-section{padding:12px 0!important;min-height:0!important;text-align:left!important}' +
+    h + '.row{flex-wrap:nowrap!important;align-items:center}' +
+    h + '.row>div{width:65%!important;flex:0 0 65%!important}' +
+    h + '.row>div:has(.hero-icon){width:35%!important;flex:0 0 35%!important}' +
+    h + 'h1{font-size:1.5rem!important;margin-bottom:6px!important}' +
+    h + '.row p{display:block!important;font-size:12px!important;line-height:1.4!important;margin-bottom:8px!important}' +
+    h + '.btn{font-size:13px!important;min-height:36px;padding:6px 12px}' +
+    h + '.hero-icon{display:flex!important;align-items:center;justify-content:center;width:130px!important;height:130px!important;margin:0 auto!important}' +
+    h + '.hero-icon i{font-size:60px!important}' +
+    '#rm-bawah{padding:2px 0!important}#rm-bawah i{font-size:16px!important}' +
+    'body{padding-bottom:46px!important}}';
+    document.head.appendChild(s);
+})();
+// RM-ULASAN
+(function () {
+    if (!document.querySelector('.hero-section')) { return; }
+    var url = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0] + 'index.php/ulasan';
+    var box = document.createElement('div');
+    box.className = 'container py-4';
+    box.style.maxWidth = '720px';
+    box.innerHTML = '<h4 class="fw-bold text-center">Rating &amp; Komentar</h4><p class="text-center text-muted" id="rm-rata"></p>' +
+        '<div class="card border-0 shadow-sm rounded-4 p-3 mb-3"><div id="rm-bintang" class="text-center"></div>' +
+        '<input class="form-control mb-2" maxlength="30" placeholder="Nama kamu">' +
+        '<textarea class="form-control mb-2" maxlength="300" rows="2" placeholder="Tulis komentar"></textarea>' +
+        '<button type="button" class="btn btn-primary rm-kirim">Kirim</button><div class="small mt-2" id="rm-pesan"></div></div><div id="rm-daftar"></div>';
+    var sebelum = document.querySelector('.footer-custom');
+    if (sebelum) { sebelum.before(box); } else { document.body.appendChild(box); }
+
+    var nilai = 0, nama = box.querySelector('input'), isi = box.querySelector('textarea'), kirim = box.querySelector('.rm-kirim');
+    var pesan = box.querySelector('#rm-pesan'), bintang = [];
+    [1, 2, 3, 4, 5].forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-link p-1 fs-2 text-warning text-decoration-none';
+        b.textContent = '\u2606';
+        b.setAttribute('aria-label', n + ' bintang');
+        b.onclick = function () { nilai = n; bintang.forEach(function (x, j) { x.textContent = j < n ? '\u2605' : '\u2606'; }); };
+        bintang.push(b);
+        box.querySelector('#rm-bintang').appendChild(b);
+    });
+
+    function muat() {
+        fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+            box.querySelector('#rm-rata').textContent = d.total > 0 ? '\u2605 ' + Number(d.rata).toFixed(1) + ' dari ' + d.total + ' ulasan' : 'Belum ada ulasan.';
+            var daftar = box.querySelector('#rm-daftar');
+            daftar.innerHTML = '';
+            d.data.forEach(function (x) {
+                var c = document.createElement('div');
+                c.className = 'card border-0 shadow-sm rounded-4 p-3 mb-2';
+                var j = document.createElement('strong');
+                j.textContent = x.nama + '  ' + '\u2605'.repeat(Number(x.bintang));
+                var p = document.createElement('div');
+                p.textContent = x.komentar;
+                c.append(j, p);
+                daftar.appendChild(c);
+            });
+        }).catch(function () { pesan.textContent = 'Ulasan belum bisa dimuat.'; });
+    }
+
+    kirim.onclick = function () {
+        if (!nilai || !nama.value.trim() || !isi.value.trim()) { pesan.textContent = 'Isi bintang, nama, dan komentar dulu.'; return; }
+        var data = new FormData();
+        data.append('nama', nama.value);
+        data.append('komentar', isi.value);
+        data.append('bintang', nilai);
+        kirim.disabled = true;
+        fetch(url, { method: 'POST', body: data, headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) {
+                if (!r.ok) { throw new Error(); }
+                isi.value = '';
+                pesan.textContent = 'Terima kasih atas ulasannya!';
+                muat();
+            })
+            .catch(function () { pesan.textContent = 'Gagal mengirim. Coba lagi sebentar.'; })
+            .finally(function () { kirim.disabled = false; });
+    };
+    muat();
+})();
+// RM-SETELAN
+(function () {
+    function ambil(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+    function simpan(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var bahasa = ambil('rmBahasa', 'id'), tema = ambil('rmTema', 'light'), negara = ambil('rmNegara', 'ID');
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+
+    var css = document.createElement('style');
+    css.textContent = 'html[data-bs-theme=dark] body,html[data-bs-theme=dark] section:not(.hero-section):not(.page-banner):not(.cta-section):not(.stats-section),html[data-bs-theme=dark] #rm-fav{background:#0f1726!important;color:#e5ecf7!important}' +
+        'html[data-bs-theme=dark] .card,html[data-bs-theme=dark] .search-card,html[data-bs-theme=dark] .step-card,html[data-bs-theme=dark] .feature-card,html[data-bs-theme=dark] .news-card,html[data-bs-theme=dark] .jm-card,html[data-bs-theme=dark] .modal-content,html[data-bs-theme=dark] #rm-fav a{background:#1a2438!important;color:#e5ecf7!important}' +
+        'html[data-bs-theme=dark] h1,html[data-bs-theme=dark] h2,html[data-bs-theme=dark] h3,html[data-bs-theme=dark] h4,html[data-bs-theme=dark] h5,html[data-bs-theme=dark] label{color:#f2f6ff!important}' +
+        'html[data-bs-theme=dark] p,html[data-bs-theme=dark] .text-muted{color:#aab8d0!important}' +
+        '#rm-panel{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px}' +
+        '.goog-te-banner-frame,.skiptranslate iframe{display:none!important}body{top:0!important}';
+    document.head.appendChild(css);
+    document.documentElement.setAttribute('data-bs-theme', tema);
+
+    var panel = document.createElement('div');
+    panel.id = 'rm-panel';
+    panel.innerHTML = '<div class="card p-3 rounded-4 w-100" style="max-width:380px"><h5 class="fw-bold">Pengaturan</h5>' +
+        '<label class="mt-2">Bahasa</label><select class="form-select notranslate" id="rm-bhs"><option value="id">Indonesia</option><option value="en">English</option></select>' +
+        '<label class="mt-2">Negara</label><select class="form-select notranslate" id="rm-neg"></select>' +
+        '<label class="mt-2">Tampilan</label><select class="form-select" id="rm-tema"><option value="light">Terang</option><option value="dark">Gelap</option></select>' +
+        '<a class="btn btn-primary mt-3" id="rm-akun">Masuk</a><button type="button" class="btn btn-outline-secondary mt-2" id="rm-tutup">Tutup</button></div>';
+    document.body.appendChild(panel);
+
+    var kode = 'AD AE AF AG AL AM AO AR AT AU AZ BA BB BD BE BF BG BH BI BJ BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CL CM CN CO CR CU CV CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FR GA GB GD GE GH GM GN GQ GR GT GW GY HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MR MT MU MV MW MX MY MZ NA NE NG NI NL NO NP NR NZ OM PA PE PG PH PK PL PS PT PW PY QA RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TZ UA UG US UY UZ VA VC VE VN VU WS YE ZA ZM ZW'.split(' ');
+    var nama = new Intl.DisplayNames([bahasa], { type: 'region' });
+    var neg = panel.querySelector('#rm-neg'), bhs = panel.querySelector('#rm-bhs'), tm = panel.querySelector('#rm-tema');
+    kode.map(function (k) { return [k, nama.of(k)]; }).sort(function (a, b) { return a[1].localeCompare(b[1]); })
+        .forEach(function (n) { neg.add(new Option(n[1], n[0])); });
+    neg.value = negara; bhs.value = bahasa; tm.value = tema;
+
+    neg.onchange = function () { simpan('rmNegara', neg.value); };
+    tm.onchange = function () { simpan('rmTema', tm.value); document.documentElement.setAttribute('data-bs-theme', tm.value); };
+    bhs.onchange = function () {
+        simpan('rmBahasa', bhs.value);
+        if (bhs.value === 'en') { document.cookie = 'googtrans=/id/en;path=/'; }
+        else {
+            ['', ';domain=' + location.hostname, ';domain=.' + location.hostname].forEach(function (d) {
+                document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d;
+            });
+        }
+        location.reload();
+    };
+
+    var keluar = document.querySelector('a[href$="/logout"]'), akun = panel.querySelector('#rm-akun');
+    akun.href = keluar ? keluar.href : dasar + 'index.php/login';
+    if (keluar) { akun.textContent = 'Keluar'; }
+    function buka(e) { e.preventDefault(); panel.style.display = 'flex'; }
+    panel.querySelector('#rm-tutup').onclick = function () { panel.style.display = 'none'; };
+
+    var bawah = document.querySelector('#rm-bawah a:last-child');
+    if (bawah) { bawah.querySelector('span').textContent = 'Akun'; bawah.onclick = buka; }
+    var menu = document.querySelector('.navbar-nav');
+    if (menu) {
+        var li = document.createElement('li');
+        li.className = 'nav-item';
+        li.innerHTML = '<a class="nav-link" href="#" aria-label="Pengaturan"><i class="bi bi-gear-fill"></i></a>';
+        li.firstChild.onclick = buka;
+        menu.appendChild(li);
+    }
+    var merek = document.querySelector('.navbar-brand');
+    if (merek) { merek.classList.add('notranslate'); }
+
+    if (bahasa === 'en') {
+        document.cookie = 'googtrans=/id/en;path=/';
+        var wadah = document.createElement('div');
+        wadah.id = 'rm-google';
+        wadah.style.display = 'none';
+        document.body.appendChild(wadah);
+        window.rmTerjemah = function () { new google.translate.TranslateElement({ pageLanguage: 'id', includedLanguages: 'en' }, 'rm-google'); };
+        var g = document.createElement('script');
+        g.src = 'https://translate.google.com/translate_a/element.js?cb=rmTerjemah';
+        document.body.appendChild(g);
+    }
+})();
+// RM-DRAWER
+(function () {
+    var panel = document.getElementById('rm-panel');
+    if (!panel) { return; }
+    var en = document.cookie.indexOf('googtrans=/id/en') > -1;
+    var t = en ? ['More', 'Language', 'Country', 'Appearance', 'Sign in', 'Sign out', 'Light', 'Dark']
+        : ['Lainnya', 'Bahasa', 'Negara', 'Tampilan', 'Masuk', 'Keluar', 'Terang', 'Gelap'];
+    var css = document.createElement('style');
+    css.textContent = '#rm-panel{justify-content:flex-end!important;align-items:stretch!important;padding:0!important}' +
+        '#rm-lembar{width:min(86%,360px);height:100%;overflow-y:auto;background:#fff;color:#17202e;animation:rmGeser .25s ease-out}' +
+        '@keyframes rmGeser{from{transform:translateX(100%)}}' +
+        '.rm-kepala{display:flex;justify-content:space-between;align-items:center;padding:20px;font-size:22px;font-weight:700}' +
+        '.rm-baris{position:relative;display:flex;align-items:center;gap:16px;padding:16px 20px;border:0;border-top:1px solid #e6e9ef;background:none;color:inherit;width:100%;text-align:left;text-decoration:none}' +
+        '.rm-baris>i:first-child{font-size:22px;width:26px}.rm-baris .rm-teks{flex:1}.rm-baris small{display:block;color:#7b8494}' +
+        '.rm-baris select{position:absolute;inset:0;width:100%;opacity:0;font-size:16px}' +
+        '.rm-tutup{border:0;background:none;color:inherit;font-size:28px}' +
+        'html[data-bs-theme=dark] #rm-lembar{background:#141d2e;color:#eef3fc}html[data-bs-theme=dark] .rm-baris{border-color:#2a3650}';
+    document.head.appendChild(css);
+
+    var bhs = panel.querySelector('#rm-bhs'), neg = panel.querySelector('#rm-neg'), tema = panel.querySelector('#rm-tema');
+    var akun = panel.querySelector('#rm-akun'), tutup = panel.querySelector('#rm-tutup');
+    tema.options[0].text = t[6];
+    tema.options[1].text = t[7];
+
+    var lembar = document.createElement('div');
+    lembar.id = 'rm-lembar';
+    lembar.className = 'notranslate';
+    lembar.innerHTML = '<div class="rm-kepala"><span>' + t[0] + '</span></div>';
+    tutup.className = 'rm-tutup';
+    tutup.textContent = '\u00d7';
+    tutup.setAttribute('aria-label', 'Tutup');
+    lembar.firstChild.appendChild(tutup);
+
+    function baris(ikon, judul, pilih) {
+        var d = document.createElement('div');
+        d.className = 'rm-baris';
+        d.innerHTML = '<i class="bi bi-' + ikon + '"></i><span class="rm-teks">' + judul + '<small></small></span><i class="bi bi-chevron-right"></i>';
+        var kecil = d.querySelector('small');
+        function isi() { kecil.textContent = pilih.options[pilih.selectedIndex].text; }
+        pilih.className = '';
+        pilih.setAttribute('aria-label', judul);
+        pilih.addEventListener('change', isi);
+        d.appendChild(pilih);
+        isi();
+        lembar.appendChild(d);
+    }
+    baris('translate', t[1], bhs);
+    baris('globe', t[2], neg);
+    baris('moon-stars', t[3], tema);
+
+    var keluar = /logout/.test(akun.href);
+    akun.className = 'rm-baris';
+    akun.innerHTML = '<i class="bi bi-box-arrow-' + (keluar ? 'right' : 'in-right') + '"></i><span class="rm-teks">' + (keluar ? t[5] : t[4]) + '</span><i class="bi bi-chevron-right"></i>';
+    lembar.appendChild(akun);
+
+    panel.innerHTML = '';
+    panel.appendChild(lembar);
+    panel.onclick = function (e) { if (e.target === panel) { panel.style.display = 'none'; } };
+})();
+// RM-PROFIL
+(function () {
+    var lembar = document.getElementById('rm-lembar');
+    var ikon = document.querySelector('.navbar .bi-person-circle');
+    if (!lembar || !ikon) { return; }
+    var elemen = ikon.parentElement;
+    var nama = elemen.textContent.trim();
+    if (!nama) { return; }
+
+    var profil = document.createElement('div');
+    profil.className = 'rm-baris notranslate';
+    profil.innerHTML = '<i class="bi bi-person-circle"></i><span class="rm-teks fw-bold"></span>';
+    profil.querySelector('span').textContent = nama;
+    lembar.firstChild.after(profil);
+
+    (elemen.closest('li') || elemen).style.setProperty('display', 'none', 'important');
+    var keluar = document.querySelector('.navbar a[href$="/logout"]');
+    if (keluar) { (keluar.closest('li') || keluar).style.setProperty('display', 'none', 'important'); }
+})();
+// RM-GAYA
+(function () {
+    var css = document.createElement('style');
+    css.textContent = 'body .hero-section,body .page-banner{background:#102b50!important}' +
+        'body .hero-section::before,body .hero-section::after,body .page-banner::before,body .page-banner::after{display:none!important}' +
+        'body .card,body .search-card,body .route-card,body .step-card,body .feature-card,body .news-card{border-radius:8px!important;box-shadow:none!important;border:1px solid rgba(130,150,180,.3)!important}' +
+        'body .route-card{background:#163a68!important}' +
+        'body .feature-card:hover,body #rm-fav a:hover{transform:none!important}' +
+        'body #rm-fav a{border-radius:6px;box-shadow:none;border:1px solid #9db4d8}' +
+        '.rm-foto{width:100%;max-height:300px;object-fit:cover;border-radius:8px;border-bottom:5px solid #ffc928}';
+    document.head.appendChild(css);
+
+    var judul = document.querySelector('.hero-section h1');
+    if (judul) {
+        judul.innerHTML = 'Mau naik bus ke mana?<br><span style="color:#ffc928">Cek dulu rute dan harganya.</span>';
+        var teks = judul.parentElement.querySelector('p:not(.hero-greeting p)');
+        if (teks) { teks.textContent = 'Lihat perkiraan jarak, lama di jalan, dan harga sebelum pesan di redBus, Traveloka, atau tiket.com.'; }
+    }
+
+    document.querySelectorAll('h4').forEach(function (h) {
+        if (h.textContent.trim() === 'Cara Pakai RouteMate') { h.parentElement.style.display = 'none'; }
+    });
+
+    var bulat = document.querySelector('.hero-section .hero-icon');
+    if (bulat) {
+        var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+        var foto = new Image();
+        foto.className = 'rm-foto';
+        foto.alt = 'Foto bus';
+        foto.onload = function () { bulat.replaceWith(foto); };
+        foto.src = dasar + 'assets/foto-bus.jpg';
+    }
+})();
+// RM-TANPAGARIS
+(function () {
+    var s = document.createElement('style');
+    s.textContent = '@media (max-width:991px){.navbar-toggler{display:none!important}}';
+    document.head.appendChild(s);
+})();
+// RM-KARTUAKUN
+(function () {
+    var lembar = document.getElementById('rm-lembar');
+    var bhs = document.getElementById('rm-bhs');
+    if (!lembar || !bhs) { return; }
+    var en = bhs.value === 'en';
+    var isiNama = lembar.querySelector('.rm-teks.fw-bold');
+    var nama = isiNama ? isiNama.textContent : (en ? 'Guest' : 'Tamu');
+    if (isiNama) { isiNama.closest('.rm-baris').remove(); }
+
+    var css = document.createElement('style');
+    css.textContent = '.rm-pemandangan{position:relative;height:150px;overflow:hidden;background:#f4a259;color:#fff;padding:24px 20px}' +
+        '.rm-pemandangan:before{content:"";position:absolute;right:30px;top:20px;width:40px;height:40px;border-radius:50%;background:#ffe08a}' +
+        '.rm-pemandangan:after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:#102b50;border-top:4px solid #ffc928}' +
+        '.rm-pemandangan b{position:relative;display:block;font-size:22px;text-shadow:0 1px 4px rgba(0,0,0,.4)}' +
+        '.rm-pemandangan small{position:relative;text-shadow:0 1px 4px rgba(0,0,0,.4)}' +
+        '.rm-pemandangan i{position:absolute;bottom:14px;z-index:1;font-size:30px;color:#ffc928;animation:rmLewat 7s linear infinite}' +
+        '@keyframes rmLewat{from{left:-15%}to{left:105%}}';
+    document.head.appendChild(css);
+
+    var kepala = lembar.firstChild;
+    kepala.firstElementChild.textContent = en ? 'Account' : 'Akun';
+
+    var kartu = document.createElement('div');
+    kartu.className = 'rm-pemandangan';
+    kartu.innerHTML = '<b></b><small></small><i class="bi bi-bus-front-fill"></i>';
+    kartu.querySelector('b').textContent = nama;
+    kartu.querySelector('small').textContent = en ? 'Have a safe trip!' : 'Selamat jalan, hati-hati di perjalanan!';
+    kepala.after(kartu);
+
+    var pilihan = document.createElement('div');
+    pilihan.className = 'p-3';
+    pilihan.innerHTML = '<div class="fw-bold mb-2">' + (en ? 'Use RouteMate in your language' : 'Pakai RouteMate dalam bahasamu') + '</div>';
+    [['en', 'English'], ['id', 'Bahasa Indonesia']].forEach(function (p) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = p[1];
+        b.className = 'btn me-2 ' + (bhs.value === p[0] ? 'btn-primary' : 'btn-outline-secondary');
+        b.onclick = function () {
+            if (bhs.value === p[0]) { return; }
+            bhs.value = p[0];
+            bhs.dispatchEvent(new Event('change'));
+        };
+        pilihan.appendChild(b);
+    });
+    kartu.after(pilihan);
+    bhs.closest('.rm-baris').style.display = 'none';
+})();
+// RM-ANGGOTA
+(function () {
+    var kartu = document.querySelector('.rm-pemandangan');
+    if (!kartu) { return; }
+    var en = document.getElementById('rm-bhs').value === 'en';
+    var roda = function (x) {
+        return '<g class="rm-roda" style="transform-origin:' + x + 'px 34px"><circle cx="' + x + '" cy="34" r="7" fill="#1b1f27"/><path d="M' + (x - 4) + ' 34h8M' + x + ' 30v8" stroke="#cfd6e4" stroke-width="1.5"/></g>';
+    };
+    var bus = '<svg viewBox="0 0 96 42" width="96" height="42"><rect x="2" y="3" width="90" height="30" rx="7" fill="#fff"/>' +
+        '<path d="M2 23h90v5q0 5-7 5H9q-7 0-7-7z" fill="#1769e0"/><path d="M2 21h90" stroke="#ffc928" stroke-width="3"/>' +
+        [8, 22, 36, 50, 64].map(function (x) { return '<rect x="' + x + '" y="8" width="11" height="10" rx="2" fill="#102b50"/>'; }).join('') +
+        '<path d="M79 8h7q5 2 5 10H79z" fill="#8fd0ff"/>' + roda(22) + roda(72) + '</svg>';
+    var lama = kartu.querySelector('i');
+    var wadah = document.createElement('span');
+    wadah.className = 'rm-bus';
+    wadah.innerHTML = bus;
+    if (lama) { lama.replaceWith(wadah); } else { kartu.appendChild(wadah); }
+
+    var css = document.createElement('style');
+    css.textContent = '.rm-bus{position:absolute;bottom:8px;z-index:1;line-height:0;animation:rmLewat 9s linear infinite}' +
+        '.rm-roda{animation:rmPutar .8s linear infinite}@keyframes rmPutar{to{transform:rotate(360deg)}}';
+    document.head.appendChild(css);
+
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    fetch(dasar + 'index.php/akun-info').then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.sejak) { return; }
+        var tgl = new Date(d.sejak.replace(' ', 'T'));
+        if (isNaN(tgl)) { return; }
+        var baris = document.createElement('small');
+        baris.className = 'd-block fw-bold';
+        baris.textContent = (en ? 'RouteMate member since ' : 'Anggota RouteMate sejak ') +
+            tgl.toLocaleDateString(en ? 'en-US' : 'id-ID', { month: 'long', year: 'numeric' });
+        kartu.querySelector('b').after(baris);
+    }).catch(function () {});
+})();
+// RM-IKSAN
+(function () {
+    function logo() {
+        document.querySelectorAll('a[href*="redbus"], a[href*="traveloka"], a[href*="tiket.com"]').forEach(function (a) {
+            if (a.querySelector('.rm-logo')) { return; }
+            var g = document.createElement('img');
+            g.className = 'rm-logo';
+            g.alt = '';
+            g.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + a.hostname;
+            g.style.cssText = 'width:20px;height:20px;margin-right:6px;vertical-align:middle;background:#fff;border-radius:4px;padding:1px';
+            a.prepend(g);
+        });
+    }
+    logo();
+    new MutationObserver(logo).observe(document.body, { childList: true, subtree: true });
+
+    var merek = document.querySelector('.navbar-brand');
+    if (merek && /\/admin(\/|$|\?)/.test(location.href)) {
+        merek.innerHTML = '<i class="bi bi-shield-lock-fill"></i> RouteMate Admin';
+    }
 })();
