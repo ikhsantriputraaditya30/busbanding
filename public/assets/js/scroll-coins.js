@@ -2,7 +2,7 @@
     'use strict';
     var STORAGE_KEY = 'routemate_coins_v1_' + (window.RM_UID || 0);
     var PX_PER_COIN = 500;
-    var DAILY_CAP   = 30;
+    var DAILY_CAP   = 500;
     var MAX_FLYING  = 1;
 
     var chip = document.getElementById('coinChip');
