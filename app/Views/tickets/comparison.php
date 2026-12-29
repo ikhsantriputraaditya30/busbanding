@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perbandingan Tiket Bus - RouteMate</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
     <style>
         body { background-color: #0f131a; color: #e6edf3; }
         .filter-card { background-color: #181e29; border: 1px solid #2a3344; border-radius: 16px; }

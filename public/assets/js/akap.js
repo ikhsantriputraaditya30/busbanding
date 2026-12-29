@@ -7,6 +7,7 @@
     var kota = ('Banda Aceh:5.55:95.32:S,Lhokseumawe:5.18:97.15:S,Medan:3.59:98.67:S,Pematangsiantar:2.96:99.06:S,Sibolga:1.74:98.78:S,' +
         'Padang:-0.95:100.35:S,Bukittinggi:-0.31:100.37:S,Pekanbaru:0.51:101.45:S,Dumai:1.67:101.45:S,Jambi:-1.61:103.61:S,Palembang:-2.99:104.75:S,' +
         'Lubuklinggau:-3.30:102.86:S,Bengkulu:-3.80:102.27:S,Bandar Lampung:-5.43:105.26:S,' +
+        'Cikarang:-6.31:107.17:J,Purwakarta:-6.56:107.44:J,Subang:-6.57:107.76:J,Indramayu:-6.33:108.32:J,Kuningan:-6.98:108.48:J,Cianjur:-6.82:107.14:J,Ciamis:-7.33:108.35:J,Brebes:-6.87:109.04:J,Pemalang:-6.89:109.38:J,Kebumen:-7.67:109.65:J,Purworejo:-7.71:110.01:J,Banjarnegara:-7.40:109.69:J,Temanggung:-7.32:110.17:J,Salatiga:-7.33:110.50:J,Boyolali:-7.53:110.60:J,Klaten:-7.71:110.61:J,Demak:-6.89:110.64:J,Jepara:-6.59:110.67:J,Rembang:-6.71:111.34:J,Blora:-6.97:111.42:J,Ngawi:-7.40:111.45:J,Pacitan:-8.20:111.09:J,Trenggalek:-8.05:111.71:J,Nganjuk:-7.60:111.90:J,Jombang:-7.55:112.23:J,Mojokerto:-7.47:112.43:J,Bojonegoro:-7.15:111.88:J,Lamongan:-7.12:112.42:J,Gresik:-7.16:112.65:J,Sidoarjo:-7.45:112.72:J,Pasuruan:-7.65:112.91:J,Probolinggo:-7.75:113.22:J,Lumajang:-8.13:113.22:J,Situbondo:-7.71:114.01:J,Solok:-0.79:100.66:S,Payakumbuh:-0.22:100.63:S,Muara Bungo:-1.49:102.11:S,Baturaja:-4.13:104.17:S,Metro:-5.11:105.31:S,' +
         'Merak:-5.93:106.00:J,Serang:-6.12:106.15:J,Tangerang:-6.18:106.63:J,Jakarta:-6.20:106.85:J,Depok:-6.40:106.82:J,Bogor:-6.60:106.80:J,Bekasi:-6.24:106.99:J,' +
         'Karawang:-6.32:107.34:J,Sukabumi:-6.92:106.93:J,Bandung:-6.92:107.61:J,Garut:-7.22:107.90:J,Tasikmalaya:-7.33:108.22:J,Cirebon:-6.73:108.55:J,' +
         'Tegal:-6.87:109.14:J,Pekalongan:-6.89:109.68:J,Purwokerto:-7.42:109.23:J,Cilacap:-7.73:109.02:J,Wonosobo:-7.36:109.90:J,Magelang:-7.48:110.22:J,' +
@@ -870,4 +871,204 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         kotak.innerHTML = '<p class="text-center mb-2">Masuk dulu untuk memberi ulasan.</p><a class="btn btn-primary">Masuk</a>';
         kotak.querySelector('a').href = dasar + 'index.php/login';
     }).catch(function () {});
+})();
+// RM-FEEDBACK
+(function () {
+    var css = document.createElement('style');
+    css.textContent = '.rm-saran{position:absolute;left:0;right:0;z-index:1500;max-height:220px;overflow:auto;background:#fff;border:1px solid #cbd5e6;border-radius:8px;display:none}' +
+        '.rm-saran div{padding:11px 14px;cursor:pointer;color:#17202e}.rm-saran div:hover{background:#e8f0ff}';
+    document.head.appendChild(css);
+
+    document.querySelectorAll('#pencarian form select, #akap-peta select').forEach(function (s) {
+        var wadah = document.createElement('div'), input = document.createElement('input'), daftar = document.createElement('div');
+        wadah.style.position = 'relative';
+        input.className = 'form-control';
+        input.placeholder = 'Ketik nama kota';
+        input.autocomplete = 'off';
+        daftar.className = 'rm-saran notranslate';
+        wadah.append(input, daftar);
+        s.after(wadah);
+        s.style.display = 'none';
+        s.required = false;
+
+        function sinkron() { if (s.value !== '' && document.activeElement !== input) { input.value = s.options[s.selectedIndex].text; } }
+        function pilih(o) {
+            s.value = o ? o.value : '';
+            if (o) { input.value = o.text; daftar.style.display = 'none'; }
+            s.dispatchEvent(new Event('change'));
+        }
+        function tampil() {
+            var q = input.value.trim().toLowerCase();
+            daftar.innerHTML = '';
+            Array.prototype.filter.call(s.options, function (o) { return o.value !== '' && o.text.toLowerCase().indexOf(q) === 0; })
+                .forEach(function (o) {
+                    var d = document.createElement('div');
+                    d.textContent = o.text;
+                    d.onmousedown = function (e) { e.preventDefault(); pilih(o); };
+                    daftar.appendChild(d);
+                });
+            if (!daftar.children.length) { daftar.innerHTML = '<div>Kota belum tersedia</div>'; }
+            daftar.style.display = 'block';
+        }
+        input.onfocus = function () { input.select(); tampil(); };
+        input.oninput = function () { s.value = ''; tampil(); };
+        input.onblur = function () {
+            var q = input.value.trim().toLowerCase();
+            var cocok = Array.prototype.find.call(s.options, function (o) { return o.value !== '' && o.text.toLowerCase() === q; });
+            if (cocok) { pilih(cocok); }
+            daftar.style.display = 'none';
+        };
+        s.addEventListener('change', sinkron);
+        window.addEventListener('load', function () { setTimeout(sinkron, 1500); });
+    });
+
+    var fasilitas = [['sleeper', 'kursi rebah/tempat tidur, selimut, AC'], ['suite', 'kursi rebah/tempat tidur, selimut, AC'],
+        ['president', 'kursi lega dengan sandaran kaki, AC, toilet'], ['executive', 'kursi rebah, AC, umumnya ada toilet'],
+        ['patas', 'AC, perhentian terbatas'], ['ekonomi', 'kursi standar']];
+    document.querySelectorAll('.jm-card').forEach(function (card) {
+        var teks = card.textContent.toLowerCase();
+        var f = fasilitas.find(function (x) { return teks.indexOf(x[0]) > -1; });
+        var aksi = card.querySelector('.jm-actions');
+        if (!f || !aksi) { return; }
+        var p = document.createElement('p');
+        p.className = 'small text-muted mb-2';
+        p.textContent = 'Fasilitas umum kelas ini: ' + f[1] + '. Bisa beda tiap operator, cek di platform.';
+        aksi.before(p);
+    });
+})();
+// RM-GSAP
+(function () {
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0] + 'assets/vendor/';
+
+    var chip = document.getElementById('coinChip');
+    if (chip) {
+        var lalu = 0;
+        new MutationObserver(function () {
+            if (!chip.classList.contains('coin-bump') || Date.now() - lalu < 2500) { return; }
+            lalu = Date.now();
+            var t = document.createElement('div');
+            t.textContent = '+1 koin';
+            var r = chip.getBoundingClientRect();
+            t.style.cssText = 'position:fixed;z-index:2100;pointer-events:none;background:#ffc928;color:#102b50;font-weight:700;font-size:13px;padding:3px 10px;border-radius:20px;top:' + (r.bottom + 6) + 'px;left:' + r.left + 'px';
+            document.body.appendChild(t);
+            setTimeout(function () { t.remove(); }, 1500);
+        }).observe(chip, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    function muat(nama, lanjut) {
+        var s = document.createElement('script');
+        s.src = dasar + nama;
+        s.onload = lanjut;
+        document.body.appendChild(s);
+    }
+    muat('gsap.min.js', function () {
+        muat('ScrollTrigger.min.js', function () {
+            gsap.registerPlugin(ScrollTrigger);
+            var target = document.querySelectorAll('.route-card, .step-card, .feature-card, .news-card, .jm-card, #rm-fav, #pencarian .search-card');
+            var bawah = Array.prototype.filter.call(target, function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.9; });
+            if (!bawah.length) { return; }
+            gsap.set(bawah, { autoAlpha: 0, y: 40 });
+            ScrollTrigger.batch(bawah, {
+                start: 'top 92%',
+                once: true,
+                onEnter: function (grup) {
+                    gsap.to(grup, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power2.out', clearProps: 'transform' });
+                }
+            });
+        });
+    });
+})();
+// RM-LEVEL
+(function () {
+    var panel = document.querySelector('.coin-panel');
+    if (!panel) { return; }
+    var level = [[0, 'Penumpang Baru', '#ffc928', 'Kuning'], [30, 'Penjelajah Jawa', '#2fbf71', 'Hijau'],
+        [100, 'Pelintas Pulau', '#ff6b6b', 'Merah'], [250, 'Legenda AKAP', '#b084ff', 'Ungu']];
+    function koin() {
+        try { return Number(JSON.parse(localStorage.getItem('routemate_coins_v1_' + (window.RM_UID || 0))).total) || 0; } catch (e) { return 0; }
+    }
+    function pakai(warna) {
+        var s = document.getElementById('rm-warnabus') || document.head.appendChild(document.createElement('style'));
+        s.id = 'rm-warnabus';
+        s.textContent = 'body .hero-icon i,body #rm-bawah a.aktif,.rm-bus,body .navbar-brand i{color:' + warna + '!important}';
+    }
+    var kotak = document.createElement('div');
+    kotak.className = 'border-top pt-2 mt-2';
+    panel.appendChild(kotak);
+    kotak.addEventListener('click', function (e) { e.stopPropagation(); });
+
+    function gambar() {
+        var k = koin(), pilih = '';
+        try { pilih = localStorage.getItem('rmWarnaBus') || ''; } catch (e) {}
+        var kini = level.filter(function (l) { return k >= l[0]; }).pop();
+        var lanjut = level.find(function (l) { return k < l[0]; });
+        kotak.innerHTML = '<div class="fw-bold">' + kini[1] + '</div><div class="small text-muted mb-2">' +
+            (lanjut ? (lanjut[0] - k) + ' koin lagi ke ' + lanjut[1] : 'Level tertinggi!') + '</div><div class="small mb-1">Warna bus</div>';
+        level.forEach(function (l) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.disabled = k < l[0];
+            b.title = b.disabled ? 'Terbuka di ' + l[0] + ' koin' : l[3];
+            b.setAttribute('aria-label', 'Warna ' + l[3] + (b.disabled ? ' (terkunci)' : ''));
+            b.textContent = b.disabled ? '\uD83D\uDD12' : (pilih === l[2] ? '\u2713' : '');
+            b.style.cssText = 'width:34px;height:34px;border-radius:50%;margin-right:8px;border:2px solid #cbd5e6;background:' + l[2] + ';opacity:' + (b.disabled ? '.4' : '1');
+            b.onclick = function () {
+                try { localStorage.setItem('rmWarnaBus', l[2]); } catch (e) {}
+                pakai(l[2]);
+                gambar();
+            };
+            kotak.appendChild(b);
+        });
+        var catatan = document.createElement('div');
+        catatan.className = 'small text-muted mt-2';
+        catatan.textContent = 'Koin hanya poin di web ini, tidak bernilai uang.';
+        kotak.appendChild(catatan);
+    }
+    try { var simpanan = localStorage.getItem('rmWarnaBus'); if (simpanan) { pakai(simpanan); } } catch (e) {}
+    gambar();
+    var chip = document.getElementById('coinChip');
+    if (chip) { chip.addEventListener('click', gambar); }
+})();
+// RM-KUNCINAMA
+(function () {
+    var nama = ('Banda Aceh,Bandar Lampung,Sumbawa Besar,Palangka Raya,Muara Bungo,Lhokseumawe,Pematangsiantar,Sibolga,Padang,Bukittinggi,Pekanbaru,Dumai,Jambi,Palembang,Lubuklinggau,Bengkulu,Merak,Serang,Tangerang,Jakarta,Depok,Bogor,Bekasi,Cikarang,Karawang,Sukabumi,Bandung,Garut,Tasikmalaya,Cirebon,Tegal,Pekalongan,Purwokerto,Cilacap,Wonosobo,Magelang,Semarang,Kudus,Pati,Yogyakarta,Surakarta,Wonogiri,Madiun,Ponorogo,Kediri,Tulungagung,Blitar,Tuban,Surabaya,Malang,Jember,Banyuwangi,Sumenep,Denpasar,Mataram,Bima,Pontianak,Banjarmasin,Balikpapan,Samarinda,Makassar,Manado,Medan,Solo,' +
+        'Medali Mas,Harapan Jaya,Pahala Kencana,Sumber Alam,Gunung Harta,Tiara Mas,Sari Indah,27 Trans,Cititrans,Handoyo,Haryanto,Sembodo,Santoso,DAMRI,Agramas,Sinar Jaya,Rosalia Indah').split(',');
+    document.querySelectorAll('.jm-op').forEach(function (e) { var t = e.childNodes[0].textContent.trim(); if (t) { nama.push(t); } });
+    document.querySelectorAll('.route-buses li').forEach(function (li) {
+        var t = (li.firstElementChild ? li.firstElementChild.textContent : '').trim();
+        if (t) { nama.push(t); }
+    });
+    nama = nama.filter(function (x, i) { return nama.indexOf(x) === i; }).sort(function (a, b) { return b.length - a.length; });
+    var pola = new RegExp('\\b(' + nama.map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\\b', 'gi');
+
+    function kunci(akar) {
+        var jalan = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT), daftar = [], n;
+        while ((n = jalan.nextNode())) {
+            var p = n.parentElement;
+            if (!p || p.closest('script, style, select, textarea, .notranslate')) { continue; }
+            pola.lastIndex = 0;
+            if (pola.test(n.textContent)) { daftar.push(n); }
+        }
+        daftar.forEach(function (teks) {
+            var isi = document.createDocumentFragment();
+            teks.textContent.split(pola).forEach(function (bagian, i) {
+                if (i % 2) {
+                    var s = document.createElement('span');
+                    s.className = 'notranslate';
+                    s.setAttribute('translate', 'no');
+                    s.textContent = bagian;
+                    isi.appendChild(s);
+                } else if (bagian) { isi.appendChild(document.createTextNode(bagian)); }
+            });
+            teks.replaceWith(isi);
+        });
+    }
+    document.querySelectorAll('#pencarian select, #akap-peta select').forEach(function (s) { s.classList.add('notranslate'); });
+    kunci(document.body);
+    new MutationObserver(function (perubahan) {
+        perubahan.forEach(function (m) {
+            m.addedNodes.forEach(function (el) { if (el.nodeType === 1 && !el.closest('.notranslate')) { kunci(el); } });
+        });
+    }).observe(document.body, { childList: true, subtree: true });
 })();
