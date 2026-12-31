@@ -1224,6 +1224,12 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         var i = 0;
         var w = jendela('<div class="rm-isi"></div><div class="d-flex justify-content-between mt-3"><button type="button" class="btn btn-outline-secondary rm-x">Lewati</button><button type="button" class="btn btn-warning fw-bold rm-maju">Lanjut</button></div>');
         var kotak = w.querySelector('.rm-isi'), maju = w.querySelector('.rm-maju');
+        // RM-YAKIN
+        w.addEventListener('click', function (e) {
+            if (e.target.closest('.rm-x') && !window.confirm('Apakah Anda yakin ingin melewati tutorial RouteMate?')) {
+                e.stopImmediatePropagation();
+            }
+        }, true);
         // RM-KUNCIGULIR
         document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
