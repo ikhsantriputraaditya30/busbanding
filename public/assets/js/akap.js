@@ -1190,3 +1190,59 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
     var kartu = document.querySelector('.route-section');
     if (kartu) { kartu.before(blok); } else { hero.after(blok); }
 })();
+// RM-TUTORIAL
+(function () {
+    function jendela(isi) {
+        var latar = document.createElement('div');
+        latar.style.cssText = 'position:fixed;inset:0;z-index:3200;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:16px';
+        latar.innerHTML = '<div class="card p-4 rounded-4 text-center" style="width:100%;max-width:360px;max-height:90vh;overflow:auto">' + isi + '</div>';
+        latar.addEventListener('click', function (e) { if (e.target === latar || e.target.closest('.rm-x')) { latar.remove(); } });
+        document.body.appendChild(latar);
+        return latar;
+    }
+
+    document.querySelectorAll('.hero-section a.btn').forEach(function (a) {
+        if (a.textContent.indexOf('Cari Tiket Sekarang') < 0) { return; }
+        a.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            jendela('<h5 class="fw-bold mb-3">Cari tiket di mana?</h5><div class="d-grid gap-2">' +
+                [['redBus', 'https://www.redbus.id/'], ['Traveloka', 'https://www.traveloka.com/id-id/bus-and-shuttle'], ['tiket.com', 'https://www.tiket.com/bus-travel']].map(function (p) {
+                    return '<a class="btn btn-primary btn-lg notranslate" target="_blank" rel="noopener" href="' + p[1] + '">' + p[0] + '</a>';
+                }).join('') + '</div><button type="button" class="btn btn-link mt-2 rm-x">Tutup</button>');
+        }, true);
+    });
+
+    var langkah = [
+        ['search', 'Cari rute', 'Di Beranda, ketik kota asal dan tujuan, lalu tekan Cari Tiket Bus.'],
+        ['map', 'Lihat peta', 'Buka menu Rute untuk melihat jalur, jarak, dan perkiraan lama perjalanan.'],
+        ['ticket-perforated', 'Cek tiket', 'Tekan redBus, Traveloka, atau tiket.com. Pilih bus, kursi, dan bayar di sana.'],
+        ['exclamation-triangle', 'Perlu diingat', 'RouteMate tidak menjual tiket. Harga dan jam hanya perkiraan, bus di peta hanya animasi.']
+    ];
+    function tutorial() {
+        var i = 0;
+        var w = jendela('<div class="rm-isi"></div><div class="d-flex justify-content-between mt-3"><button type="button" class="btn btn-outline-secondary rm-x">Lewati</button><button type="button" class="btn btn-warning fw-bold rm-maju">Lanjut</button></div>');
+        var kotak = w.querySelector('.rm-isi'), maju = w.querySelector('.rm-maju');
+        function gambar() {
+            var l = langkah[i];
+            kotak.innerHTML = '<i class="bi bi-' + l[0] + ' fs-1 text-primary"></i><h5 class="fw-bold mt-2">' + l[1] + '</h5><p class="mb-2">' + l[2] + '</p><small class="text-muted">' + (i + 1) + ' / ' + langkah.length + '</small>';
+            maju.textContent = i === langkah.length - 1 ? 'Mengerti' : 'Lanjut';
+        }
+        maju.onclick = function () { if (i === langkah.length - 1) { w.remove(); return; } i++; gambar(); };
+        gambar();
+    }
+
+    var tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'btn btn-light fw-bold';
+    tombol.style.cssText = 'position:fixed;right:14px;bottom:84px;z-index:1895;border-radius:30px;box-shadow:0 4px 14px rgba(0,0,0,.3)';
+    tombol.innerHTML = '<i class="bi bi-question-circle-fill"></i> Cara Pakai';
+    tombol.onclick = tutorial;
+    document.body.appendChild(tombol);
+
+    if (document.querySelector('.hero-section')) {
+        try {
+            if (!localStorage.getItem('rmTutorial')) { localStorage.setItem('rmTutorial', '1'); tutorial(); }
+        } catch (e) {}
+    }
+})();
