@@ -1217,15 +1217,42 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         ['search', 'Cari rute', 'Di Beranda, ketik kota asal dan tujuan, lalu tekan Cari Tiket Bus.'],
         ['map', 'Lihat peta', 'Buka menu Rute untuk melihat jalur, jarak, dan perkiraan lama perjalanan.'],
         ['ticket-perforated', 'Cek tiket', 'Tekan redBus, Traveloka, atau tiket.com. Pilih bus, kursi, dan bayar di sana.'],
-        ['exclamation-triangle', 'Perlu diingat', 'RouteMate tidak menjual tiket. Harga dan jam hanya perkiraan, bus di peta hanya animasi.']
+        ['exclamation-triangle', 'Perlu diingat', 'RouteMate tidak menjual tiket. Harga dan jam hanya perkiraan, bus di peta hanya animasi.'],
+        ['bus-front', 'Foto bus & fasilitas', 'Mau lihat foto bus dan fasilitasnya? Buka salah satu platform, pilih rute, lalu klik busnya.']
     ];
     function tutorial() {
         var i = 0;
         var w = jendela('<div class="rm-isi"></div><div class="d-flex justify-content-between mt-3"><button type="button" class="btn btn-outline-secondary rm-x">Lewati</button><button type="button" class="btn btn-warning fw-bold rm-maju">Lanjut</button></div>');
         var kotak = w.querySelector('.rm-isi'), maju = w.querySelector('.rm-maju');
+        // RM-KUNCIGULIR
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        w.style.overscrollBehavior = 'contain';
+        w.addEventListener('click', function (e) { if (e.target === w) { e.stopImmediatePropagation(); } }, true);
+        new MutationObserver(function (m, pengamat) {
+            if (w.isConnected) { return; }
+            document.documentElement.style.overflow = '';
+            document.body.style.overflow = '';
+            pengamat.disconnect();
+        }).observe(document.body, { childList: true });
         function gambar() {
             var l = langkah[i];
             kotak.innerHTML = '<i class="bi bi-' + l[0] + ' fs-1 text-primary"></i><h5 class="fw-bold mt-2">' + l[1] + '</h5><p class="mb-2">' + l[2] + '</p><small class="text-muted">' + (i + 1) + ' / ' + langkah.length + '</small>';
+            // RM-LANGKAH5
+            if (i === 4) {
+                var pilihan = document.createElement('div');
+                pilihan.className = 'd-grid gap-2 mt-3';
+                [['redBus', 'https://www.redbus.id/'], ['Traveloka', 'https://www.traveloka.com/id-id/bus-and-shuttle'], ['tiket.com', 'https://www.tiket.com/bus-travel']].forEach(function (p) {
+                    var a = document.createElement('a');
+                    a.className = 'btn btn-primary notranslate';
+                    a.target = '_blank';
+                    a.rel = 'noopener';
+                    a.href = p[1];
+                    a.textContent = p[0];
+                    pilihan.appendChild(a);
+                });
+                kotak.appendChild(pilihan);
+            }
             maju.textContent = i === langkah.length - 1 ? 'Mengerti' : 'Lanjut';
         }
         maju.onclick = function () { if (i === langkah.length - 1) { w.remove(); return; } i++; gambar(); };
@@ -1242,7 +1269,7 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
 
     if (document.querySelector('.hero-section')) {
         try {
-            if (!localStorage.getItem('rmTutorial')) { localStorage.setItem('rmTutorial', '1'); tutorial(); }
+            var kunci = 'rmTutorial_' + (window.RM_UID || 0); if (!localStorage.getItem(kunci)) { localStorage.setItem(kunci, '1'); tutorial(); }
         } catch (e) {}
     }
 })();
