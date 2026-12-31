@@ -1226,9 +1226,22 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         var kotak = w.querySelector('.rm-isi'), maju = w.querySelector('.rm-maju');
         // RM-YAKIN
         w.addEventListener('click', function (e) {
-            if (e.target.closest('.rm-x') && !window.confirm('Apakah Anda yakin ingin melewati tutorial RouteMate?')) {
-                e.stopImmediatePropagation();
-            }
+            var x = e.target.closest('.rm-x');
+            if (!x || x.classList.contains('rm-ya')) { return; }
+            e.stopImmediatePropagation();
+            var kartu = w.firstChild;
+            var isiKartu = Array.prototype.slice.call(kartu.children);
+            isiKartu.forEach(function (el) { el.style.setProperty('display', 'none', 'important'); });
+            var tanya = document.createElement('div');
+            tanya.innerHTML = '<i class="bi bi-question-circle fs-1 text-warning"></i><h5 class="fw-bold mt-2">Lewati tutorial?</h5>' +
+                '<p>Apakah Anda yakin ingin melewati tutorial RouteMate?</p><div class="d-grid gap-2">' +
+                '<button type="button" class="btn btn-warning fw-bold rm-batal">Lanjutkan tutorial</button>' +
+                '<button type="button" class="btn btn-outline-secondary rm-x rm-ya">Ya, lewati</button></div>';
+            kartu.appendChild(tanya);
+            tanya.querySelector('.rm-batal').onclick = function () {
+                tanya.remove();
+                isiKartu.forEach(function (el) { el.style.removeProperty('display'); });
+            };
         }, true);
         // RM-KUNCIGULIR
         document.documentElement.style.overflow = 'hidden';
