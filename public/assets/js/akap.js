@@ -738,7 +738,7 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         a.href = 'https://www.redbus.id/tiket-bus/' + x.slug + '-ke-' + y.slug + '?' + new URLSearchParams({
             fromCityName: x.nama, toCityName: y.nama, fromCityId: x.id, toCityId: y.id,
             onward: ('0' + d.getDate()).slice(-2) + '-' + bulan[d.getMonth()] + '-' + d.getFullYear()
-        });
+        }).toString().replace(/\+/g, '%20');
     }, true);
 })();
 // RM-KONTRAS
@@ -979,57 +979,6 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
         });
     });
 })();
-// RM-LEVEL
-(function () {
-    var panel = document.querySelector('.coin-panel');
-    if (!panel) { return; }
-    var level = [[0, 'Penumpang Baru', '#ffc928', 'Kuning'], [30, 'Penjelajah Jawa', '#2fbf71', 'Hijau'],
-        [100, 'Pelintas Pulau', '#ff6b6b', 'Merah'], [250, 'Legenda AKAP', '#b084ff', 'Ungu']];
-    function koin() {
-        try { return Number(JSON.parse(localStorage.getItem('routemate_coins_v1_' + (window.RM_UID || 0))).total) || 0; } catch (e) { return 0; }
-    }
-    function pakai(warna) {
-        var s = document.getElementById('rm-warnabus') || document.head.appendChild(document.createElement('style'));
-        s.id = 'rm-warnabus';
-        s.textContent = 'body .hero-icon i,body #rm-bawah a.aktif,.rm-bus,body .navbar-brand i{color:' + warna + '!important}';
-    }
-    var kotak = document.createElement('div');
-    kotak.className = 'border-top pt-2 mt-2';
-    panel.appendChild(kotak);
-    kotak.addEventListener('click', function (e) { e.stopPropagation(); });
-
-    function gambar() {
-        var k = koin(), pilih = '';
-        try { pilih = localStorage.getItem('rmWarnaBus') || ''; } catch (e) {}
-        var kini = level.filter(function (l) { return k >= l[0]; }).pop();
-        var lanjut = level.find(function (l) { return k < l[0]; });
-        kotak.innerHTML = '<div class="fw-bold">' + kini[1] + '</div><div class="small text-muted mb-2">' +
-            (lanjut ? (lanjut[0] - k) + ' koin lagi ke ' + lanjut[1] : 'Level tertinggi!') + '</div><div class="small mb-1">Warna bus</div>';
-        level.forEach(function (l) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.disabled = k < l[0];
-            b.title = b.disabled ? 'Terbuka di ' + l[0] + ' koin' : l[3];
-            b.setAttribute('aria-label', 'Warna ' + l[3] + (b.disabled ? ' (terkunci)' : ''));
-            b.textContent = b.disabled ? '\uD83D\uDD12' : (pilih === l[2] ? '\u2713' : '');
-            b.style.cssText = 'width:34px;height:34px;border-radius:50%;margin-right:8px;border:2px solid #cbd5e6;background:' + l[2] + ';opacity:' + (b.disabled ? '.4' : '1');
-            b.onclick = function () {
-                try { localStorage.setItem('rmWarnaBus', l[2]); } catch (e) {}
-                pakai(l[2]);
-                gambar();
-            };
-            kotak.appendChild(b);
-        });
-        var catatan = document.createElement('div');
-        catatan.className = 'small text-muted mt-2';
-        catatan.textContent = 'Koin hanya poin di web ini, tidak bernilai uang.';
-        kotak.appendChild(catatan);
-    }
-    try { var simpanan = localStorage.getItem('rmWarnaBus'); if (simpanan) { pakai(simpanan); } } catch (e) {}
-    gambar();
-    var chip = document.getElementById('coinChip');
-    if (chip) { chip.addEventListener('click', gambar); }
-})();
 // RM-KUNCINAMA
 (function () {
     var nama = ('Banda Aceh,Bandar Lampung,Sumbawa Besar,Palangka Raya,Muara Bungo,Lhokseumawe,Pematangsiantar,Sibolga,Padang,Bukittinggi,Pekanbaru,Dumai,Jambi,Palembang,Lubuklinggau,Bengkulu,Merak,Serang,Tangerang,Jakarta,Depok,Bogor,Bekasi,Cikarang,Karawang,Sukabumi,Bandung,Garut,Tasikmalaya,Cirebon,Tegal,Pekalongan,Purwokerto,Cilacap,Wonosobo,Magelang,Semarang,Kudus,Pati,Yogyakarta,Surakarta,Wonogiri,Madiun,Ponorogo,Kediri,Tulungagung,Blitar,Tuban,Surabaya,Malang,Jember,Banyuwangi,Sumenep,Denpasar,Mataram,Bima,Pontianak,Banjarmasin,Balikpapan,Samarinda,Makassar,Manado,Medan,Solo,' +
@@ -1071,4 +1020,173 @@ document.querySelectorAll('.jm-card').forEach(function (card) {
             m.addedNodes.forEach(function (el) { if (el.nodeType === 1 && !el.closest('.notranslate')) { kunci(el); } });
         });
     }).observe(document.body, { childList: true, subtree: true });
+})();
+// RM-SALJU
+(function () {
+    if (new Date() >= new Date('2027-01-05T01:00:00+07:00')) { return; }
+
+    var pita = document.createElement('div');
+    pita.style.cssText = 'background:#dff1ff;color:#102b50;text-align:center;font-weight:700;font-size:13px;padding:6px 10px';
+    pita.textContent = '\u2744 Event Liburan: Selamat Tahun Baru 2027 dari RouteMate! \u2744';
+    var nav = document.querySelector('.navbar');
+    if (nav) { nav.after(pita); }
+
+    var css = document.createElement('style');
+    css.textContent = '.rm-salju{position:fixed;top:-20px;z-index:1900;pointer-events:none;color:#fff;text-shadow:0 0 4px #5b9bd5;animation:rmSalju linear infinite}' +
+        '@keyframes rmSalju{to{transform:translate(40px,110vh) rotate(360deg)}}';
+    document.head.appendChild(css);
+    var jumlah = window.innerWidth < 768 ? 18 : 40;
+    for (var i = 0; i < jumlah; i++) {
+        var s = document.createElement('span');
+        s.className = 'rm-salju notranslate';
+        s.textContent = '\u2744';
+        s.setAttribute('aria-hidden', 'true');
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.fontSize = 8 + Math.random() * 12 + 'px';
+        s.style.opacity = 0.5 + Math.random() * 0.5;
+        s.style.animationDuration = 7 + Math.random() * 8 + 's';
+        s.style.animationDelay = -Math.random() * 15 + 's';
+        document.body.appendChild(s);
+    }
+})();
+// RM-SANTA
+(function () {
+    if (new Date() >= new Date('2027-01-05T01:00:00+07:00')) { return; }
+
+    function rusa(x, merah) {
+        return '<g transform="translate(' + x + ',0)">' +
+            '<g stroke="#6b4226" stroke-width="4" stroke-linecap="round" fill="none"><path class="rm-kaki" d="M14 52l-8 18M22 54l-2 18"/><path class="rm-kaki b" d="M40 54l4 18M48 50l12 16"/></g>' +
+            '<ellipse cx="31" cy="46" rx="23" ry="12" fill="#9a6237"/><path d="M45 42l8-20 10 5-9 19z" fill="#9a6237"/>' +
+            '<ellipse cx="61" cy="23" rx="11" ry="8" fill="#9a6237"/><circle cx="71" cy="25" r="3.5" fill="' + (merah ? '#e53935' : '#3b2416') + '"/><circle cx="62" cy="21" r="1.8" fill="#1b1208"/>' +
+            '<path d="M56 16l-5-13M53 9l-7-3M61 15l3-13M63 8l7-4" stroke="#c9a26b" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>';
+    }
+
+    var kereta = '<svg viewBox="0 0 290 92" width="290" height="92">' +
+        '<path d="M70 46Q120 70 165 44M165 44Q200 60 245 42" stroke="#ffc928" stroke-width="2" fill="none"/>' +
+        '<circle cx="20" cy="42" r="15" fill="#2e7d32"/>' +
+        '<path d="M36 52q-4-28 16-28t16 28z" fill="#d32f2f"/><circle cx="53" cy="22" r="10" fill="#f6c7a1"/>' +
+        '<path d="M44 25q9 18 19 0-9 5-19 0z" fill="#fff"/><path d="M43 18q6-18 24-6l-4 6z" fill="#d32f2f"/><rect x="42" y="15" width="23" height="5" rx="2.5" fill="#fff"/><circle cx="68" cy="13" r="4" fill="#fff"/><circle cx="57" cy="21" r="1.6" fill="#222"/>' +
+        '<path d="M6 40q2 32 26 32h38q14-2 14-28-10 12-22 8H22q-6-12-16-12z" fill="#b71c1c"/>' +
+        '<path d="M8 82h70q14 0 12-14M24 72v10M62 72v10" stroke="#ffc928" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        rusa(128, false) + rusa(208, true) + '</svg>';
+
+    var boneka = '<svg viewBox="0 0 80 110" width="100%" height="100%">' +
+        '<g stroke="#b9cbe0" stroke-width="1.5" fill="#fff"><circle cx="40" cy="84" r="24"/><circle cx="40" cy="49" r="17"/><circle cx="40" cy="24" r="13"/></g>' +
+        '<path d="M24 45L6 34M12 38l-2-8M56 45l18-11M68 38l2-8" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M26 34q14 8 28 0l1 6q-14 8-30 0zM49 40l7 18-8 2-4-17z" fill="#d32f2f"/>' +
+        '<rect x="30" y="2" width="20" height="12" rx="2" fill="#263238"/><rect x="24" y="12" width="32" height="4" rx="2" fill="#263238"/>' +
+        '<circle cx="35" cy="22" r="2" fill="#222"/><circle cx="45" cy="22" r="2" fill="#222"/><path d="M40 26l14 3-14 3z" fill="#fb8c00"/>' +
+        '<circle cx="40" cy="50" r="2.5" fill="#263238"/><circle cx="40" cy="59" r="2.5" fill="#263238"/></svg>';
+
+    var css = document.createElement('style');
+    css.textContent = '.rm-hias{position:fixed;z-index:1890;pointer-events:none;line-height:0}' +
+        '.rm-santa{top:84px;left:-320px;animation:rmTerbang 20s linear infinite}' +
+        '@keyframes rmTerbang{0%{transform:translate(0,0)}20%{transform:translate(28vw,-18px)}40%{transform:translate(58vw,8px)}65%,100%{transform:translate(calc(100vw + 340px),-12px)}}' +
+        '.rm-kaki{transform-box:fill-box;transform-origin:top center;animation:rmLari .5s ease-in-out infinite alternate}.rm-kaki.b{animation-delay:-.5s}' +
+        '@keyframes rmLari{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}' +
+        '.rm-boneka{left:10px;bottom:10px;width:66px;height:92px}' +
+        '@media (max-width:991px){.rm-santa svg{width:190px;height:60px}.rm-boneka{bottom:70px;width:44px;height:60px}}';
+    document.head.appendChild(css);
+
+    [['rm-santa', kereta], ['rm-boneka', boneka]].forEach(function (h) {
+        var el = document.createElement('div');
+        el.className = 'rm-hias ' + h[0];
+        el.innerHTML = h[1];
+        el.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(el);
+    });
+})();
+// RM-LEVEL
+(function () {
+    var nama = ['Angkot Kampung', 'Bus Ekonomi', 'Bus Patas', 'Bus Bisnis', 'Bus Eksekutif', 'Double Decker', 'Super Double Decker', 'Sleeper Class', 'Suite Class', 'Legenda AKAP', 'Sultan Jalanan'];
+    var warna = ['#8d99ae', '#2fbf71', '#1e9bd7', '#1769e0', '#6c4ed9', '#d6336c', '#e8590c', '#c92a2a', '#0b7285', '#343a40', '#f2b705'];
+
+    function koin() {
+        try { return Number(JSON.parse(localStorage.getItem('routemate_coins_v1_' + (window.RM_UID || 0))).total) || 0; } catch (e) { return 0; }
+    }
+    function level() { return Math.min(100, 1 + Math.floor(koin() / 20)); }
+
+    function bus(lv, lebar) {
+        var t = Math.floor(lv / 10), c = warna[t], tingkat = lv >= 50, atas = tingkat ? 8 : 24;
+        function kaca(y) {
+            var n = 3 + Math.min(2, Math.floor(t / 2)), w = 62 / n, h = '';
+            for (var i = 0; i < n; i++) {
+                var x = 8 + i * w;
+                h += '<path d="M' + x + ' ' + (y + i * w * 0.12) + 'l' + (w - 3) + ' ' + ((w - 3) * 0.12) + 'v11l-' + (w - 3) + ' -' + ((w - 3) * 0.12) + 'z" fill="#bfe6ff"/>';
+            }
+            return h;
+        }
+        function roda(x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="7" ry="8" fill="#111"/><ellipse cx="' + x + '" cy="' + y + '" rx="3" ry="3.5" fill="#cfd6e4"/>'; }
+        return '<svg viewBox="0 0 100 80" width="' + lebar + '" height="' + (lebar * 0.8) + '">' +
+            '<ellipse cx="50" cy="70" rx="46" ry="7" fill="#000" opacity=".25"/>' +
+            '<path d="M4 ' + atas + 'l14-7 76 9-20 8z" fill="' + c + '"/><path d="M4 ' + atas + 'l14-7 76 9-20 8z" fill="#fff" opacity=".35"/>' +
+            '<path d="M4 ' + atas + 'l70 10v' + (60 - atas) + 'L4 58z" fill="' + c + '"/>' +
+            '<path d="M74 ' + (atas + 10) + 'l20-8v' + (58 - atas) + 'l-20 10z" fill="' + c + '"/><path d="M74 ' + (atas + 10) + 'l20-8v' + (58 - atas) + 'l-20 10z" fill="#000" opacity=".28"/>' +
+            (tingkat ? kaca(13) : '') + kaca(29) +
+            '<path d="M77 ' + (atas + 13) + 'l14-6v16l-14 6z" fill="#8fd0ff"/>' +
+            (lv >= 20 ? '<path d="M4 48l70 9 20-9" stroke="#fff" stroke-width="3" fill="none"/>' : '') +
+            (lv >= 40 ? '<path d="M4 53l70 9 20-9" stroke="#ffc928" stroke-width="2" fill="none"/>' : '') +
+            roda(20, 61) + roda(62, 67) +
+            '<circle cx="79" cy="60" r="2.5" fill="#fff6b0"/><circle cx="90" cy="55" r="2.5" fill="#fff6b0"/>' +
+            (lv >= 100 ? '<path d="M38 8l2-8 5 5 5-6 4 7 5-4v9z" fill="#ffd43b" stroke="#8a6d00"/>' : '') + '</svg>';
+    }
+
+    function ikonPeta() {
+        document.querySelectorAll('.leaflet-marker-icon').forEach(function (m) {
+            if (m.dataset.rmLevel === String(level())) { return; }
+            if (!m.dataset.rmLevel && !(m.querySelector('.bi-bus-front, .bi-bus-front-fill') || m.textContent.indexOf('\uD83D\uDE8C') > -1)) { return; }
+            m.dataset.rmLevel = level();
+            m.style.background = 'none';
+            m.style.border = '0';
+            m.style.boxShadow = 'none';
+            m.innerHTML = '<div style="margin:-10px 0 0 -12px;line-height:0;width:60px">' + bus(level(), 60) + '</div>';
+        });
+    }
+
+    var panel = document.querySelector('.coin-panel'), kotak;
+    function gambar() {
+        ikonPeta();
+        if (!kotak) { return; }
+        var lv = level(), sisa = lv * 20 - koin(), lanjut = Math.floor(lv / 10) + 1;
+        kotak.innerHTML = '<div class="d-flex justify-content-between fw-bold"><span>Level ' + lv + ' / 100</span><span>' + nama[Math.floor(lv / 10)] + '</span></div>' +
+            '<div style="height:8px;border-radius:8px;background:rgba(128,140,160,.3);margin:6px 0"><div style="height:8px;border-radius:8px;background:#ffc928;width:' + lv + '%"></div></div>' +
+            '<div class="text-center" style="line-height:0">' + bus(lv, 120) + '</div>' +
+            '<div class="small text-muted">' + (lv >= 100 ? 'Level maksimum!' : sisa + ' koin lagi ke level ' + (lv + 1) + (lanjut <= 10 ? '. ' + nama[lanjut] + ' terbuka di level ' + lanjut * 10 + '.' : '')) + '</div>' +
+            '<div class="small text-muted mt-1">Koin hanya poin di web ini, tidak bernilai uang.</div>';
+    }
+    if (panel) {
+        kotak = document.createElement('div');
+        kotak.className = 'border-top pt-2 mt-2 notranslate';
+        kotak.addEventListener('click', function (e) { e.stopPropagation(); });
+        panel.appendChild(kotak);
+        panel.style.maxHeight = '80vh';
+        panel.style.overflowY = 'auto';
+    }
+    gambar();
+    var chip = document.getElementById('coinChip');
+    if (chip) {
+        chip.addEventListener('click', gambar);
+        new MutationObserver(gambar).observe(chip, { attributes: true, attributeFilter: ['class'] });
+    }
+    new MutationObserver(ikonPeta).observe(document.body, { childList: true, subtree: true });
+})();
+// RM-ILUSTRASI
+(function () {
+    var hero = document.querySelector('.hero-section');
+    if (!hero) { return; }
+    var dasar = document.querySelector('script[src*="akap.js"]').src.split('assets/js/')[0];
+    var css = document.createElement('style');
+    css.textContent = '.rm-banner{max-width:640px;margin:0 auto;border-radius:16px;overflow:hidden;background:#102b50;text-align:center}' +
+        '.rm-banner img{display:block;width:100%;height:auto}.rm-banner .teks{padding:20px}' +
+        'body .rm-banner h2{color:#fff!important;font-size:clamp(1.3rem,3vw,2rem)!important;font-weight:800}body .rm-banner p{color:#d6e2f5!important}';
+    document.head.appendChild(css);
+    var blok = document.createElement('section');
+    blok.style.padding = '32px 0';
+    blok.innerHTML = '<div class="container"><div class="rm-banner">' +
+        '<img alt="Ilustrasi penumpang menunjukkan RouteMate di ponsel" src="' + dasar + 'assets/banner-routemate.jpg?v=3">' +
+        '<div class="teks"><h2>Cek rute dulu, baru berangkat!</h2><p>Lihat jalur dan perkiraan lama perjalanan, lalu cek tiket di platform resmi.</p>' +
+        '<a class="btn btn-warning fw-bold" href="' + dasar + 'index.php/rute">Cari Rute</a></div></div>' +
+        '<div class="small text-muted text-center mt-2">Gambar ilustrasi</div></div>';
+    var kartu = document.querySelector('.route-section');
+    if (kartu) { kartu.before(blok); } else { hero.after(blok); }
 })();
