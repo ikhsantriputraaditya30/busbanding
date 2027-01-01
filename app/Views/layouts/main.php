@@ -20,9 +20,9 @@
         <meta property="og:image" content="<?= esc($ogImage, 'attr') ?>">
     <?php endif; ?>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
@@ -212,10 +212,19 @@ $pageClass = $pageClass ?? (
     </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/bootstrap.bundle.min.js"></script>
 
 <?php if (!$adminActive): ?>
+    <?php if (session()->get('logged_in')): /* RM-KOINLOGIN */ ?>
+    <script>window.RM_UID = <?= (int) session()->get('user_id') ?>;</script>
     <script src="<?= base_url('assets/js/scroll-coins.js') ?>"></script>
+<?php else: ?>
+    <script>
+    document.getElementById('coinTotal').textContent = '0';
+    document.getElementById('coinPanelTotal').textContent = '0';
+    document.getElementById('coinHint').textContent = 'Masuk dulu untuk mengumpulkan koin.';
+    </script>
+<?php endif; ?>
 <?php endif; ?>
 <script src="<?= base_url('assets/js/akap.js') ?>"></script>
 </body>

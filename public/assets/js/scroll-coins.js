@@ -1,9 +1,9 @@
 (function () {
     'use strict';
-    var STORAGE_KEY = 'routemate_coins_v1';
+    var STORAGE_KEY = 'routemate_coins_v1_' + (window.RM_UID || 0);
     var PX_PER_COIN = 500;
-    var DAILY_CAP   = 30;
-    var MAX_FLYING  = 5;
+    var DAILY_CAP   = 500;
+    var MAX_FLYING  = 1;
 
     var chip = document.getElementById('coinChip');
     if (!chip) { return; }
@@ -92,9 +92,9 @@
         flying++;
         var anim = coin.animate([
             { transform: 'translate(0, 0) scale(0.6)', opacity: 0 },
-            { transform: 'translate(0, -18px) scale(1.15)', opacity: 1, offset: 0.2 },
+            { transform: 'translate(0, -18px) scale(0.9)', opacity: 1, offset: 0.2 },
             { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(0.55)', opacity: 0.9 }
-        ], { duration: 750, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
+        ], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' });
         anim.onfinish = function () { flying--; coin.remove(); land(); };
     }
 
