@@ -1,6 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php helper('platform'); ?>
 
 <style>
     .cr-hero { background: linear-gradient(135deg, #102b50, #1d4ed8); color: #fff; padding: 44px 0 36px; }
@@ -11,9 +12,12 @@
     .cr-card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 10px rgba(16,43,80,.06); display: flex; flex-direction: column; gap: 10px; }
     .cr-card h2 { font-size: 1.3rem; font-weight: 800; margin: 0; color: #102b50; }
     .cr-card p { margin: 0; color: #55657d; font-size: .92rem; flex: 1; }
-    .cr-btn { display: block; text-align: center; color: #fff; font-weight: 700; padding: 12px; border-radius: 10px; text-decoration: none; }
+    .cr-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; text-align: center; color: #fff; font-weight: 700; padding: 8px 12px; border-radius: 10px; text-decoration: none; }
     .cr-btn:hover { filter: brightness(1.12); color: #fff; }
-    .cr-redbus { background: #d9272e; } .cr-traveloka { background: #1677d2; } .cr-tiket { background: #0b5ed7; }
+    .cr-btn .platform-logo-chip img { height: 22px; }
+    .cr-redbus { background: #d9272e; } .cr-traveloka { background: #1677d2; } .cr-tiket { background: #0064d2; }
+    .cr-lock { background: #fff3cd; color: #7a5b00; border: 1px dashed #f59e0b; }
+    .cr-lock:hover { background: #ffecb5; color: #5c4400; filter: none; }
     .cr-ours { margin-top: 20px; background: #fff3cd; border-radius: 14px; padding: 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
     .cr-note { font-size: .82rem; color: #55657d; margin-top: 18px; line-height: 1.6; }
 </style>
@@ -37,17 +41,17 @@
             <div class="cr-card">
                 <h2>redBus</h2>
                 <p>Lihat semua bus <?= esc($origin) ?> ke <?= esc($dest) ?> di redBus.</p>
-                <?php if ($loggedIn): ?><a class="cr-btn cr-redbus" href="<?= esc($links['redbus'], 'attr') ?>" target="_blank" rel="noopener noreferrer">Buka redBus &rarr;</a><?php else: ?><a class="cr-btn cr-redbus" href="<?= esc(site_url('login'), 'attr') ?>">Masuk untuk membuka &rarr;</a><?php endif; ?>
+                <?php if ($loggedIn): ?><a class="cr-btn cr-redbus" href="<?= esc($links['redbus'], 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="Buka redBus" title="Buka redBus"><?= platform_logo('redbus', 'redBus') ?></a><?php else: ?><a class="cr-btn cr-lock" href="<?= esc(site_url('login'), 'attr') ?>"><i class="bi bi-lock-fill"></i> Masuk untuk membuka</a><?php endif; ?>
             </div>
             <div class="cr-card">
                 <h2>Traveloka</h2>
                 <p>Lihat bus dan shuttle <?= esc($origin) ?> ke <?= esc($dest) ?> di Traveloka.</p>
-                <?php if ($loggedIn): ?><a class="cr-btn cr-traveloka" href="<?= esc($links['traveloka'], 'attr') ?>" target="_blank" rel="noopener noreferrer">Buka Traveloka &rarr;</a><?php else: ?><a class="cr-btn cr-traveloka" href="<?= esc(site_url('login'), 'attr') ?>">Masuk untuk membuka &rarr;</a><?php endif; ?>
+                <?php if ($loggedIn): ?><a class="cr-btn cr-traveloka" href="<?= esc($links['traveloka'], 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="Buka Traveloka" title="Buka Traveloka"><?= platform_logo('traveloka', 'Traveloka') ?></a><?php else: ?><a class="cr-btn cr-lock" href="<?= esc(site_url('login'), 'attr') ?>"><i class="bi bi-lock-fill"></i> Masuk untuk membuka</a><?php endif; ?>
             </div>
             <div class="cr-card">
                 <h2>tiket.com</h2>
                 <p>Lihat tiket bus <?= esc($origin) ?> ke <?= esc($dest) ?> di tiket.com.</p>
-                <?php if ($loggedIn): ?><a class="cr-btn cr-tiket" href="<?= esc($links['tiket'], 'attr') ?>" target="_blank" rel="noopener noreferrer">Buka tiket.com &rarr;</a><?php else: ?><a class="cr-btn cr-tiket" href="<?= esc(site_url('login'), 'attr') ?>">Masuk untuk membuka &rarr;</a><?php endif; ?>
+                <?php if ($loggedIn): ?><a class="cr-btn cr-tiket" href="<?= esc($links['tiket'], 'attr') ?>" target="_blank" rel="noopener noreferrer" aria-label="Buka tiket.com" title="Buka tiket.com"><?= platform_logo('tiket', 'tiket.com') ?></a><?php else: ?><a class="cr-btn cr-lock" href="<?= esc(site_url('login'), 'attr') ?>"><i class="bi bi-lock-fill"></i> Masuk untuk membuka</a><?php endif; ?>
             </div>
         </div>
 

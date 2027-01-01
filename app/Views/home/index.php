@@ -2,6 +2,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php helper('platform'); ?>
 
 <!-- HERO SECTION -->
 <section class="hero-section">
@@ -137,9 +138,9 @@
             <p>Pilih rute, lalu tinggal tentukan tanggal berangkat.</p>
         </div>
 
-        <div class="row g-4">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
             <?php foreach ($popularRoutes as $r): ?>
-                <div class="col-md-6 col-lg-4">
+                <div class="col">
                     <a href="<?= esc($r['url'], 'attr') ?>" class="route-card">
                         <div class="route-cities">
                             <span><?= esc($r['origin']) ?></span>
@@ -304,11 +305,19 @@
             perjalanan bus dengan lebih mudah.
         </p>
 
-        <div class="d-flex justify-content-center flex-wrap gap-3">
-            <a class="btn btn-warning btn-lg" href="https://www.redbus.id/" target="_blank" rel="noopener">Cari di redBus</a>
-            <a class="btn btn-warning btn-lg" href="https://www.traveloka.com/id-id/bus-and-shuttle" target="_blank" rel="noopener">Cari di Traveloka</a>
-            <a class="btn btn-warning btn-lg" href="https://www.tiket.com/bus-travel" target="_blank" rel="noopener">Cari di tiket.com</a>
-        </div>
+        <?php if (session()->get('logged_in')): ?>
+            <div class="d-flex justify-content-center flex-wrap gap-3">
+                <a class="btn btn-lg platform-logo-btn btn-redbus brand-cta" href="https://www.redbus.id/" target="_blank" rel="noopener" aria-label="Cari di redBus" title="Cari di redBus"><?= platform_logo('redbus', 'redBus') ?></a>
+                <a class="btn btn-lg platform-logo-btn btn-traveloka brand-cta" href="https://www.traveloka.com/id-id/bus-and-shuttle" target="_blank" rel="noopener" aria-label="Cari di Traveloka" title="Cari di Traveloka"><?= platform_logo('traveloka', 'Traveloka') ?></a>
+                <a class="btn btn-lg platform-logo-btn btn-tiket brand-cta" href="https://www.tiket.com/bus-travel" target="_blank" rel="noopener" aria-label="Cari di tiket.com" title="Cari di tiket.com"><?= platform_logo('tiket', 'tiket.com') ?></a>
+            </div>
+        <?php else: ?>
+            <p class="text-white-50 small mb-3">Masuk atau daftar akun untuk membuka tautan pemesanan di redBus, Traveloka, dan tiket.com.</p>
+            <div class="d-flex justify-content-center flex-wrap gap-2">
+                <a class="btn btn-warning btn-lg" href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a>
+                <a class="btn btn-outline-light btn-lg" href="<?= esc(site_url('register'), 'attr') ?>">Daftar</a>
+            </div>
+        <?php endif; ?>
 
     </div>
 </section>

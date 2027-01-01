@@ -120,13 +120,13 @@ class RouteBus extends BaseController
                 if (strpos($url, 'https://') !== 0) {
                     $url = $route['routeLinks'][$code];
                 }
-                $buttons[] = ['label' => $p['label'], 'class' => $p['class'], 'url' => $url];
+                $buttons[] = ['code' => $code, 'label' => $p['label'], 'class' => $p['class'], 'url' => $url];
             }
 
 if (in_array('app', $svc['platforms'] ?? [], true)) {
                 $appUrl = $cfg->discovered($svc['operator'], 'app');
                 if ($appUrl !== null && strpos($appUrl, 'https://') === 0) {
-                    $buttons[] = ['label' => 'Aplikasi ' . $svc['operator'], 'class' => 'jm-app', 'url' => $appUrl];
+                    $buttons[] = ['code' => 'app', 'label' => 'Aplikasi ' . $svc['operator'], 'class' => 'jm-app', 'url' => $appUrl];
                 }
             }
 

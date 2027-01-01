@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perbandingan Tiket Bus - RouteMate</title>
-    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         body { background-color: #0f131a; color: #e6edf3; }
         .filter-card { background-color: #181e29; border: 1px solid #2a3344; border-radius: 16px; }
@@ -30,13 +30,24 @@
         .btn-book-platform { background-color: #2563eb; color: #ffffff; font-weight: 600; border: none; border-radius: 10px; padding: 10px 14px; width: 100%; text-decoration: none; display: inline-block; text-align: center; }
         .btn-book-platform:hover { background-color: #1d4ed8; color: #ffffff; }
 
-        .platform-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
-        .platform-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 10px 5px; text-align: center; text-decoration: none; }
+        .platform-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 7px; margin-top: 12px; }
+        .platform-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 6px; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; min-height: 42px; }
+        .platform-logo-chip { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; padding: 3px 6px; border-radius: 6px; background: #fff; box-sizing: border-box; line-height: 0; }
+        .platform-logo-chip img { display: block; width: auto; max-width: 100%; height: 16px; object-fit: contain; }
         .btn-redbus { background: #d9272e; }
         .btn-traveloka { background: #1677d2; }
-        .btn-tiket { background: #e65b22; }
+        .btn-tiket { background: #0064d2; }
         .platform-actions a:hover { filter: brightness(1.12); color: #fff; }
         .demo-note { color: #fbbf24; font-size: .75rem; margin-top: 8px; }
+        .lock-box { margin-top: 12px; padding: 14px; border-radius: 12px; border: 2px dashed #f59e0b; background: rgba(245, 158, 11, 0.08); text-align: center; }
+        .lock-box p { margin: 0 0 10px; color: #fcd34d; font-size: .85rem; }
+        .lock-actions { display: flex; justify-content: center; gap: 8px; }
+        .lock-actions a { font-size: .82rem; font-weight: 700; border-radius: 8px; padding: 8px 16px; text-decoration: none; }
+        .lock-login { background: #2563eb; color: #fff; }
+        .lock-register { border: 1px solid #93c5fd; color: #bfdbfe; }
+        .lock-login:hover { background: #1d4ed8; color: #fff; }
+        .lock-register:hover { background: rgba(147, 197, 253, 0.12); color: #fff; }
+        .guest-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; background: #1e293b; border: 1px solid #f59e0b; color: #fde68a; border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; font-size: .9rem; }
 
     </style>
 </head>
@@ -52,6 +63,16 @@
             <a href="?origin_city_id=<?= esc((string) ($originId ?? ''), 'url') ?>&amp;destination_city_id=<?= esc((string) ($destinationId ?? ''), 'url') ?>&amp;departure_date=<?= esc((string) ($departureDate ?? ''), 'url') ?>&amp;sort=departure_asc" class="btn btn-outline-light btn-sm <?= ($sortBy ?? '') === 'departure_asc' ? 'active' : '' ?>">Jam Berangkat</a>
         </div>
     </div>
+
+    <?php if (empty($loggedIn)): ?>
+        <div class="guest-banner">
+            <span>🔒 Masuk atau daftar akun terlebih dahulu untuk memesan tiket di redBus, Traveloka, dan tiket.com.</span>
+            <span class="lock-actions">
+                <a class="lock-login" href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a>
+                <a class="lock-register" href="<?= esc(site_url('register'), 'attr') ?>">Daftar</a>
+            </span>
+        </div>
+    <?php endif; ?>
 
     <form method="get" class="filter-card p-3 mb-4">
         <div class="row g-3 align-items-end">
@@ -104,13 +125,14 @@
         ?>
         <div class="row g-3">
             <?php foreach ($schedules as $i => $item): ?>
-
+                <?php
+                    $targetUrl    = trim((string) ($item['target_url'] ?? ''));
                     $platformName = trim((string) ($item['platform_name'] ?? 'Aplikasi Tiket'));
                     $operatorName = trim((string) ($item['operator_name'] ?? 'Operator Bus'));
                     $busName      = trim((string) ($item['bus_name'] ?? ''));
                     $busType      = trim((string) ($item['bus_type'] ?? ''));
                     $busTitle     = $operatorName . ($busType !== '' ? ', ' . $busType : ($busName !== '' ? ', ' . $busName : ''));
-                    $targetUrl = trim((string) ($item['booking_url'] ?? ''));
+
                     $originPoint  = trim((string) ($item['origin_terminal'] ?? '')) ?: trim((string) ($item['origin_city'] ?? 'Titik Asal'));
                     $destPoint    = trim((string) ($item['destination_terminal'] ?? '')) ?: trim((string) ($item['destination_city'] ?? 'Titik Tujuan'));
 
@@ -211,28 +233,30 @@
                         </div>
 
 <div>
-                            <div class="platform-actions">
-                                <?php foreach (($item['platform_links'] ?? []) as $platform): ?>
-                                    <a class="<?= esc($platform['class'], 'attr') ?>"
-                                       href="<?= esc(platform_url_for($platform, $item), 'attr') ?>" target="_blank" rel="noopener noreferrer"
-                                       rel="noopener noreferrer">
-                                        <?= esc($platform['label']) ?> →
-                                    </a>
-                                <?php endforeach; ?>
-                            </div>
+                            <?php if (! empty($loggedIn)): ?>
+                                <div class="platform-actions">
+                                    <?php foreach (($item['platform_links'] ?? []) as $code => $platform): ?>
+                                        <a class="<?= esc($platform['class'], 'attr') ?>"
+                                           href="<?= esc(platform_url_for($platform, $item), 'attr') ?>" target="_blank" rel="noopener noreferrer"
+                                           aria-label="Pesan lewat <?= esc($platform['label'], 'attr') ?>"
+                                           title="Pesan lewat <?= esc($platform['label'], 'attr') ?>">
+                                            <?= platform_logo($code, $platform['label']) ?>
+                                        </a>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php else: ?>
+                                <div class="lock-box">
+                                    <p>🔒 Masuk atau daftar akun untuk memesan tiket ini.</p>
+                                    <div class="lock-actions">
+                                        <a class="lock-login" href="<?= esc(site_url('login'), 'attr') ?>">Masuk</a>
+                                        <a class="lock-register" href="<?= esc(site_url('register'), 'attr') ?>">Daftar</a>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                             <div class="demo-note">Tautan membuka halaman pemesanan platform untuk rute dan tanggal tersebut. Harga, operator, jadwal, dan ketersediaan wajib dicek kembali di platform tujuan.</div>
                         </div>
                     </div>
-                </div><?php
-$safeTargetUrl = preg_match('#^https?://#i', $targetUrl) ? esc($targetUrl, 'attr') : '';
-?>
-<?php if ($safeTargetUrl !== ''): ?>
-    <a href="<?= $safeTargetUrl ?>" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-        Booking <?= esc($operatorName) ?>
-    </a>
-<?php else: ?>
-    <span><?= esc($operatorName) ?></span>
-<?php endif; ?>
+                </div>
             <?php endforeach; ?>
         </div>
     <?php endif; ?>
