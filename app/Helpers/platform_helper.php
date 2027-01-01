@@ -14,6 +14,36 @@ if (! function_exists('platform_slug')) {
     }
 }
 
+if (! function_exists('platform_logo')) {
+    /**
+     * Tampilan logo brand untuk tombol pemesanan (tanpa teks label).
+     */
+    function platform_logo(string $code, string $label = ''): string
+    {
+        $files = [
+            'redbus'    => 'assets/images/brands/redbus.svg',
+            'traveloka' => 'assets/images/brands/traveloka.png',
+            'tiket'     => 'assets/images/brands/tiket.svg',
+        ];
+        $labels = [
+            'redbus'    => 'redBus',
+            'traveloka' => 'Traveloka',
+            'tiket'     => 'tiket.com',
+        ];
+
+        $code = strtolower(trim($code));
+        if (! isset($files[$code])) {
+            return esc($label);
+        }
+
+        $name = trim($label) !== '' ? $label : ($labels[$code] ?? $code);
+
+        return '<span class="platform-logo-chip">'
+            . '<img src="' . esc(base_url($files[$code]), 'attr') . '" alt="' . esc($name, 'attr') . '" loading="lazy">'
+            . '</span>';
+    }
+}
+
 if (! function_exists('platform_url_for')) {
     /**
      * redBus dibuka langsung ke halaman rute (asal-to-tujuan).

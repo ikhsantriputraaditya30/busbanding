@@ -20,9 +20,9 @@
         <meta property="og:image" content="<?= esc($ogImage, 'attr') ?>">
     <?php endif; ?>
 
-    <link href="/assets/vendor/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <link rel="stylesheet" href="/assets/vendor/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet" href="<?= base_url('assets/css/style.css') ?>">
 </head>
@@ -134,7 +134,6 @@ $pageClass = $pageClass ?? (
                     <li class="nav-item">
                         <a class="nav-link<?= $adminActive ? ' active' : '' ?>"
                            href="<?= site_url('admin') ?>"<?= $adminActive ? ' aria-current="page"' : '' ?>>
-                            <i class="bi bi-speedometer2"></i>
                             Admin
                         </a>
                     </li>
@@ -158,20 +157,6 @@ $pageClass = $pageClass ?? (
                     </li>
 
                 <?php else: ?>
-
-                    <li class="nav-item">
-                        <a class="btn btn-outline-light btn-sm px-3"
-                           href="<?= site_url('login') ?>">
-                            Masuk
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="btn btn-warning btn-sm px-3"
-                           href="<?= site_url('register') ?>">
-                            Daftar
-                        </a>
-                    </li>
 
                 <?php endif; ?>
 
@@ -212,19 +197,22 @@ $pageClass = $pageClass ?? (
     </div>
 </footer>
 
-<script src="/assets/vendor/bootstrap.bundle.min.js"></script>
+<script>
+window.RM_LOGGED_IN = <?= session()->get('logged_in') ? 'true' : 'false' ?>;
+window.RM_URLS = <?= json_encode([
+    'login'    => site_url('login'),
+    'register' => site_url('register'),
+], JSON_UNESCAPED_SLASHES) ?>;
+window.RM_BRANDS = <?= json_encode([
+    'redbus'    => ['name' => 'redBus',    'img' => base_url('assets/images/brands/redbus.svg')],
+    'traveloka' => ['name' => 'Traveloka', 'img' => base_url('assets/images/brands/traveloka.png')],
+    'tiket'     => ['name' => 'tiket.com', 'img' => base_url('assets/images/brands/tiket.svg')],
+], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 <?php if (!$adminActive): ?>
-    <?php if (session()->get('logged_in')): /* RM-KOINLOGIN */ ?>
-    <script>window.RM_UID = <?= (int) session()->get('user_id') ?>;</script>
     <script src="<?= base_url('assets/js/scroll-coins.js') ?>"></script>
-<?php else: ?>
-    <script>
-    document.getElementById('coinTotal').textContent = '0';
-    document.getElementById('coinPanelTotal').textContent = '0';
-    document.getElementById('coinHint').textContent = 'Masuk dulu untuk mengumpulkan koin.';
-    </script>
-<?php endif; ?>
 <?php endif; ?>
 <script src="<?= base_url('assets/js/akap.js') ?>"></script>
 </body>

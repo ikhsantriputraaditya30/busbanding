@@ -93,7 +93,7 @@ class JakartaMalang extends BaseController
                 if (strpos($url, 'https://') !== 0) {
                     $url = $cfg->routeLinks[$code];
                 }
-                $buttons[] = ['label' => $p['label'], 'class' => $p['class'], 'url' => $url];
+                $buttons[] = ['code' => $code, 'label' => $p['label'], 'class' => $p['class'], 'url' => $url];
             }
 
             $price = (float) $row['price'];

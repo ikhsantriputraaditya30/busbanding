@@ -1,6 +1,7 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php helper('platform'); ?>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -28,9 +29,9 @@
     .jm-badge.cheap { background: #dcfce7; color: #166534; }
     .jm-badge.ex { background: #fff3cd; color: #7a5b00; }
     .jm-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
-    .jm-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 10px 4px; text-align: center; text-decoration: none; }
+    .jm-actions a { color: #fff; font-size: .82rem; font-weight: 700; border-radius: 9px; padding: 7px 4px; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; min-height: 42px; }
     .jm-actions a:hover { filter: brightness(1.12); color: #fff; }
-    .jm-redbus { background: #d9272e; } .jm-traveloka { background: #1677d2; } .jm-tiket { background: #0b5ed7; }
+    .jm-redbus { background: #d9272e; } .jm-traveloka { background: #1677d2; } .jm-tiket { background: #0064d2; }
     .jm-bus { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #f59e0b; color: #102b50; border: 3px solid #ffffff; font-size: 17px; box-shadow: 0 3px 10px rgba(16,43,80,.35); }
     .jm-lock { margin-top: 10px; padding: 10px 12px; border-radius: 9px; background: #fff3cd; color: #7a5b00; font-size: .85rem; }
     .jm-lockbox { margin-top: 14px; padding: 22px; border-radius: 14px; background: #fff; border: 2px dashed #f59e0b; text-align: center; }
@@ -105,9 +106,19 @@
                             <?php endif; ?>
                             <div class="jm-actions">
                                 <?php foreach ($it['buttons'] as $b): ?>
-                                    <a class="<?= esc($b['class'], 'attr') ?>"
-                                       href="<?= esc($b['url'], 'attr') ?>"
-                                       target="_blank" rel="noopener noreferrer"><?= esc($b['label']) ?> &rarr;</a>
+                                    <?php if (($b['code'] ?? '') === 'app'): ?>
+                                        <a class="<?= esc($b['class'], 'attr') ?>"
+                                           href="<?= esc($b['url'], 'attr') ?>"
+                                           target="_blank" rel="noopener noreferrer"
+                                           aria-label="<?= esc($b['label'], 'attr') ?>"
+                                           title="<?= esc($b['label'], 'attr') ?>"><?= esc($b['label']) ?> &rarr;</a>
+                                    <?php else: ?>
+                                        <a class="platform-logo-btn <?= esc($b['class'], 'attr') ?>"
+                                           href="<?= esc($b['url'], 'attr') ?>"
+                                           target="_blank" rel="noopener noreferrer"
+                                           aria-label="Pesan lewat <?= esc($b['label'], 'attr') ?>"
+                                           title="Pesan lewat <?= esc($b['label'], 'attr') ?>"><?= platform_logo($b['code'] ?? '', $b['label'] ?? '') ?></a>
+                                    <?php endif; ?>
                                 <?php endforeach; ?>
                             </div>
                         </div>

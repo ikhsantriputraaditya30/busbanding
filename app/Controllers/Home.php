@@ -19,7 +19,8 @@ class Home extends Controller
             ->get()
             ->getResultArray();
 
-        // Rute pilihan: urut berdasarkan jumlah jadwal, lalu urutan input
+        // Rute pilihan: 21 rute paling ramai (3 kolom x 7 baris),
+        // urut berdasarkan jumlah jadwal terbanyak.
         $popularRoutes = $db->table('routes r')
             ->select('r.id, r.origin_city_id, r.destination_city_id, a.city_name AS origin, b.city_name AS destination, COUNT(s.id) AS total_jadwal')
             ->join('cities a', 'a.id = r.origin_city_id')
@@ -28,7 +29,7 @@ class Home extends Controller
             ->groupBy('r.id, r.origin_city_id, r.destination_city_id, a.city_name, b.city_name')
             ->orderBy('total_jadwal', 'DESC')
             ->orderBy('r.id', 'ASC')
-            ->limit(6)
+            ->limit(21)
             ->get()
             ->getResultArray();
 
@@ -59,8 +60,6 @@ class Home extends Controller
                 $route['url'] = site_url('jakarta-malang');
             } elseif (isset($catalog->routes[$slug])) {
                 $route['url'] = site_url('rute-bus/' . $slug);
-            } else { // RM-KARTU
-                $route['url'] = site_url('rute') . '?asal=' . urlencode($route['origin']) . '&tujuan=' . urlencode($route['destination']);
             }
         }
         unset($route);

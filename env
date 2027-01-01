@@ -31,7 +31,7 @@ app.baseURL = 'http://localhost:8080/'
 #--------------------------------------------------------------------
 
 database.default.hostname = localhost
-database.default.database = ci4
+database.default.database = routmate_baru
 database.default.username = root
 database.default.password = root
 database.default.DBDriver = MySQLi

@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Services\RouteSlug;
 use CodeIgniter\Exceptions\PageNotFoundException;
 use Config\Database;
 
@@ -16,12 +17,31 @@ class Feedback extends BaseController
         $catalog = config('RouteCatalog');
         $allowed = array_merge(['jakarta-malang'], array_keys($catalog->routes));
         $key     = (string) $this->request->getPost('route_key');
+        $db      = Database::connect();
 
-        if (! in_array($key, $allowed, true)) {
-            throw PageNotFoundException::forPageNotFound();
+        if (in_array($key, $allowed, true)) {
+            $back = $key === 'jakarta-malang' ? site_url('jakarta-malang') : site_url('rute-bus/' . $key);
+        } else {
+            $slugs   = new RouteSlug();
+            $routeId = $slugs->idFromSlug($key);
+            if ($routeId === null) {
+                throw PageNotFoundException::forPageNotFound();
+            }
+
+            $row = $db->table('routes r')
+                ->select('a.city_name AS origin, b.city_name AS destination')
+                ->join('cities a', 'a.id = r.origin_city_id')
+                ->join('cities b', 'b.id = r.destination_city_id')
+                ->where('r.id', $routeId)
+                ->get()
+                ->getRowArray();
+
+            if ($row === null || $slugs->make($row['origin'], $row['destination'], $routeId) !== $key) {
+                throw PageNotFoundException::forPageNotFound();
+            }
+
+            $back = site_url('rute/' . $key);
         }
-
-        $back = $key === 'jakarta-malang' ? site_url('jakarta-malang') : site_url('rute-bus/' . $key);
 
         $rules = [
             'rating'  => 'required|integer|greater_than_equal_to[1]|less_than_equal_to[5]',
@@ -34,8 +54,7 @@ class Feedback extends BaseController
                 ->with('fb_error', 'Pilih bintang 1-5 dan tulis komentar minimal 5 karakter.');
         }
 
-        $db   = Database::connect();
-        $uid  = (int) session()->get('user_id');
+        $uid = (int) session()->get('user_id');
         $data = [
             'rating'  => (int) $this->request->getPost('rating'),
             'comment' => trim((string) $this->request->getPost('comment')),
